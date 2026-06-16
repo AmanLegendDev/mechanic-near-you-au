@@ -1,10 +1,26 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Manrope } from "next/font/google";
+
+import {
+  Space_Grotesk,
+  Manrope,
+  Great_Vibes,
+  Italianno ,
+  Bebas_Neue,
+  Cinzel 
+} from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
+});
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+const bebas = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const manrope = Manrope({
@@ -12,10 +28,17 @@ const manrope = Manrope({
   variable: "--font-body",
 });
 
-export const metadata: Metadata = {
-  title: "Mechanic Near You Auto Service",
-  description: "Professional Mobile Mechanic Services Across Australia",
-};
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const italianno = Italianno({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+
 
 export default function RootLayout({
   children,
@@ -32,3 +55,7 @@ export default function RootLayout({
     </html>
   );
 }
+export { italianno };
+export { greatVibes };
+export { bebas };
+export { cinzel };
