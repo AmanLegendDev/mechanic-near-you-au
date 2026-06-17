@@ -1,5 +1,6 @@
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
+import FeaturedServices from "../components/FeaturedServices";
 
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
     <>
     
       <Hero/>
+      <FeaturedServices/>
       
     </>
   );
