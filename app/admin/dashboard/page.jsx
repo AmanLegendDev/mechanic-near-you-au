@@ -1,272 +1,226 @@
-"use client";
+import {
+  ClipboardList,
+  CheckCircle2,
+  Wrench,
+  Settings,
+} from "lucide-react";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Upload, X } from "lucide-react";
 
-export default function AddService() {
-  const router = useRouter();
+import Link from "next/link";
 
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [featured, setFeatured] = useState(false);
-
-  const [image, setImage] = useState(null);
-  const [preview, setPreview] = useState("");
-
-  const [loading, setLoading] = useState(false);
-
-  const uploadImage = async () => {
-  const formData = new FormData();
-
-  formData.append("file", image);
-
-  const res = await fetch("/api/upload", {
-    method: "POST",
-    body: formData,
-  });
-
-  const data = await res.json();
-
-  if (!data.url) {
-    throw new Error("Image upload failed");
-  }
-
-  return data.url;
-};
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      setLoading(true);
-
-      if (!image) {
-        alert("Please select an image");
-        return;
-      }
-
-      const imageUrl = await uploadImage();
-
-      const res = await fetch("/api/services", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title,
-          description,
-          image: imageUrl,
-          featured,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (data.success) {
-        router.push("/admin/dashboard");
-      } else {
-        alert(data.message || "Something went wrong");
-      }
-    } catch (error) {
-      console.log(error);
-      alert("Failed to save service");
-    } finally {
-      setLoading(false);
-    }
-  };
+export default function DashboardPage() {
+  const pendingBookings = 0;
+  const completedBookings = 0;
 
   return (
-    <section className="min-h-screen bg-[#050816] p-6">
-      <div className="mx-auto max-w-3xl">
+    <div className="space-y-8">
 
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white">
-            Add New Service
-          </h1>
+      {/* Heading */}
+      <div>
+        <h1 className="text-3xl font-bold text-white">
+          Dashboard
+        </h1>
 
-          <p className="mt-2 text-zinc-400">
-            Create a new service for your website.
-          </p>
+        <p className="mt-2 text-zinc-400">
+          Welcome back, Administrator.
+        </p>
+      </div>
+
+      {/* Cards */}
+      <div className="grid gap-6 md:grid-cols-2">
+
+        {/* Pending */}
+        <div
+          className="
+            relative overflow-hidden
+            rounded-3xl
+            border border-white/10
+            bg-[#0b0b0b]
+            p-6
+          "
+        >
+          <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-blue-600/10 blur-[80px]" />
+
+          <div className="relative">
+            <div className="flex items-center justify-between">
+              <div className="rounded-2xl bg-blue-500/10 p-3">
+                <ClipboardList
+                  size={28}
+                  className="text-blue-400"
+                />
+              </div>
+
+              <span className="rounded-full border border-yellow-500/20 bg-yellow-500/10 px-3 py-1 text-xs text-yellow-300">
+                Pending
+              </span>
+            </div>
+
+            <h2 className="mt-6 text-lg font-medium text-zinc-400">
+              Pending Bookings
+            </h2>
+
+            <p className="mt-2 text-5xl font-bold text-white">
+              {pendingBookings}
+            </p>
+
+            <p className="mt-2 text-sm text-zinc-500">
+              Awaiting completion
+            </p>
+          </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-6 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+        {/* Completed */}
+        <div
+          className="
+            relative overflow-hidden
+            rounded-3xl
+            border border-white/10
+            bg-[#0b0b0b]
+            p-6
+          "
         >
-          {/* Title */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-white">
-              Service Title
-            </label>
+          <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-green-500/10 blur-[80px]" />
 
-            <input
-              type="text"
-              placeholder="Battery Replacement"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="
-                w-full
-                rounded-xl
-                border
-                border-white/10
-                bg-white/5
-                p-4
-                text-white
-                outline-none
-                focus:border-blue-500
-              "
-            />
-          </div>
-
-          {/* Description */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-white">
-              Description
-            </label>
-
-            <textarea
-              rows={5}
-              placeholder="Service description..."
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="
-                w-full
-                rounded-xl
-                border
-                border-white/10
-                bg-white/5
-                p-4
-                text-white
-                outline-none
-                focus:border-blue-500
-              "
-            />
-          </div>
-
-          {/* Image Upload */}
-          <div>
-            <label className="mb-3 block text-sm font-medium text-white">
-              Service Image
-            </label>
-
-            {!preview ? (
-              <label
-                htmlFor="image"
-                className="
-                  flex
-                  h-64
-                  cursor-pointer
-                  flex-col
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border-2
-                  border-dashed
-                  border-white/10
-                  bg-white/5
-                  hover:border-blue-500
-                "
-              >
-                <Upload
-                  size={40}
-                  className="mb-3 text-blue-500"
+          <div className="relative">
+            <div className="flex items-center justify-between">
+              <div className="rounded-2xl bg-green-500/10 p-3">
+                <CheckCircle2
+                  size={28}
+                  className="text-green-400"
                 />
-
-                <span className="text-zinc-400">
-                  Click to upload image
-                </span>
-
-                <input
-                  id="image"
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files[0];
-
-                    if (file) {
-                      setImage(file);
-                      setPreview(
-                        URL.createObjectURL(file)
-                      );
-                    }
-                  }}
-                />
-              </label>
-            ) : (
-              <div className="relative">
-                <img
-                  src={preview}
-                  alt="preview"
-                  className="
-                    h-64
-                    w-full
-                    rounded-2xl
-                    object-cover
-                  "
-                />
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setImage(null);
-                    setPreview("");
-                  }}
-                  className="
-                    absolute
-                    right-3
-                    top-3
-                    flex
-                    h-10
-                    w-10
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-red-500
-                    text-white
-                  "
-                >
-                  <X size={18} />
-                </button>
               </div>
-            )}
+
+              <span className="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs text-green-300">
+                Completed
+              </span>
+            </div>
+
+            <h2 className="mt-6 text-lg font-medium text-zinc-400">
+              Completed Bookings
+            </h2>
+
+            <p className="mt-2 text-5xl font-bold text-white">
+              {completedBookings}
+            </p>
+
+            <p className="mt-2 text-sm text-zinc-500">
+              Successfully completed
+            </p>
           </div>
+        </div>
 
-          {/* Featured */}
-          <label className="flex items-center gap-3 text-white">
-            <input
-              type="checkbox"
-              checked={featured}
-              onChange={(e) =>
-                setFeatured(e.target.checked)
-              }
-            />
-
-            Featured Service
-          </label>
-
-          {/* Submit */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="
-              w-full
-              rounded-xl
-              bg-blue-600
-              py-4
-              font-semibold
-              text-white
-              transition-all
-              duration-300
-              hover:bg-blue-500
-            "
-          >
-            {loading
-              ? "Saving Service..."
-              : "Save Service"}
-          </button>
-        </form>
       </div>
-    </section>
+
+      {/* Service Cards */}
+<div className="grid gap-6 md:grid-cols-2">
+
+  {/* Add Service */}
+  
+
+  {/* Manage Services */}
+  <Link
+    href="/admin/services/manage"
+    className="
+      group relative overflow-hidden
+      rounded-3xl
+      border border-white/10
+      bg-[#0b0b0b]
+      p-6
+      transition-all
+      duration-300
+      hover:border-blue-500/30
+      hover:-translate-y-1
+    "
+  >
+    <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-purple-600/10 blur-[80px]" />
+
+    <div className="relative">
+      <div className="flex items-center justify-between">
+        <div className="rounded-2xl bg-purple-500/10 p-3">
+          <Settings
+            size={28}
+            className="text-purple-400"
+          />
+        </div>
+
+        <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-xs text-purple-300">
+          Manage
+        </span>
+
+        
+      </div>
+
+      <h2 className="mt-6 text-xl font-semibold text-white">
+        Manage Services
+      </h2>
+
+
+  <p className="mt-2 text-5xl font-bold text-white">
+              6
+            </p>
+
+      <p className="mt-2 text-zinc-400">
+        Edit, update or remove existing
+        services.
+      </p>
+    </div>
+  </Link>
+
+  <Link
+    href="/admin/services/add"
+    className="
+      group relative overflow-hidden
+      rounded-3xl
+      border border-white/10
+      bg-[#0b0b0b]
+      p-6
+      transition-all
+      duration-300
+      hover:border-blue-500/30
+      hover:-translate-y-1
+    "
+  >
+    <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-blue-600/10 blur-[80px]" />
+
+    <div className="relative">
+      <div className="flex items-center justify-between">
+        <div className="rounded-2xl bg-blue-500/10 p-3">
+          <Wrench
+            size={28}
+            className="text-blue-400"
+          />
+        </div>
+
+        <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-300">
+          Action
+        </span>
+      </div>
+
+      <h2 className="mt-6 text-xl font-semibold text-white">
+        Add Service
+      </h2>
+
+      <p className="mt-2 text-zinc-400">
+        Create and publish a new mechanic
+        service.
+      </p>
+    </div>
+  </Link>
+
+</div>
+
+      {/* Quick Info */}
+      <div className="rounded-3xl border border-white/10 bg-[#0b0b0b] p-6">
+        <h3 className="text-lg font-semibold text-white">
+          Overview
+        </h3>
+
+        <p className="mt-3 text-zinc-400">
+          Manage bookings, services and customer
+          requests from a single dashboard.
+        </p>
+      </div>
+
+    </div>
   );
 }
