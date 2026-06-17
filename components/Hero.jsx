@@ -30,7 +30,7 @@ export default function Hero() {
         <div className="absolute left-[-120px] top-[-120px] h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[120px]" />
 
         {/* Content */}
-        <div className="relative z-10 mx-auto flex min-h-[75vh] md:min-h-screen max-w-7xl items-start pt-18 px-4 lg:px-8 pb-8 md:pb-20">
+        <div className="relative z-10 mx-auto flex min-h-[75vh] md:min-h-screen max-w-7xl items-start pt-18 px-4 lg:px-8 pb-4 md:pb-20">
           <div className="max-w-3xl">
             {/* Badge */}
             <motion.div
