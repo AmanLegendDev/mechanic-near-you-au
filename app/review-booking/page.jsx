@@ -56,7 +56,7 @@ const router = useRouter();
   return (
     <>
     <Nav/>
-    <div className="h-32 lg:h-28 "></div>
+    <div className="h-24 lg:h-34"></div>
     <ReviewStep
       formData={formData}
       prevStep={() =>

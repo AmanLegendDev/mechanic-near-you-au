@@ -14,7 +14,7 @@ export default function BookingSuccessPage() {
   return (
     <>
       <Nav />
-<div className="h-32 lg:h-28 "></div>
+<div className="h-24 lg:h-34"></div>
       <main className="relative min-h-screen overflow-hidden bg-[#0B1220] text-white">
 
         {/* Background Glow */}

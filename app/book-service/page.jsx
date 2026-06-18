@@ -6,7 +6,7 @@ export default function BookServicePage() {
   return (
     <>
       <Nav />
-      <div className="h-32 lg:h-28 ">
+      <div className="h-24 lg:h-34">
   
 </div>
 
@@ -144,10 +144,10 @@ export default function BookServicePage() {
                 </p>
 
                 <a
-                  href="tel:+61000000000"
+                  href="tel:+61406396397"
                   className="mt-3 inline-block text-lg font-medium text-blue-400 transition hover:text-blue-300"
                 >
-                  +61 000 000 000
+                  
                 </a>
 
               </div>
