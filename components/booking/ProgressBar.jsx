@@ -12,7 +12,7 @@ export default function ProgressBar({ step }) {
 
   return (
     <div className="mb-14">
-      <div className="w-full h-4 bg-red-500 mb-10"></div>
+      
       {/* Header */}
 
       <div className="mb-10 flex items-center justify-between">
