@@ -83,7 +83,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2 lg:gap-4">
               {/* Desktop CTA */}
               <Link
-                href="tel:+61000000000"
+                href="tel:+61406396397"
                 className="
                   hidden
                   lg:flex

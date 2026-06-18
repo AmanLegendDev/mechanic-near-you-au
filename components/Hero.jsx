@@ -130,7 +130,7 @@ export default function Hero() {
               </Link>
 
               <Link
-                href="tel:+6100000000"
+                href="tel:+61406396397"
                 className="
                   inline-flex
                   items-center
