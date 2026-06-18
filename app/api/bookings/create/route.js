@@ -1,0 +1,132 @@
+import { NextResponse } from "next/server";
+import { connectDB } from "@/app/lib/db";
+import Counter from "@/models/Counter";
+
+import Booking from "@/models/Booking";
+import Service from "@/models/Service";
+
+export async function POST(req) {
+  try {
+    await connectDB();
+
+    const body = await req.json();
+
+      if (!body.serviceId) {
+  return NextResponse.json(
+    {
+      error: "Please select a service",
+    },
+    {
+      status: 400,
+    }
+  );
+}
+
+    const service =
+      await Service.findById(
+        body.serviceId
+      );
+
+    if (!service) {
+      return NextResponse.json(
+        {
+          error: "Service not found",
+        },
+        {
+          status: 404,
+        }
+      );
+    }
+
+  const counter =
+  await Counter.findOneAndUpdate(
+    {
+      name: "booking",
+    },
+    {
+      $inc: {
+        value: 1,
+      },
+    },
+    {
+      new: true,
+    } 
+  );
+
+const bookingId = `BK-${String(
+  counter.value
+).padStart(6, "0")}`;
+
+    const booking =
+  await Booking.create({
+    bookingId,
+
+    serviceId: service._id,
+    serviceName: service.title,
+
+    customerName:
+      body.customerName,
+
+    phone: body.phone,
+
+    email: body.email,
+
+    vehicleMake:
+      body.vehicleMake,
+
+    vehicleModel:
+      body.vehicleModel,
+
+    vehicleYear:
+      body.vehicleYear,
+
+    fuelType:
+      body.fuelType,
+
+    transmission:
+      body.transmission,
+
+    issueDescription:
+      body.issueDescription,
+
+    preferredDate:
+      body.preferredDate,
+
+    preferredTime:
+      body.preferredTime,
+
+locationOnCall:
+  body.locationOnCall,
+
+    address:
+      body.address,
+
+    suburb:
+      body.suburb,
+
+    postcode:
+      body.postcode,
+
+    state:
+      body.state,
+  });
+
+
+    return NextResponse.json({
+      success: true,
+      booking,
+    });
+  } catch (error) {
+    console.log(error);
+
+    return NextResponse.json(
+      {
+        error:
+          "Something went wrong",
+      },
+      {
+        status: 500,
+      }
+    );
+  }
+}

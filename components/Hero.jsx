@@ -107,7 +107,7 @@ export default function Hero() {
               className="mt-5 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                href="#"
+                href="/book-service"
                 className="
                   inline-flex
                   items-center
