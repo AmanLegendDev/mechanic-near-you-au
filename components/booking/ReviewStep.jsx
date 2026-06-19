@@ -74,6 +74,14 @@ export default function ReviewStep({
             />
 
             <Info
+  label="Registration Number"
+  value={
+    formData.registrationNumber ||
+    "Not Provided"
+  }
+/>
+
+            <Info
               label="Fuel Type"
               value={formData.fuelType}
             />

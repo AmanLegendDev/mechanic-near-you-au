@@ -36,6 +36,11 @@ const bookingSchema = new mongoose.Schema(
     vehicleModel: String,
     vehicleYear: String,
 
+    registrationNumber: {
+  type: String,
+  trim: true,
+},
+
     fuelType: String,
     transmission: String,
 

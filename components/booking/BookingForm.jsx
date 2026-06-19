@@ -34,7 +34,7 @@ const [formData, setFormData] =
 useState({
 
 
-
+registrationNumber: "",
   vehicleMake: "",
   vehicleModel: "",
   vehicleYear: "",

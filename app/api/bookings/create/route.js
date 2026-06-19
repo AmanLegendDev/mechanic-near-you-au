@@ -80,6 +80,9 @@ const bookingId = `BK-${String(
     vehicleYear:
       body.vehicleYear,
 
+      registrationNumber:
+  body.registrationNumber,
+
     fuelType:
       body.fuelType,
 

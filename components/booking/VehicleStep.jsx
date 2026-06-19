@@ -4,6 +4,7 @@ export default function VehicleStep({
   setFormData,
   nextStep,
    errors,
+   
 }) {
 
   
@@ -33,7 +34,7 @@ bg-no-repeat
 pr-12
 `;
 
-
+console.log(formData.registrationNumber)
   const inputStyles =
     "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:shadow-[0_0_25px_rgba(59,130,246,0.25)]";
 
@@ -79,6 +80,35 @@ pr-12
           </div>
         </div>
 
+        {/* Registration Number */}
+
+<div className="rounded-[28px] border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 p-8">
+
+  <div className="mb-5">
+    <h3 className="text-lg font-semibold text-white">
+      Registration Number
+    </h3>
+
+    <p className="mt-2 text-sm text-slate-400">
+      Optional - helps us identify your vehicle faster.
+    </p>
+  </div>
+
+  <input
+    type="text"
+    placeholder="e.g. ABC123"
+    value={formData.registrationNumber}
+    onChange={(e) =>
+      setFormData({
+        ...formData,
+        registrationNumber: e.target.value,
+      })
+    }
+    className={inputStyles}
+  />
+
+</div>
+
         {/* Vehicle Specs */}
        <div className="rounded-[28px] border border-white/10 bg-white/[0.02] p-8 md:p-10">
           <h3 className="mb-8 text-lg font-semibold text-white">
@@ -86,6 +116,8 @@ pr-12
           </h3>
 
             <div className="grid gap-2 md:grid-cols-2">
+
+   
            <div>
 
              <input
