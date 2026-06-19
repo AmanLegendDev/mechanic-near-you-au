@@ -368,7 +368,7 @@ transition-all duration-300
 
   <p className="mt-2 text-sm text-slate-400">
     Our team will contact you and confirm
-    the exact service location..
+    the exact service location.
   </p>
 </div>
         )}

@@ -125,36 +125,28 @@ return ( <div className="space-y-8">
   Select State / Territory
 </option>
 
-<option value="VIC">
-  Victoria (VIC)
+<option value="WYNDHAM_VALE">
+  Wyndham Vale
 </option>
 
-<option value="NSW">
-  New South Wales (NSW)
+<option value="WERRIBEE">
+  Werribee
 </option>
 
-<option value="QLD">
-  Queensland (QLD)
+<option value="HOPPERS_CROSSING">
+  Hoppers Crossing
 </option>
 
-<option value="SA">
-  South Australia (SA)
+<option value="TARNEIT">
+  Tarneit
 </option>
 
-<option value="WA">
-  Western Australia (WA)
+<option value="POINT_COOK">
+  Point Cook
 </option>
 
-<option value="TAS">
-  Tasmania (TAS)
-</option>
-
-<option value="NT">
-  Northern Territory (NT)
-</option>
-
-<option value="ACT">
-  Australian Capital Territory (ACT)
+<option value="EYNESBURY">
+  Eynesbury
 </option>
       </select>
     </>
