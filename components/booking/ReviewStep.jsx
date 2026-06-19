@@ -48,13 +48,116 @@ export default function ReviewStep({
 
       </div>
 
+
+
+
+
+<div
+  className="
+  mt-8
+  flex
+  items-center
+  justify-center
+  gap-8
+  rounded-[28px]
+  border border-blue-500/20
+  bg-gradient-to-r
+  from-blue-500/10
+  via-cyan-500/10
+  to-indigo-500/10
+  px-8
+  py-5
+  backdrop-blur-xl
+  "
+>
+  {/* Vehicle */}
+  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10">
+    <svg
+    className="h-7 w-7 text-sky-400"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d="M5 17h14M7 17v2m10-2v2M5 17l1-5h12l1 5M7 12V9a5 5 0 0110 0v3"
+    />
+  </svg>
+
+  </div>
+
+  {/* Contact */}
+  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10">
+    <svg
+  className="h-6 w-6 text-sky-400"
+  fill="none"
+  stroke="currentColor"
+  viewBox="0 0 24 24"
+>
+  <path
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth={2}
+    d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm6 8a8 8 0 10-16 0"
+  />
+</svg>
+  </div>
+
+  {/* Service */}
+  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10">
+    <svg
+  className="h-6 w-6 text-sky-400"
+  fill="none"
+  stroke="currentColor"
+  viewBox="0 0 24 24"
+>
+  <path
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth={2}
+    d="M14.7 6.3l3 3m-9.4 9.4H5v-3.3l9.4-9.4 3.3 3.3-9.4 9.4z"
+  />
+</svg>
+  </div>
+
+  {/* Schedule */}
+  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10">
+  <svg
+  className="h-6 w-6 text-sky-400"
+  fill="none"
+  stroke="currentColor"
+  viewBox="0 0 24 24"
+>
+  <path
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth={2}
+    d="M8 7V3m8 4V3m-9 8h10m-13 9h16a2 2 0 002-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v11a2 2 0 002 2z"
+  />
+</svg>
+  </div>
+</div>
       {/* Cards */}
 
       <div className="grid gap-6 lg:grid-cols-2">
 
         {/* Vehicle */}
 
-        <div className={cardStyles}>
+        <div className="
+rounded-[32px]
+border-blue-500/20
+from-blue-500/10
+bg-gradient-to-br
+from-blue-500/10
+to-white/[0.02]
+p-6 md:p-7
+backdrop-blur-xl
+hover:-translate-y-1
+hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
+transition-all duration-300
+">
           <h3 className="mb-6 text-lg font-semibold text-blue-400">
             Vehicle Information
           </h3>
@@ -96,7 +199,19 @@ export default function ReviewStep({
 
         {/* Contact */}
 
-        <div className={cardStyles}>
+        <div className="
+rounded-[32px]
+border-cyan-500/20
+from-cyan-500/10
+bg-gradient-to-br
+from-blue-500/10
+to-white/[0.02]
+p-6 md:p-7
+backdrop-blur-xl
+hover:-translate-y-1
+hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
+transition-all duration-300
+">
           <h3 className="mb-6 text-lg font-semibold text-blue-400">
             Contact Details
           </h3>
@@ -125,7 +240,19 @@ export default function ReviewStep({
 
         {/* Service */}
 
-        <div className={cardStyles}>
+        <div className="
+rounded-[32px]
+border-violet-500/20
+from-violet-500/10
+bg-gradient-to-br
+from-blue-500/10
+to-white/[0.02]
+p-6 md:p-7
+backdrop-blur-xl
+hover:-translate-y-1
+hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
+transition-all duration-300
+">
           <h3 className="mb-6 text-lg font-semibold text-blue-400">
             Service Details
           </h3>
@@ -153,7 +280,19 @@ export default function ReviewStep({
 
         {/* Schedule */}
 
-        <div className={cardStyles}>
+        <div className="
+rounded-[32px]
+border-green-500/20
+from-green-500/10
+bg-gradient-to-br
+from-blue-500/10
+to-white/[0.02]
+p-6 md:p-7
+backdrop-blur-xl
+hover:-translate-y-1
+hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
+transition-all duration-300
+">
           <h3 className="mb-6 text-lg font-semibold text-blue-400">
             Appointment Preference
           </h3>
@@ -181,7 +320,18 @@ export default function ReviewStep({
 
       {/* Location */}
 
-      <div className={cardStyles}>
+      <div className="
+rounded-[32px]
+border border-blue-500/20
+bg-gradient-to-br
+from-blue-500/10
+to-white/[0.02]
+p-6 md:p-7
+backdrop-blur-xl
+hover:-translate-y-1
+hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
+transition-all duration-300
+">
 
         <h3 className="mb-6 text-lg font-semibold text-blue-400">
           Service Location
@@ -227,17 +377,21 @@ export default function ReviewStep({
 
       {/* Notice */}
 
-      <div className="rounded-[32px] border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 p-6 md:p-7">
+   <div className="flex flex-wrap gap-3">
 
-        <p className="leading-relaxed text-slate-300">
-          After submitting your request, our
-          team will review the information and
-          contact you to confirm your booking,
-          schedule and service requirements.
-        </p>
+<span className="rounded-full bg-green-500/10 px-4 py-2 text-green-400">
+✓ Vehicle Ready
+</span>
 
-      </div>
+<span className="rounded-full bg-blue-500/10 px-4 py-2 text-blue-400">
+✓ Contact Ready
+</span>
 
+<span className="rounded-full bg-cyan-500/10 px-4 py-2 text-cyan-400">
+✓ Service Ready
+</span>
+
+</div>
       {/* Buttons */}
 
       <div className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-between">
