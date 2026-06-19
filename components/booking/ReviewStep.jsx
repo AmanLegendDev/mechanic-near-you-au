@@ -23,7 +23,7 @@ export default function ReviewStep({
   
 
   return (
-    <div className="relative space-y-8 md:space-y-10 p-4 pt-28 lg:pt-36">
+    <div className="relative space-y-8 md:space-y-10 p-4 pt-28 bg-[#0B1220] lg:pt-36">
 
       {/* Glow */}
       <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-blue-500/10 blur-[120px]" />

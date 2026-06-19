@@ -47,8 +47,8 @@ const router = useRouter();
 
   if (!formData) {
     return (
-      <div className="min-h-screen  text-white flex items-center justify-center">
-        Loading....
+      <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center">
+        Loading...
       </div>
     );
   }
