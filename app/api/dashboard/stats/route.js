@@ -1,0 +1,54 @@
+import { NextResponse } from "next/server";
+
+import { connectDB } from "@/app/lib/db";
+
+import Booking from "@/models/Booking";
+import Service from "@/models/Service";
+
+export async function GET() {
+  try {
+    await connectDB();
+
+    const pendingBookings =
+      await Booking.countDocuments({
+        status: "pending",
+      });
+
+    const completedBookings =
+      await Booking.countDocuments({
+        status: "completed",
+      });
+
+    const cancelledBookings =
+      await Booking.countDocuments({
+        status: "cancelled",
+      });
+
+    const totalBookings =
+      await Booking.countDocuments();
+
+    const totalServices =
+      await Service.countDocuments();
+
+    return NextResponse.json({
+      pendingBookings,
+      completedBookings,
+      cancelledBookings,
+      totalBookings,
+      totalServices,
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+    return NextResponse.json(
+      {
+        error: "Server Error",
+      },
+      {
+        status: 500,
+      }
+    );
+  }
+}

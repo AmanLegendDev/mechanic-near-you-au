@@ -1,26 +1,34 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "../../lib/db";
+
+import { connectDB } from "@/app/lib/db";
+
 import Service from "@/models/Service";
 
 export async function GET() {
   try {
     await connectDB();
 
-    const services = await Service.find().sort({
-      createdAt: -1,
-    });
+    const services =
+      await Service.find()
+        .sort({
+          displayOrder: 1,
+          createdAt: -1,
+        });
 
-    return NextResponse.json({
-      success: true,
-      services,
-    });
+    return NextResponse.json(
+      services
+    );
   } catch (error) {
+    console.log(error);
+
     return NextResponse.json(
       {
-        success: false,
-        message: error.message,
+        error:
+          "Failed to fetch services",
       },
-      { status: 500 }
+      {
+        status: 500,
+      }
     );
   }
 }
@@ -29,50 +37,61 @@ export async function POST(req) {
   try {
     await connectDB();
 
-    const body = await req.json();
+    const body =
+      await req.json();
 
-    const {
-      title,
-      description,
-      image,
-      featured,
-    } = body;
+    const service =
+      await Service.create({
+        title: body.title,
 
-    if (!title || !description || !image) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Title, Description and Image are required",
-        },
-        { status: 400 }
-      );
-    }
+        slug: body.slug,
 
-    const service = await Service.create({
-      title,
-      description,
-      image,
-      featured: featured || false,
+        shortDescription:
+          body.shortDescription,
+
+        description:
+          body.description,
+
+        featuredImage:
+          body.featuredImage,
+
+        gallery:
+          body.gallery || [],
+
+        estimatedTime:
+          body.estimatedTime,
+
+        startingPrice:
+          body.startingPrice,
+
+        featured:
+          body.featured,
+
+        status:
+          body.status,
+
+        displayOrder:
+          body.displayOrder,
+
+        serviceDetails:
+          body.serviceDetails || [],
+      });
+
+    return NextResponse.json({
+      success: true,
+      service,
     });
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Service created successfully",
-        service,
-      },
-      { status: 201 }
-    );
   } catch (error) {
     console.log(error);
 
     return NextResponse.json(
       {
-        success: false,
-        message: error.message,
+        error:
+          "Failed to create service",
       },
-      { status: 500 }
+      {
+        status: 500,
+      }
     );
   }
 }

@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-
 import { connectDB } from "@/app/lib/db";
-
 import Booking from "@/models/Booking";
 
 export async function PATCH(
@@ -11,23 +9,45 @@ export async function PATCH(
   try {
     await connectDB();
 
+    const { status } =
+      await req.json();
+
+    const updateData = {
+      status,
+    };
+
+    if (
+      status === "completed"
+    ) {
+      updateData.completedAt =
+        new Date();
+    }
+
     const booking =
       await Booking.findByIdAndUpdate(
         params.id,
-        {
-          status: "completed",
-          completedAt:
-            new Date(),
-        },
+        updateData,
         {
           new: true,
         }
       );
 
+    if (!booking) {
+      return NextResponse.json(
+        {
+          error:
+            "Booking not found",
+        },
+        {
+          status: 404,
+        }
+      );
+    }
+
     return NextResponse.json(
       booking
     );
-  } catch {
+  } catch (error) {
     return NextResponse.json(
       {
         error:
