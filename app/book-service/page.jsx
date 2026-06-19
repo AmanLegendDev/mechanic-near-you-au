@@ -6,9 +6,9 @@ export default function BookServicePage() {
   return (
     <>
       <Nav />
-      <div className="h-24 lg:h-34">
+      
   
-</div>
+
 
   <main className="relative min-h-screen overflow-hidden bg-[#0B1220] text-white">
 
@@ -20,7 +20,7 @@ export default function BookServicePage() {
       <div className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[150px]" />
       <div className="pointer-events-none absolute right-0 top-[300px] h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[150px]" />
 
-      <section className="relative container mx-auto max-w-7xl px-4 pb-24 pt-40 lg:pt-48">
+     <section className="relative container mx-auto max-w-7xl px-4 pb-24 pt-32 lg:pt-40">
 
         {/* Hero */}
 

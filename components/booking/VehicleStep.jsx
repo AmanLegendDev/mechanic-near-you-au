@@ -34,7 +34,7 @@ bg-no-repeat
 pr-12
 `;
 
-console.log(formData.registrationNumber)
+
   const inputStyles =
     "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:shadow-[0_0_25px_rgba(59,130,246,0.25)]";
 
