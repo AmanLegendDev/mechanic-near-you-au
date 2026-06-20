@@ -17,13 +17,15 @@ export default function FeaturedServices() {
   const fetchServices = async () => {
     try {
       const res = await fetch("/api/services");
-      const data = await res.json();
+     const data = await res.json();
 
-      if (data.success) {
-        setServices(
-          data.services.filter((service) => service.featured)
-        );
-      }
+setServices(
+  data.filter(
+    (service) =>
+      service.featured &&
+      service.status === "active"
+  )
+);
     } catch (error) {
       console.log(error);
     } finally {
@@ -176,7 +178,7 @@ export default function FeaturedServices() {
                   </div>
 
                   <Image
-                    src={service.image}
+                    src={service.featuredImage}
                     alt={service.title}
                     fill
                     className="
