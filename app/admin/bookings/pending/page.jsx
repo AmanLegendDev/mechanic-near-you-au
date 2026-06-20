@@ -373,44 +373,98 @@ export default function PendingBookingsPage() {
             )
           )}
         </div>
-      )}      {selectedBooking && (
-      <div
-  style={{
-    position: "fixed",
-    inset: 0,
-    zIndex: 99999,
-    background: "rgba(0,0,0,.9)",
-    overflowY: "auto",
-  }}
->
-         <div
-  style={{
-    maxWidth: "1000px",
-    margin: "50px auto",
-    background: "#0b0b0b",
-    minHeight: "2000px",
-  }}
->
-            {/* Modal Header */}
+      )}  
+      
+      
+        {selectedBooking && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 99999,
+            background: "rgba(0,0,0,.92)",
+            overflowY: "auto",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: "1100px",
+              margin: "40px auto",
+            }}
+          >
 
-            <div
-              className="
-                sticky
-                top-0
-                z-20
-                flex
-                items-center
-                justify-between
-                border-b
-                border-white/10
-                bg-[#0b0b0b]
-                p-6
-              "
-            >
-              <div>
+            {/* Hero */}
+
+    <div
+  className="
+    relative
+    overflow-hidden
+    rounded-3xl
+    border
+    border-yellow-500/20
+    bg-[#0b0b0b]
+    p-8
+  "
+>
+
+<button
+  onClick={() =>
+    setSelectedBooking(null)
+  }
+  style={{
+    position: "absolute",
+    top: "24px",
+    right: "24px",
+    width: "52px",
+    height: "52px",
+    zIndex: 999999,
+  }}
+  className="
+    flex
+    items-center
+    justify-center
+    rounded-full
+    border
+    border-white/10
+    bg-white/5
+    backdrop-blur-xl
+    text-white
+    transition-all
+    duration-300
+    hover:bg-red-500
+    hover:border-red-500
+    hover:scale-110
+  "
+>
+  <X
+    size={24}
+    strokeWidth={2.5}
+  />
+</button>
+              
+
+              <div className="relative">
+                <span
+                  className="
+                    inline-flex
+                    rounded-full
+                    border
+                    border-yellow-500/20
+                    bg-yellow-500/10
+                    px-4
+                    py-2
+                    text-sm
+                    font-medium
+                    text-yellow-300
+                  "
+                >
+                  ⏳ Pending Booking
+                </span>
+
                 <h2
                   className="
-                    text-3xl
+                    mt-6
+                    text-4xl
                     font-bold
                     text-white
                   "
@@ -422,8 +476,8 @@ export default function PendingBookingsPage() {
 
                 <p
                   className="
-                    mt-1
-                    text-zinc-500
+                    mt-3
+                    text-zinc-400
                   "
                 >
                   Booking ID :
@@ -433,358 +487,344 @@ export default function PendingBookingsPage() {
                   }
                 </p>
               </div>
-
-              <button
-                onClick={() =>
-                  setSelectedBooking(
-                    null
-                  )
-                }
-                className="
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-red-500
-                  text-white
-                  transition-all
-                  hover:scale-105
-                "
-              >
-                <X size={24} />
-              </button>
             </div>
 
-            {/* Modal Body */}
+            {/* Contact */}
 
-            <div className="space-y-6 p-6">
-
-              {/* Contact */}
-
-              <div
-                className="
-                  grid
-                  gap-4
-                  md:grid-cols-2
-                "
-              >
-                <div
-                  className="
-                    rounded-3xl
-                    border
-                    border-white/10
-                    bg-white/[0.02]
-                    p-5
-                  "
-                >
-                  <div
-                    className="
-                      flex
-                      items-center
-                      gap-3
-                    "
-                  >
-                    <Phone
-                      size={20}
-                      className="text-blue-400"
-                    />
-
-                    <span className="text-white">
-                      {
-                        selectedBooking.phone
-                      }
-                    </span>
-                  </div>
-                </div>
-
-                <div
-                  className="
-                    rounded-3xl
-                    border
-                    border-white/10
-                    bg-white/[0.02]
-                    p-5
-                  "
-                >
-                  <div
-                    className="
-                      flex
-                      items-center
-                      gap-3
-                    "
-                  >
-                    <Mail
-                      size={20}
-                      className="text-green-400"
-                    />
-
-                    <span className="text-white break-all">
-                      {
-                        selectedBooking.email ||
-                        "N/A"
-                      }
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Vehicle */}
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
 
               <div
                 className="
                   rounded-3xl
                   border
                   border-white/10
-                  bg-white/[0.02]
+                  bg-[#0b0b0b]
                   p-6
                 "
               >
-                <h3
+                <div className="flex items-center gap-3">
+                  <Phone
+                    size={20}
+                    className="text-blue-400"
+                  />
+
+                  <span className="text-white">
+                    {
+                      selectedBooking.phone
+                    }
+                  </span>
+                </div>
+              </div>
+
+              <div
+                className="
+                  rounded-3xl
+                  border
+                  border-white/10
+                  bg-[#0b0b0b]
+                  p-6
+                "
+              >
+                <div className="flex items-center gap-3">
+                  <Mail
+                    size={20}
+                    className="text-green-400"
+                  />
+
+                  <span className="text-white">
+                    {
+                      selectedBooking.email ||
+                      "N/A"
+                    }
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Vehicle */}
+
+            <div
+              className="
+                mt-6
+                rounded-3xl
+                border
+                border-white/10
+                bg-[#0b0b0b]
+                p-6
+              "
+            >
+              <h3
+                className="
+                  text-2xl
+                  font-bold
+                  text-white
+                "
+              >
+                Vehicle Details
+              </h3>
+
+              <div
+                className="
+                  mt-6
+                  grid
+                  gap-5
+                  md:grid-cols-2
+                "
+              >
+                <p className="text-zinc-300">
+                  Make :
+                  {" "}
+                  {
+                    selectedBooking.vehicleMake ||
+                    "N/A"
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  Model :
+                  {" "}
+                  {
+                    selectedBooking.vehicleModel ||
+                    "N/A"
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  Year :
+                  {" "}
+                  {
+                    selectedBooking.vehicleYear ||
+                    "N/A"
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  Registration :
+                  {" "}
+                  {
+                    selectedBooking.registrationNumber ||
+                    "N/A"
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  Fuel :
+                  {" "}
+                  {
+                    selectedBooking.fuelType ||
+                    "N/A"
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  Transmission :
+                  {" "}
+                  {
+                    selectedBooking.transmission ||
+                    "N/A"
+                  }
+                </p>
+              </div>
+            </div>
+
+            {/* Service */}
+
+            <div
+              className="
+                mt-6
+                rounded-3xl
+                border
+                border-white/10
+                bg-[#0b0b0b]
+                p-6
+              "
+            >
+              <h3
+                className="
+                  text-2xl
+                  font-bold
+                  text-white
+                "
+              >
+                Service Details
+              </h3>
+
+              <div
+                className="
+                  mt-6
+                  grid
+                  gap-5
+                  md:grid-cols-3
+                "
+              >
+                <p className="text-zinc-300">
+                  {
+                    selectedBooking.serviceName
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  {
+                    selectedBooking.preferredDate
+                  }
+                </p>
+
+                <p className="text-zinc-300">
+                  {
+                    selectedBooking.preferredTime
+                  }
+                </p>
+              </div>
+            </div>
+
+            {/* Issue */}
+
+            <div
+              className="
+                mt-6
+                rounded-3xl
+                border
+                border-white/10
+                bg-[#0b0b0b]
+                p-6
+              "
+            >
+              <h3
+                className="
+                  text-2xl
+                  font-bold
+                  text-white
+                "
+              >
+                Issue Description
+              </h3>
+
+              <p
+                className="
+                  mt-5
+                  whitespace-pre-wrap
+                  text-zinc-300
+                "
+              >
+                {
+                  selectedBooking.issueDescription ||
+                  "No issue description provided."
+                }
+              </p>
+            </div>
+
+            {/* Location */}
+
+            <div
+              className="
+                mt-6
+                mb-10
+                rounded-3xl
+                border
+                border-white/10
+                bg-[#0b0b0b]
+                p-6
+              "
+            >
+              <h3
+                className="
+                  text-2xl
+                  font-bold
+                  text-white
+                "
+              >
+                Location
+              </h3>
+
+              {selectedBooking.locationOnCall ? (
+                <div
                   className="
-                    text-xl
-                    font-semibold
-                    text-white
+                    mt-5
+                    flex
+                    items-center
+                    gap-3
+                    text-yellow-300
                   "
                 >
-                  Vehicle Details
-                </h3>
-
+                  <MapPin size={20} />
+                  Discussion On Call
+                </div>
+              ) : (
                 <div
                   className="
                     mt-6
                     grid
-                    gap-4
+                    gap-5
                     md:grid-cols-2
                   "
                 >
                   <p className="text-zinc-300">
-                    Make :
+                    Address :
                     {" "}
                     {
-                      selectedBooking.vehicleMake ||
+                      selectedBooking.address ||
                       "N/A"
                     }
                   </p>
 
                   <p className="text-zinc-300">
-                    Model :
+                    Suburb :
                     {" "}
                     {
-                      selectedBooking.vehicleModel ||
+                      selectedBooking.suburb ||
                       "N/A"
                     }
                   </p>
 
                   <p className="text-zinc-300">
-                    Year :
+                    Postcode :
                     {" "}
                     {
-                      selectedBooking.vehicleYear ||
+                      selectedBooking.postcode ||
                       "N/A"
                     }
                   </p>
 
                   <p className="text-zinc-300">
-                    Registration :
+                    State :
                     {" "}
                     {
-                      selectedBooking.registrationNumber ||
-                      "N/A"
-                    }
-                  </p>
-
-                  <p className="text-zinc-300">
-                    Fuel :
-                    {" "}
-                    {
-                      selectedBooking.fuelType ||
-                      "N/A"
-                    }
-                  </p>
-
-                  <p className="text-zinc-300">
-                    Transmission :
-                    {" "}
-                    {
-                      selectedBooking.transmission ||
+                      selectedBooking.state ||
                       "N/A"
                     }
                   </p>
                 </div>
-              </div>
-
-              {/* Service */}
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-white/[0.02]
-                  p-6
-                "
-              >
-                <h3
-                  className="
-                    text-xl
-                    font-semibold
-                    text-white
-                  "
-                >
-                  Service Details
-                </h3>
-
-                <div
-                  className="
-                    mt-6
-                    grid
-                    gap-4
-                    md:grid-cols-3
-                  "
-                >
-                  <p className="text-zinc-300">
-                    {
-                      selectedBooking.serviceName
-                    }
-                  </p>
-
-                  <p className="text-zinc-300">
-                    {
-                      selectedBooking.preferredDate
-                    }
-                  </p>
-
-                  <p className="text-zinc-300">
-                    {
-                      selectedBooking.preferredTime
-                    }
-                  </p>
-                </div>
-              </div>
-
-              {/* Issue */}
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-white/[0.02]
-                  p-6
-                "
-              >
-                <h3
-                  className="
-                    text-xl
-                    font-semibold
-                    text-white
-                  "
-                >
-                  Issue Description
-                </h3>
-
-                <p
-                  className="
-                    mt-4
-                    whitespace-pre-wrap
-                    text-zinc-300
-                  "
-                >
-                  {
-                    selectedBooking.issueDescription ||
-                    "No issue description provided."
-                  }
-                </p>
-              </div>
-
-              {/* Location */}
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-white/[0.02]
-                  p-6
-                "
-              >
-                <h3
-                  className="
-                    text-xl
-                    font-semibold
-                    text-white
-                  "
-                >
-                  Location
-                </h3>
-
-                {selectedBooking.locationOnCall ? (
-                  <div
-                    className="
-                      mt-4
-                      flex
-                      items-center
-                      gap-3
-                      text-yellow-300
-                    "
-                  >
-                    <MapPin size={18} />
-                    Discussion On Call
-                  </div>
-                ) : (
-                  <div
-                    className="
-                      mt-6
-                      grid
-                      gap-4
-                      md:grid-cols-2
-                    "
-                  >
-                    <p className="text-zinc-300">
-                      Address :
-                      {" "}
-                      {
-                        selectedBooking.address ||
-                        "N/A"
-                      }
-                    </p>
-
-                    <p className="text-zinc-300">
-                      Suburb :
-                      {" "}
-                      {
-                        selectedBooking.suburb ||
-                        "N/A"
-                      }
-                    </p>
-
-                    <p className="text-zinc-300">
-                      Postcode :
-                      {" "}
-                      {
-                        selectedBooking.postcode ||
-                        "N/A"
-                      }
-                    </p>
-
-                    <p className="text-zinc-300">
-                      State :
-                      {" "}
-                      {
-                        selectedBooking.state ||
-                        "N/A"
-                      }
-                    </p>
-                  </div>
-                )}
-              </div>
-
+                
+              )}
+              
             </div>
+            <div className="mb-10 mt-8">
+
+  <button
+    onClick={() =>
+      setSelectedBooking(null)
+    }
+    className="
+      w-full
+      rounded-2xl
+      bg-red-600
+      py-4
+      font-semibold
+      text-white
+      transition-all
+      hover:bg-red-700
+    "
+  >
+    Close Booking Details
+  </button>
+
+</div>
+
           </div>
         </div>
       )}
+
 <div className="h-[3000px] bg-red-500/10" />
     </div>
   );

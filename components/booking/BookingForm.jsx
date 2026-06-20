@@ -63,6 +63,11 @@ serviceName: "",
   issueDescription: "",
   
 });
+
+const [blockedDates, setBlockedDates] =
+  useState([]);
+
+
 const handleNextStep = () => {
   setStep((prev) => prev + 1);
 
@@ -90,10 +95,40 @@ useEffect(() => {
     const res = await fetch("/api/services");
     const data = await res.json();
 
-    setServices(data.services || []);
+    setServices(data);
   };
 
   fetchServices();
+}, []);
+
+
+useEffect(() => {
+
+  const fetchBlockedDates =
+    async () => {
+
+      try {
+
+        const res =
+          await fetch(
+            "/api/availability"
+          );
+
+        const data =
+          await res.json();
+
+        setBlockedDates(data);
+
+      } catch (error) {
+
+        console.log(error);
+
+      }
+
+    };
+
+  fetchBlockedDates();
+
 }, []);
 
 
@@ -222,6 +257,7 @@ const validateServiceStep = () => {
 };
 
 const validateLocationStep = () => {
+
   const newErrors = {};
 
   if (!formData.preferredDate) {
@@ -234,12 +270,23 @@ const validateLocationStep = () => {
       "Please select a time";
   }
 
+  const isBlockedDate =
+    blockedDates.some(
+      (item) =>
+        item.date.split("T")[0] ===
+        formData.preferredDate
+    );
+
+  if (isBlockedDate) {
+    newErrors.preferredDate =
+      "This date is unavailable";
+  }
+
   setErrors(newErrors);
 
   return Object.keys(newErrors)
     .length === 0;
 };
-
 const handleVehicleNext = () => {
   if (validateVehicleStep()) {
     handleNextStep();
@@ -309,6 +356,7 @@ return ( <div>
   formData={formData}
   setFormData={setFormData}
   errors={errors}
+  blockedDates={blockedDates}
   prevStep={() => setStep(3)}
   nextStep={handleLocationNext}
 />

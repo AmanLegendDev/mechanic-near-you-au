@@ -802,12 +802,39 @@ export default function CancelledBookingsPage() {
                 </div>
               </div>
             </div>
+            <div className="mb-10 mt-8">
+
+  <button
+    onClick={() =>
+      setSelectedBooking(null)
+    }
+    className="
+      w-full
+      rounded-2xl
+      bg-red-600
+      py-4
+      font-semibold
+      text-white
+      transition-all
+      hover:bg-red-700
+    "
+  >
+    Close Booking Details
+  </button>
+
+</div>
 
             <div className="h-10" />
 
           </div>
+          
         </div>
+        
+        
+        
       )}
+      
     </div>
+    
   );
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { connectDB } from "@/app/lib/db";
+import BlockedDate from "@/models/BlockedDate";
 
 import Booking from "@/models/Booking";
 import Service from "@/models/Service";
@@ -30,12 +31,16 @@ export async function GET() {
     const totalServices =
       await Service.countDocuments();
 
+      const blockedDates =
+  await BlockedDate.countDocuments();
+
     return NextResponse.json({
       pendingBookings,
       completedBookings,
       cancelledBookings,
       totalBookings,
       totalServices,
+      blockedDates
     });
 
   } catch (error) {

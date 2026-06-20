@@ -3,12 +3,13 @@
 import { useState } from "react";
 
 export default function LocationStep({
-formData,
-setFormData,
-nextStep,
-prevStep,
-reviewBooking,
-errors
+  formData,
+  setFormData,
+  nextStep,
+  prevStep,
+  reviewBooking,
+  errors,
+  blockedDates,
 }) {
 const [discussOnCall, setDiscussOnCall] =
 useState(false);
@@ -19,6 +20,13 @@ const availabilityOptions = [
 "Tomorrow",
 "This Week",
 ];
+
+const isBlockedDate =
+  blockedDates.some(
+    (item) =>
+      item.date.split("T")[0] ===
+      formData.preferredDate
+  );
 
 return ( <div className="space-y-8">
 
@@ -192,6 +200,26 @@ return ( <div className="space-y-8">
       : "border-white/10 focus:border-blue-500"
   }`}
       />
+
+      {
+  blockedDates.some(
+    (item) =>
+      item.date.split("T")[0] ===
+      formData.preferredDate
+  ) && (
+    <p
+      className="
+        mt-2
+        text-sm
+        font-medium
+        text-red-400
+      "
+    >
+      This date is unavailable.
+      Please select another date.
+    </p>
+  )
+}
       {errors?.preferredDate && (
   <p className="mt-2 text-sm font-medium text-red-400">
     {errors.preferredDate}
@@ -263,9 +291,32 @@ return ( <div className="space-y-8">
   
 <button
   onClick={nextStep}
-  className="rounded-2xl bg-blue-600 px-8 py-3 font-semibold hover:bg-blue-500"
+  disabled={isBlockedDate}
+  className={`
+    rounded-2xl
+    px-8
+    py-3
+    font-semibold
+    text-white
+    transition-all
+
+    ${
+      isBlockedDate
+        ? `
+          cursor-not-allowed
+          bg-zinc-700
+          opacity-50
+        `
+        : `
+          bg-blue-600
+          hover:bg-blue-500
+        `
+    }
+  `}
 >
-  Review Booking
+  {isBlockedDate
+    ? "Date Unavailable"
+    : "Review Booking"}
 </button>
 
 

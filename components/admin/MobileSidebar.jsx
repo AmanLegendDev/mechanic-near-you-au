@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +10,7 @@ import {
   ClipboardList,
   X,
   LogOut
+  ,CalendarX2
 } from "lucide-react";
 
 export default function MobileSidebar({
@@ -18,30 +19,74 @@ export default function MobileSidebar({
   const pathname = usePathname();
 
   const links = [
-    {
-      name: "Dashboard",
-      href: "/admin/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "Add Service",
-      href: "/admin/services/add",
-      icon: Wrench,
-    },
-    {
-      name: "Manage Services",
-      href: "/admin/services/manage",
-      icon: Settings,
-    },
-    {
-      name: "Bookings",
-      href: "/admin/bookings",
-      icon: ClipboardList,
-    },
-  ];
+  {
+    name: "Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    name: "Add Service",
+    href: "/admin/services/add",
+    icon: Wrench,
+  },
+  {
+    name: "Manage Services",
+    href: "/admin/services/manage",
+    icon: Settings,
+  },
+  {
+    name: "Availability",
+    href: "/admin/availability",
+    icon: CalendarX2,
+  },
+  {
+    name: "Bookings",
+    href: "/admin/bookings",
+    icon: ClipboardList,
+  },
+];
+
+const router = useRouter();
+
+const handleLogout =
+  async () => {
+
+    try {
+
+      await fetch(
+        "/api/admin/logout",
+        {
+          method: "POST",
+        }
+      );
+
+      setSidebarOpen(false);
+
+      router.push("/login");
+
+      router.refresh();
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+  };
 
   return (
-    <div className="h-screen w-[280px] bg-[#050505] border-r border-white/10">
+    <div
+  className="
+    fixed
+    right-0
+    top-0
+    h-screen
+    w-[280px]
+    bg-[#050505]
+    border-l
+    border-white/10
+    shadow-2xl
+  "
+>
 
       <div className="flex items-center justify-between p-5 border-b border-white/10">
         <div className="flex items-center gap-3">
@@ -94,18 +139,19 @@ export default function MobileSidebar({
       </div>
       <div className="border-t border-white/10 p-4">
 
-        <button
-          className="
-            flex w-full items-center gap-3
-            rounded-2xl px-4 py-3
-            text-red-400 transition-all
-            hover:bg-red-500/10
-            hover:text-red-300
-          "
-        >
-          <LogOut size={18} />
-          Logout
-        </button>
+ <button
+  onClick={handleLogout}
+  className="
+    flex w-full items-center gap-3
+    rounded-2xl px-4 py-3
+    text-red-400 transition-all
+    hover:bg-red-500/10
+    hover:text-red-300
+  "
+>
+  <LogOut size={18} />
+  Logout
+</button>
 
         <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-center">
           <p className="text-xs text-zinc-500">

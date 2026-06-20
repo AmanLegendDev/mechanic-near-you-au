@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,33 +10,66 @@ import {
   ClipboardList,
   LogOut,
   ChevronRight,
+  CalendarX2
 } from "lucide-react";
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   const links = [
-    {
-      name: "Dashboard",
-      href: "/admin/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "Add Service",
-      href: "/admin/services/add",
-      icon: Wrench,
-    },
-    {
-      name: "Manage Services",
-      href: "/admin/services/manage",
-      icon: Settings,
-    },
-    {
-      name: "Bookings",
-      href: "/admin/bookings",
-      icon: ClipboardList,
-    },
-  ];
+  {
+    name: "Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    name: "Add Service",
+    href: "/admin/services/add",
+    icon: Wrench,
+  },
+  {
+    name: "Manage Services",
+    href: "/admin/services/manage",
+    icon: Settings,
+  },
+  {
+    name: "Availability",
+    href: "/admin/availability",
+    icon: CalendarX2,
+  },
+  {
+    name: "Bookings",
+    href: "/admin/bookings",
+    icon: ClipboardList,
+  },
+];
+
+const router = useRouter();
+
+const handleLogout =
+  async () => {
+
+    try {
+
+      await fetch(
+        "/api/admin/logout",
+        {
+          method: "POST",
+        }
+      );
+
+      router.push(
+        "/login"
+      );
+
+      router.refresh();
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+  };
 
   return (
    <aside className="fixed left-0 top-0 z-50 hidden h-screen w-72 flex-col border-r border-white/10 bg-[#050505] lg:flex">
@@ -125,17 +158,18 @@ export default function Sidebar() {
       <div className="border-t border-white/10 p-4">
 
         <button
-          className="
-            flex w-full items-center gap-3
-            rounded-2xl px-4 py-3
-            text-red-400 transition-all
-            hover:bg-red-500/10
-            hover:text-red-300
-          "
-        >
-          <LogOut size={18} />
-          Logout
-        </button>
+  onClick={handleLogout}
+  className="
+    flex w-full items-center gap-3
+    rounded-2xl px-4 py-3
+    text-red-400 transition-all
+    hover:bg-red-500/10
+    hover:text-red-300
+  "
+>
+  <LogOut size={18} />
+  Logout
+</button>
 
         <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-center">
           <p className="text-xs text-zinc-500">

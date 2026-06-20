@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+import { useRouter } from "next/navigation";
 import {
   Search,
   Wrench,
@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 export default function ManageServicesPage() {
-
+const router = useRouter();
   const [services, setServices] =
     useState([]);
 
@@ -759,6 +759,25 @@ export default function ManageServicesPage() {
                   >
                     View Details
                   </button>
+
+                  <button
+  onClick={() =>
+    router.push(
+      `/admin/services/edit/${service._id}`
+    )
+  }
+  className="
+    rounded-2xl
+    bg-blue-600
+    py-3
+    text-white
+    font-medium
+    transition-all
+    hover:bg-blue-700
+  "
+>
+  Edit Service
+</button>
 
                   <div
                     className="
