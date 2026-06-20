@@ -33,6 +33,30 @@ export default function AllBookingsPage() {
     fetchBookings();
   }, []);
 
+
+  useEffect(() => {
+
+  if (selectedBooking) {
+
+    document.body.style.overflow =
+      "hidden";
+
+  } else {
+
+    document.body.style.overflow =
+      "auto";
+
+  }
+
+  return () => {
+
+    document.body.style.overflow =
+      "auto";
+
+  };
+
+}, [selectedBooking]);
+
   const fetchBookings =
     async () => {
       try {

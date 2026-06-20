@@ -392,23 +392,39 @@ export default function CancelledBookingsPage() {
               />
 
               <button
-                onClick={() =>
-                  setSelectedBooking(null)
-                }
-                style={{
-                  position: "absolute",
-                  top: "24px",
-                  right: "24px",
-                  width: "48px",
-                  height: "48px",
-                  background: "#ef4444",
-                  borderRadius: "999px",
-                  zIndex: 999999,
-                  color: "white",
-                }}
-              >
-                <X size={20} />
-              </button>
+  onClick={() =>
+    setSelectedBooking(null)
+  }
+  style={{
+    position: "absolute",
+    top: "24px",
+    right: "24px",
+    width: "52px",
+    height: "52px",
+    zIndex: 999999,
+  }}
+  className="
+    flex
+    items-center
+    justify-center
+    rounded-full
+    border
+    border-white/10
+    bg-white/5
+    backdrop-blur-xl
+    text-white
+    transition-all
+    duration-300
+    hover:bg-red-500
+    hover:border-red-500
+    hover:scale-110
+  "
+>
+  <X
+    size={24}
+    strokeWidth={2.5}
+  />
+</button>
 
               <div className="relative">
                 <span

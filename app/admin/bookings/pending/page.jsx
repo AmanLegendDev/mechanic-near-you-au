@@ -28,6 +28,30 @@ export default function PendingBookingsPage() {
     fetchBookings();
   }, []);
 
+
+  useEffect(() => {
+
+  if (selectedBooking) {
+
+    document.body.style.overflow =
+      "hidden";
+
+  } else {
+
+    document.body.style.overflow =
+      "auto";
+
+  }
+
+  return () => {
+
+    document.body.style.overflow =
+      "auto";
+
+  };
+
+}, [selectedBooking]);
+
   const fetchBookings =
     async () => {
       try {
@@ -825,7 +849,7 @@ export default function PendingBookingsPage() {
         </div>
       )}
 
-<div className="h-[3000px] bg-red-500/10" />
+
     </div>
   );
 }
