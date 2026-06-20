@@ -62,7 +62,7 @@ export async function POST(req) {
           body.estimatedTime,
 
         startingPrice:
-          body.startingPrice,
+  Number(body.startingPrice),
 
         featured:
           body.featured,
@@ -71,7 +71,7 @@ export async function POST(req) {
           body.status,
 
         displayOrder:
-          body.displayOrder,
+  Number(body.displayOrder),
 
         serviceDetails:
           body.serviceDetails || [],

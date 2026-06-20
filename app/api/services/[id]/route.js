@@ -60,17 +60,31 @@ export async function PATCH(
     const body =
       await req.json();
 
-    const service =
-      await Service.findByIdAndUpdate(
-        id,
-        {
-          ...body,
-        },
-        {
-          returnDocument:
-            "after",
-        }
-      );
+   const service =
+  await Service.findByIdAndUpdate(
+    id,
+    {
+      ...body,
+
+      startingPrice:
+        body.startingPrice
+          ? Number(
+              body.startingPrice
+            )
+          : undefined,
+
+      displayOrder:
+        body.displayOrder
+          ? Number(
+              body.displayOrder
+            )
+          : undefined,
+    },
+    {
+      returnDocument:
+        "after",
+    }
+  );
 
     if (!service) {
       return NextResponse.json(
