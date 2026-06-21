@@ -55,18 +55,16 @@ useEffect(() => {
 
       {/* Hero */}
 
-      <section
-        className="
-          relative
-          overflow-hidden
-          min-h-[85vh]
-          flex
-          items-center
-           pt-24  
-           
-           p-2
-        "
-      >
+  <section
+  className="
+    relative
+    overflow-hidden
+    min-h-[85vh]
+    flex
+    items-center
+    pt-24
+  "
+>
 
         {/* Background Image */}
 
@@ -178,7 +176,7 @@ useEffect(() => {
                 flex
                 flex-col
                 gap-4
-                pb-32
+                
                 sm:flex-row
               "
             >
@@ -237,17 +235,13 @@ useEffect(() => {
       {/* Part 2 Here */}
     
 
-      <section
-        className="
-          relative
-          border-y
-          
-          bg-[#050505]
-          py-20
-          p-4
-        "
-      >
-
+  <section
+  className="
+    relative
+    bg-[#050505]
+    py-20
+  "
+>
         <div
           className="
             absolute
