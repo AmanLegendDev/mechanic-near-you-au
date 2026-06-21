@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { X } from "lucide-react";
 
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
@@ -65,20 +66,22 @@ export default async function ServiceDetailsPage({
 
         {/* Featured Image */}
 
-        <div
-          className="
-            relative
-            h-[320px]
-            md:h-[600px]
-          "
-        >
-       <img
+<div
+  className="
+    relative
+    h-[280px]
+    md:h-[420px]
+    lg:h-[480px]
+  "
+>
+<img
   src={service.featuredImage}
   alt={service.title}
   className="
     h-full
     w-full
     object-cover
+    object-center
   "
 />
           <div
@@ -91,7 +94,33 @@ export default async function ServiceDetailsPage({
               to-black/20
             "
           />
+
+            <Link
+    href="/services"
+    className="
+      absolute
+      top-5
+      right-5
+      z-30
+      flex
+      h-12
+      w-12
+      items-center
+      justify-center
+      rounded-full
+      border
+      border-white/10
+      bg-black/60
+      backdrop-blur-xl
+      transition-all
+      hover:bg-blue-600
+    "
+  >
+    <X size={20} />
+  </Link>
+
         </div>
+        
 
         {/* Hero Content */}
 
