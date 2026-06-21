@@ -3,6 +3,11 @@ import Hero from "../components/Hero";
 import FeaturedServices from "../components/FeaturedServices";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import HowItWorks from "@/components/HowItWorks";
+import ServiceAreas from "@/components/ServiceAreas";
+import EmergencyAssistance from "@/components/EmergencyAssistance";
+import FAQSection from "@/components/FAQSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
 
 export default function Home() {
@@ -13,7 +18,11 @@ export default function Home() {
       <FeaturedServices/>
       <WhyChooseUs/>
       <HowItWorks/>
-      
+      <ServiceAreas/>
+      <EmergencyAssistance/>
+      <FAQSection/>
+      <ContactSection/>
+      <Footer />
     </>
   );
 }

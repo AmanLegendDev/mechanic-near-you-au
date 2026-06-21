@@ -220,28 +220,29 @@ setServices(
                     {service.description}
                   </p>
 
-                  <div
-                    className="
-                    mt-auto
-                    flex
-                    items-center
-                    gap-2
-                    pt-5
-                    font-medium
-                    text-blue-400
-                  "
-                  >
-                    Learn More
+                  <Link
+  href={`/services/${service.slug}`}
+  className="
+    mt-auto
+    flex
+    items-center
+    gap-2
+    pt-5
+    font-medium
+    text-blue-400
+  "
+>
+  Learn More
 
-                    <ArrowRight
-                      size={18}
-                      className="
-                      transition-transform
-                      duration-300
-                      group-hover:translate-x-2
-                    "
-                    />
-                  </div>
+  <ArrowRight
+    size={18}
+    className="
+      transition-transform
+      duration-300
+      group-hover:translate-x-2
+    "
+  />
+</Link>
                 </div>
               </motion.div>
             ))}

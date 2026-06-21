@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Nav from "@/components/Nav";
 import { useEffect, useState } from "react";
 import ReviewStep from "@/components/booking/ReviewStep";
+import Footer from "@/components/Footer";
 
 export default function ReviewBookingPage() {
   const [formData, setFormData] = useState(null);
@@ -65,6 +66,7 @@ const router = useRouter();
      submitBooking={submitBooking}
       loading={false}
     />
+    <div className="p-4"><Footer /></div>
     </>
   );
 }

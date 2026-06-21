@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Wrench } from "lucide-react";
 import { useEffect, useState } from "react";
 import Nav from "@/components/Nav";
-
+import Footer from "@/components/Footer";
 export default function ServicesPage() {
     const [services, setServices] =
   useState([]);
@@ -851,6 +851,7 @@ useEffect(() => {
         </div>
 
       </section>
+      <div className="p-4"><Footer/></div>
     </main>
     </>
     

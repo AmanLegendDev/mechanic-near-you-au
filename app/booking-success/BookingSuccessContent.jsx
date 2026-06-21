@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer"
 
 export default function BookingSuccessPage() {
   const searchParams = useSearchParams();
@@ -190,7 +191,7 @@ export default function BookingSuccessPage() {
           </div>
 
         </div>
-
+<div className="p-4"><Footer/></div>
       </main>
     </>
   );

@@ -1,0 +1,339 @@
+"use client";
+
+import {
+  Phone,
+  Mail,
+  MapPin,
+  ArrowRight,
+} from "lucide-react";
+
+export default function ContactSection() {
+  return (
+    <section
+      className="
+        relative
+        overflow-hidden
+        py-24
+      "
+    >
+
+      {/* Glow */}
+
+      <div
+        className="
+          absolute
+          left-0
+          top-0
+          h-96
+          w-96
+          bg-blue-500/10
+          blur-[140px]
+        "
+      />
+
+      <div
+        className="
+          absolute
+          right-0
+          bottom-0
+          h-96
+          w-96
+          bg-blue-500/10
+          blur-[140px]
+        "
+      />
+
+      <div
+        className="
+          container
+          mx-auto
+          max-w-7xl
+          px-6
+        "
+      >
+
+        {/* Heading */}
+
+        <div className="text-center">
+
+          <span
+            className="
+              rounded-full
+              border
+              border-blue-500/20
+              bg-blue-500/10
+              px-4
+              py-2
+              text-sm
+              text-blue-300
+            "
+          >
+            Contact Us
+          </span>
+
+          <h2
+            className="
+              mt-6
+              text-4xl
+              font-bold
+              text-white
+              md:text-5xl
+            "
+          >
+            Need Help With
+            Your Vehicle?
+          </h2>
+
+          <p
+            className="
+              mx-auto
+              mt-5
+              max-w-2xl
+              text-zinc-400
+            "
+          >
+            Contact our mobile mechanic
+            team for bookings, roadside
+            assistance, diagnostics and
+            general enquiries.
+          </p>
+
+        </div>
+
+        {/* Cards */}
+
+        <div
+          className="
+            mt-16
+            grid
+            gap-6
+            md:grid-cols-3
+          "
+        >
+
+          {/* Phone */}
+
+          <a
+            href="tel:+61406396397"
+            className="
+              group
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-8
+              backdrop-blur-xl
+              transition-all
+              duration-300
+              hover:border-blue-500/30
+              hover:-translate-y-1
+            "
+          >
+
+            <div
+              className="
+                flex
+                h-14
+                w-14
+                items-center
+                justify-center
+                rounded-2xl
+                bg-blue-500/10
+                text-blue-400
+              "
+            >
+              <Phone size={26} />
+            </div>
+
+            <h3
+              className="
+                mt-6
+                text-xl
+                font-bold
+                text-white
+              "
+            >
+              Call Us
+            </h3>
+
+            <p
+              className="
+                mt-3
+                text-zinc-400
+              "
+            >
+              Speak directly with
+              our mechanic.
+            </p>
+
+            <div
+              className="
+                mt-6
+                flex
+                items-center
+                gap-2
+                text-blue-400
+              "
+            >
+              +61 406 396 397
+
+              <ArrowRight
+                size={18}
+                className="
+                  transition-transform
+                  duration-300
+                  group-hover:translate-x-2
+                "
+              />
+            </div>
+
+          </a>
+
+          {/* Email */}
+
+          <a
+            href="mailto:info@mobilemechanic.com.au"
+            className="
+              group
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-8
+              backdrop-blur-xl
+              transition-all
+              duration-300
+              hover:border-blue-500/30
+              hover:-translate-y-1
+            "
+          >
+
+            <div
+              className="
+                flex
+                h-14
+                w-14
+                items-center
+                justify-center
+                rounded-2xl
+                bg-blue-500/10
+                text-blue-400
+              "
+            >
+              <Mail size={26} />
+            </div>
+
+            <h3
+              className="
+                mt-6
+                text-xl
+                font-bold
+                text-white
+              "
+            >
+              Email Us
+            </h3>
+
+            <p
+              className="
+                mt-3
+                text-zinc-400
+              "
+            >
+              Send us your enquiry
+              anytime.
+            </p>
+
+            <div
+              className="
+                mt-6
+                flex
+                items-center
+                gap-2
+                text-blue-400
+                break-all
+              "
+            >
+              info@mobilemechanic.com.au
+
+              <ArrowRight
+                size={18}
+                className="
+                  transition-transform
+                  duration-300
+                  group-hover:translate-x-2
+                "
+              />
+            </div>
+
+          </a>
+
+          {/* Service Area */}
+
+          <div
+            className="
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-8
+              backdrop-blur-xl
+            "
+          >
+
+            <div
+              className="
+                flex
+                h-14
+                w-14
+                items-center
+                justify-center
+                rounded-2xl
+                bg-blue-500/10
+                text-blue-400
+              "
+            >
+              <MapPin size={26} />
+            </div>
+
+            <h3
+              className="
+                mt-6
+                text-xl
+                font-bold
+                text-white
+              "
+            >
+              Service Areas
+            </h3>
+
+            <p
+              className="
+                mt-3
+                text-zinc-400
+              "
+            >
+              Wyndham Vale, Werribee,
+              Hoppers Crossing,
+              Tarneit, Point Cook
+              & Eynesbury.
+            </p>
+
+            <div
+              className="
+                mt-6
+                text-blue-400
+              "
+            >
+              Mobile Service Coverage
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  );
+}

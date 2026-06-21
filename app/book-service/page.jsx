@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import BookingForm from "@/components/booking/BookingForm";
+import Footer from "@/components/Footer";
 
 export default function BookServicePage() {
   return (
@@ -161,6 +162,7 @@ export default function BookServicePage() {
         </div>
 
       </section>
+      <div className="p-4"><Footer /></div>
     </main>
     
     </>

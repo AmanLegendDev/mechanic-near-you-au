@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { X } from "lucide-react";
+import Footer from "@/components/Footer";
 
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
@@ -963,7 +964,7 @@ export default async function ServiceDetailsPage({
         </div>
 
       </section>
-
+<div className="p-4"><Footer/></div>
     </main>
   );
 }
