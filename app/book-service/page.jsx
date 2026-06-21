@@ -1,4 +1,4 @@
-
+import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import BookingForm from "@/components/booking/BookingForm";
 
@@ -95,9 +95,11 @@ export default function BookServicePage() {
 
           <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.02] p-6 backdrop-blur-xl md:p-10">
 
-            <BookingForm />
+  <Suspense fallback={<div>Loading...</div>}>
+    <BookingForm />
+  </Suspense>
 
-          </div>
+</div>
 
           {/* Sidebar */}
 
