@@ -60,12 +60,14 @@ pr-12
       {/* Service Card */}
 
       <div className="rounded-[28px] border border-white/10 bg-white/[0.02] p-8">
+      
 
         <h3 className="mb-6 text-lg font-semibold text-white">
           Select Service
         </h3>
 
         <select
+        disabled={!!formData.serviceId}
           value={formData.serviceId}
           onChange={(e) => {
             const selected = services.find(
@@ -104,8 +106,26 @@ pr-12
     {errors.serviceId}
   </p>
 )}
+{formData.serviceId && (
 
+  
+
+    <p
+      className="
+        text-sm
+        text-blue-300
+      "
+    >
+     Service Selected 
+    </p>
+
+    
+
+  
+
+)}
       </div>
+      
 
       {/* Issue Description */}
 

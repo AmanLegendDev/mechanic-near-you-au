@@ -4,7 +4,10 @@ import { useRef, useState,useEffect } from "react";
 
 import ServiceDetailsStep from "./ServiceDetailsStep";
 
-
+import {
+  
+  useSearchParams,
+} from "next/navigation";
 import ProgressBar from "./ProgressBar";
 import VehicleStep from "./VehicleStep";
 import CustomerStep from "./CustomerStep";
@@ -16,6 +19,12 @@ export default function BookingForm() {
 const [step, setStep] = useState(1);
 const progressRef = useRef(null);
 const router = useRouter();
+
+const searchParams =
+  useSearchParams();
+
+const serviceFromUrl =
+  searchParams.get("service");
 const [loading, setLoading] =
 useState(false);
 
@@ -100,6 +109,41 @@ useEffect(() => {
 
   fetchServices();
 }, []);
+
+useEffect(() => {
+
+  if (
+    serviceFromUrl &&
+    services.length > 0
+  ) {
+
+    const selectedService =
+      services.find(
+        (service) =>
+          service._id ===
+          serviceFromUrl
+      );
+
+    if (selectedService) {
+
+      setFormData((prev) => ({
+        ...prev,
+
+        serviceId:
+          selectedService._id,
+
+        serviceName:
+          selectedService.title,
+      }));
+
+    }
+
+  }
+
+}, [
+  serviceFromUrl,
+  services,
+]);
 
 
 useEffect(() => {

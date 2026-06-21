@@ -263,7 +263,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    href="tel:+61000000000"
+    href="tel:+61406396397"
     className="
       flex
       items-center
