@@ -62,6 +62,9 @@ useEffect(() => {
           min-h-[85vh]
           flex
           items-center
+           pt-32  
+           
+           p-6
         "
       >
 
@@ -175,6 +178,7 @@ useEffect(() => {
                 flex
                 flex-col
                 gap-4
+                pb-32
                 sm:flex-row
               "
             >
@@ -240,6 +244,7 @@ useEffect(() => {
           border-white/10
           bg-[#050505]
           py-20
+          p-4
         "
       >
 
@@ -348,7 +353,7 @@ useEffect(() => {
         className="
           relative
           overflow-hidden
-          bg-black
+          bg-[#050505]
           py-24
         "
       >
