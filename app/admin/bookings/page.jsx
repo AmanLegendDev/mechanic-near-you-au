@@ -9,6 +9,9 @@ import {
   XCircle,
   Search,
 } from "lucide-react";
+import {
+  formatMelbourneDateTime,
+} from "@/app/lib/timezone";
 
 export default function AllBookingsPage() {
   const [bookings, setBookings] =
@@ -712,9 +715,9 @@ export default function AllBookingsPage() {
                           text-white
                         "
                       >
-                        {new Date(
-                          booking.createdAt
-                        ).toLocaleDateString()}
+                        {formatMelbourneDateTime(
+ booking.createdAt
+)}
                       </p>
                     </div>
 
@@ -1031,9 +1034,9 @@ export default function AllBookingsPage() {
                 <p className="text-zinc-300">
                   Created :
                   {" "}
-                  {new Date(
-                    selectedBooking.createdAt
-                  ).toLocaleString()}
+                  {formatMelbourneDateTime(
+ selectedBooking.createdAt
+)}
                 </p>
 
                 <p className="text-zinc-300">

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-
+import {
+  getMelbourneToday,
+} from "@/app/lib/timezone";
 export default function LocationStep({
   formData,
   setFormData,
@@ -181,11 +183,7 @@ return ( <div className="space-y-8">
       <input
         type="date"
         value={formData.preferredDate}
-        min={
-          new Date()
-            .toISOString()
-            .split("T")[0]
-        }
+      min={getMelbourneToday()}
         onChange={(e) =>
           setFormData({
             ...formData,

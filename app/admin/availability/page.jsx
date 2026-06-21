@@ -7,8 +7,19 @@ import {
   CalendarX2,
   Trash2,
 } from "lucide-react";
+import {
+  getMelbourneToday,
+  formatMelbourneDate,
+} from "@/app/lib/timezone";
 
 export default function AvailabilityPage() {
+
+  const [deleteId, setDeleteId] =
+  useState(null);
+
+  const [showDeleteModal,
+  setShowDeleteModal] =
+  useState(false);
 
   const [blockedDates,
     setBlockedDates] =
@@ -114,9 +125,7 @@ export default function AvailabilityPage() {
 
         setSelectedDate("");
 
-        alert(
-          "Date Blocked Successfully"
-        );
+        
 
       } catch (error) {
 
@@ -133,45 +142,42 @@ export default function AvailabilityPage() {
       }
     };
 
-  const removeDate =
-    async (id) => {
 
-      const confirmDelete =
-        window.confirm(
-          "Remove blocked date?"
-        );
+    const removeDate =
+  async (id) => {
+    try {
 
-      if (!confirmDelete)
-        return;
+      await fetch(
+        `/api/availability/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
 
-      try {
+      setBlockedDates(
+        (prev) =>
+          prev.filter(
+            (item) =>
+              item._id !== id
+          )
+      );
 
-        await fetch(
-          `/api/availability/${id}`,
-          {
-            method:
-              "DELETE",
-          }
-        );
+      setShowDeleteModal(false);
+      setDeleteId(null);
 
-        setBlockedDates(
-          (prev) =>
-            prev.filter(
-              (item) =>
-                item._id !== id
-            )
-        );
+    } catch (error) {
 
-      } catch (error) {
+      console.log(error);
 
-        console.log(error);
+      alert(
+        "Failed To Remove Date"
+      );
 
-        alert(
-          "Failed To Remove Date"
-        );
+    }
+  };
 
-      }
-    };  return (
+  return (
+    <>
     <div className="space-y-8">
 
       {/* Header */}
@@ -287,12 +293,10 @@ export default function AvailabilityPage() {
           >
             {
               blockedDates.filter(
-                (item) =>
-                  new Date(
-                    item.date
-                  ) >=
-                  new Date()
-              ).length
+  (item) =>
+    item.date >=
+    getMelbourneToday()
+).length
             }
           </h2>
 
@@ -385,11 +389,7 @@ export default function AvailabilityPage() {
           <input
             type="date"
             value={selectedDate}
-            min={
-              new Date()
-                .toISOString()
-                .split("T")[0]
-            }
+           min={getMelbourneToday()}
             onChange={(e) =>
               setSelectedDate(
                 e.target.value
@@ -603,19 +603,18 @@ export default function AvailabilityPage() {
                           text-white
                         "
                       >
-                        {new Date(
-                          item.date
-                        ).toLocaleDateString()}
+                        {formatMelbourneDate(
+  item.date
+)}
                       </h3>
 
                     </div>
 
                     <button
-                      onClick={() =>
-                        removeDate(
-                          item._id
-                        )
-                      }
+                     onClick={() => {
+  setDeleteId(item._id);
+  setShowDeleteModal(true);
+}}
                       className="
                         rounded-xl
                         bg-red-600
@@ -775,5 +774,97 @@ export default function AvailabilityPage() {
       </div>
 
     </div>
+    {showDeleteModal && (
+  <div
+    className="
+      fixed
+      inset-0
+      z-[9999]
+      flex
+      items-center
+      justify-center
+      bg-black/80
+      backdrop-blur-sm
+      p-4
+    "
+  >
+    <div
+      className="
+        w-full
+        max-w-md
+        rounded-3xl
+        border
+        border-red-500/20
+        bg-[#0b0b0b]
+        p-8
+      "
+    >
+      <h3
+        className="
+          text-2xl
+          font-bold
+          text-white
+        "
+      >
+        Delete Blocked Date?
+      </h3>
+
+      <p
+        className="
+          mt-3
+          text-zinc-400
+        "
+      >
+        This date will become
+        available for customer
+        bookings again.
+      </p>
+
+      <div
+        className="
+          mt-8
+          flex
+          gap-4
+        "
+      >
+        <button
+          onClick={() => {
+            setShowDeleteModal(
+              false
+            );
+            setDeleteId(null);
+          }}
+          className="
+            flex-1
+            rounded-2xl
+            border
+            border-white/10
+            py-3
+            text-white
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={() =>
+            removeDate(deleteId)
+          }
+          className="
+            flex-1
+            rounded-2xl
+            bg-red-600
+            py-3
+            font-semibold
+            text-white
+            hover:bg-red-700
+          "
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+)}</>
   );
 }

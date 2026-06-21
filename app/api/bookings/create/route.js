@@ -4,7 +4,7 @@ import Counter from "@/models/Counter";
 
 import Booking from "@/models/Booking";
 import Service from "@/models/Service";
-
+import BlockedDate from "@/models/BlockedDate";
 export async function POST(req) {
   try {
     await connectDB();
@@ -39,23 +39,43 @@ export async function POST(req) {
     }
 
   const counter =
-  await Counter.findOneAndUpdate(
-    {
-      name: "booking",
+await Counter.findOneAndUpdate(
+  {
+    name: "booking",
+  },
+  {
+    $inc: {
+      value: 1,
     },
-    {
-      $inc: {
-        value: 1,
-      },
-    },
-    {
-      new: true,
-    } 
-  );
+  },
+  {
+    new: true,
+    upsert: true,
+  }
+);
 
 const bookingId = `BK-${String(
   counter.value
 ).padStart(6, "0")}`;
+
+
+const blockedDate =
+  await BlockedDate.findOne({
+    date:
+      body.preferredDate,
+  });
+
+if (blockedDate) {
+  return NextResponse.json(
+    {
+      error:
+        "Selected date is unavailable",
+    },
+    {
+      status: 400,
+    }
+  );
+}
 
     const booking =
   await Booking.create({
