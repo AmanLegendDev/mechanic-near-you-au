@@ -55,14 +55,16 @@ useEffect(() => {
 
       {/* Hero */}
 
-  <section
+<section
   className="
     relative
     overflow-hidden
-    min-h-[85vh]
+    min-h-screen
     flex
     items-center
     pt-24
+    pb-16
+    lg:min-h-[85vh]
   "
 >
 
@@ -170,16 +172,14 @@ useEffect(() => {
               professional workmanship.
             </p>
 
-            <div
-              className="
-                mt-10
-                flex
-                flex-col
-                gap-4
-                
-                sm:flex-row
-              "
-            >
+      <div className="
+  mt-10
+  mb-8
+  flex
+  flex-col
+  gap-4
+  sm:flex-row
+">
 
               <Link
                 href="/booking"
