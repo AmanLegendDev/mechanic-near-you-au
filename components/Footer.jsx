@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   Mail,
-  MapPin,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -17,7 +16,7 @@ export default function Footer() {
         overflow-hidden
         border-t
         border-white/10
-        bg-[#050505]
+        bg-black
       "
     >
 
@@ -28,10 +27,11 @@ export default function Footer() {
           absolute
           left-0
           top-0
-          h-96
-          w-96
-          bg-blue-500/10
-          blur-[150px]
+          h-80
+          w-80
+          rounded-full
+          bg-blue-600/10
+          blur-[140px]
         "
       />
 
@@ -40,10 +40,11 @@ export default function Footer() {
           absolute
           right-0
           bottom-0
-          h-96
-          w-96
-          bg-blue-500/10
-          blur-[150px]
+          h-80
+          w-80
+          rounded-full
+          bg-blue-600/10
+          blur-[140px]
         "
       />
 
@@ -51,47 +52,50 @@ export default function Footer() {
         className="
           relative
           z-10
-          container
           mx-auto
           max-w-7xl
           px-6
           py-20
+          lg:px-8
         "
       >
+
+        {/* Top */}
 
         <div
           className="
             grid
-            gap-12
-            lg:grid-cols-4
+            gap-14
+            lg:grid-cols-[1.3fr_1fr_1fr]
           "
         >
 
-          {/* Brand */}
+          {/* Logo */}
 
           <div>
 
             <Image
               src="/logo.png"
-              alt="Logo"
-              width={170}
-              height={70}
+              alt="Mechanic Near You"
+              width={140}
+              height={50}
               className="h-auto w-auto"
             />
 
             <p
               className="
                 mt-6
-                max-w-sm
+                max-w-md
                 leading-relaxed
                 text-zinc-400
               "
             >
               Professional mobile mechanic
               services delivered directly
-              to your location with honest
-              pricing, quality workmanship
-              and reliable support.
+              to your location. Fast,
+              reliable and trusted vehicle
+              repairs, diagnostics and
+              maintenance.
             </p>
 
           </div>
@@ -103,7 +107,7 @@ export default function Footer() {
             <h3
               className="
                 text-lg
-                font-bold
+                font-semibold
                 text-white
               "
             >
@@ -152,52 +156,6 @@ export default function Footer() {
                 Book Service
               </Link>
 
-              <Link
-                href="/contact"
-                className="
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                Contact
-              </Link>
-
-            </div>
-
-          </div>
-
-          {/* Areas */}
-
-          <div>
-
-            <h3
-              className="
-                text-lg
-                font-bold
-                text-white
-              "
-            >
-              Service Areas
-            </h3>
-
-            <div
-              className="
-                mt-6
-                flex
-                flex-col
-                gap-4
-                text-zinc-400
-              "
-            >
-
-              <span>Wyndham Vale</span>
-              <span>Werribee</span>
-              <span>Hoppers Crossing</span>
-              <span>Tarneit</span>
-              <span>Point Cook</span>
-              <span>Eynesbury</span>
-
             </div>
 
           </div>
@@ -209,17 +167,19 @@ export default function Footer() {
             <h3
               className="
                 text-lg
-                font-bold
+                font-semibold
                 text-white
               "
             >
-              Contact Info
+              Contact
             </h3>
 
             <div
               className="
                 mt-6
-                space-y-5
+                flex
+                flex-col
+                gap-4
               "
             >
 
@@ -239,7 +199,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:info@mobilemechanic.com.au"
+                href="mailto:info@mechanicnearyou.com.au"
                 className="
                   flex
                   items-center
@@ -250,23 +210,8 @@ export default function Footer() {
                 "
               >
                 <Mail size={18} />
-                info@mobilemechanic.com.au
+                Email Support
               </a>
-
-              <div
-                className="
-                  flex
-                  items-start
-                  gap-3
-                  text-zinc-400
-                "
-              >
-                <MapPin
-                  size={18}
-                  className="mt-1"
-                />
-                Mobile Service Coverage
-              </div>
 
             </div>
 
@@ -274,20 +219,29 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Bar */}
+        {/* Divider */}
 
         <div
           className="
-          p-6
-            mt-16
+            my-10
+            h-px
+            w-full
+            bg-gradient-to-r
+            from-transparent
+            via-white/10
+            to-transparent
+          "
+        />
+
+        {/* Bottom */}
+
+        <div
+          className="
             flex
             flex-col
             items-center
             justify-between
             gap-6
-            border-t
-            border-white/10
-            pt-8
             text-center
             md:flex-row
           "
@@ -299,7 +253,9 @@ export default function Footer() {
               text-zinc-500
             "
           >
-            © {new Date().getFullYear()} All Rights Reserved. By Mechanic Near You
+            © 2026 All Rights Reserved.
+            <br />
+            By Mechanic Near You
           </p>
 
           <a
@@ -307,7 +263,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="
-            
+              group
               inline-flex
               items-center
               gap-2
@@ -317,16 +273,26 @@ export default function Footer() {
               hover:text-blue-400
             "
           >
-             Developed By
+            Developed By
+
             <span
               className="
                 font-semibold
-                text-blue-900
+                text-white
               "
             >
               Aman Digital Solutions
             </span>
 
+            <ArrowUpRight
+              size={16}
+              className="
+                transition-transform
+                duration-300
+                group-hover:translate-x-1
+                group-hover:-translate-y-1
+              "
+            />
           </a>
 
         </div>
