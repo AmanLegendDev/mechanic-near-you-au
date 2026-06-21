@@ -62,9 +62,9 @@ useEffect(() => {
           min-h-[85vh]
           flex
           items-center
-           pt-32  
+           pt-24  
            
-           p-6
+           p-2
         "
       >
 
@@ -235,13 +235,13 @@ useEffect(() => {
       </section>
 
       {/* Part 2 Here */}
-      {/* Stats Section */}
+    
 
       <section
         className="
           relative
           border-y
-          border-white/10
+          
           bg-[#050505]
           py-20
           p-4
