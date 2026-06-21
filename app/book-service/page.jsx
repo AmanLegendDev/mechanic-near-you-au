@@ -58,10 +58,10 @@ export default function BookServicePage() {
 
             <div className="rounded-2xl bg-white/[0.03] p-4 text-center">
               <p className="text-lg font-semibold text-white">
-                Fully Insured
+                  Experienced
               </p>
               <p className="mt-1 text-xs text-slate-400">
-                Trusted Professionals
+                Skilled Mechanics
               </p>
             </div>
 
