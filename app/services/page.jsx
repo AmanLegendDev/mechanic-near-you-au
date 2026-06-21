@@ -238,7 +238,7 @@ useEffect(() => {
           relative
           border-y
           border-white/10
-          bg-blue-600/10
+          bg-[#050505]
           py-20
         "
       >
@@ -284,7 +284,7 @@ useEffect(() => {
 
           <div
             className="
-              mt-6
+              mt-2
               text-center
             "
           >
