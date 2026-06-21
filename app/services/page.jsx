@@ -63,7 +63,7 @@ useEffect(() => {
     flex
     items-center
     pt-24
-    pb-16
+    pb-12
     lg:min-h-[85vh]
   "
 >
