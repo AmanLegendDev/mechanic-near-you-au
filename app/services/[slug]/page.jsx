@@ -1,0 +1,940 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { connectDB } from "@/app/lib/db";
+import Service from "@/models/Service";
+
+export async function generateMetadata({
+  params,
+}) {
+  const { slug } =
+    await params;
+
+  await connectDB();
+
+  const service =
+    await Service.findOne({
+      slug,
+      status: "active",
+    });
+
+  if (!service) {
+    return {
+      title: "Service Not Found",
+    };
+  }
+
+  return {
+    title: `${service.title} | Mechanic Near You`,
+    description:
+      service.shortDescription,
+  };
+}
+export default async function ServiceDetailsPage({
+  params,
+}) {
+
+  const { slug } =
+    await params;
+
+  await connectDB();
+
+  const service =
+    await Service.findOne({
+      slug,
+      status: "active",
+    }).lean();
+
+  if (!service) {
+    notFound();
+  }
+
+
+  return (
+    <main className="bg-black text-white">
+
+      {/* Hero Section */}
+
+      <section
+        className="
+          relative
+          overflow-hidden
+        "
+      >
+
+        {/* Featured Image */}
+
+        <div
+          className="
+            relative
+            h-[320px]
+            md:h-[600px]
+          "
+        >
+       <img
+  src={service.featuredImage}
+  alt={service.title}
+  className="
+    h-full
+    w-full
+    object-cover
+  "
+/>
+          <div
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-t
+              from-black
+              via-black/70
+              to-black/20
+            "
+          />
+        </div>
+
+        {/* Hero Content */}
+
+        <div
+          className="
+            mx-auto
+            max-w-6xl
+            px-6
+            py-14
+            lg:px-8
+          "
+        >
+
+          <div
+            className="
+              inline-flex
+              rounded-full
+              border
+              border-blue-500/20
+              bg-blue-500/10
+              px-5
+              py-2
+              text-sm
+              font-medium
+              text-blue-300
+            "
+          >
+            Premium Automotive Service 
+          </div>
+
+          <h1
+            className="
+              mt-6
+              text-4xl
+              font-bold
+              leading-tight
+              md:text-6xl
+            "
+          >
+            {service.title}
+          </h1>
+
+          <p
+            className="
+              mt-6
+              max-w-3xl
+              text-lg
+              leading-relaxed
+              text-zinc-400
+            "
+          >
+            {service.shortDescription}
+          </p>
+
+          {/* Price + Time */}
+
+          <div
+            className="
+              mt-10
+              flex
+              flex-wrap
+              gap-5
+            "
+          >
+
+            <div
+              className="
+                rounded-3xl
+                border
+                border-white/10
+                bg-white/[0.03]
+                px-8
+                py-6
+                backdrop-blur-xl
+              "
+            >
+              <p
+                className="
+                  text-xs
+                  uppercase
+                  tracking-wider
+                  text-zinc-500
+                "
+              >
+                Starting From
+              </p>
+
+              <h3
+                className="
+                  mt-2
+                  text-3xl
+                  font-bold
+                  text-blue-400
+                "
+              >
+                ${service.startingPrice}
+              </h3>
+            </div>
+
+            <div
+              className="
+                rounded-3xl
+                border
+                border-white/10
+                bg-white/[0.03]
+                px-8
+                py-6
+                backdrop-blur-xl
+              "
+            >
+              <p
+                className="
+                  text-xs
+                  uppercase
+                  tracking-wider
+                  text-zinc-500
+                "
+              >
+                Estimated Time
+              </p>
+
+              <h3
+                className="
+                  mt-2
+                  text-3xl
+                  font-bold
+                  text-white
+                "
+              >
+                {service.estimatedTime}
+              </h3>
+            </div>
+
+          </div>
+
+          {/* Buttons */}
+
+          <div
+            className="
+              mt-10
+              flex
+              flex-col
+              gap-4
+              sm:flex-row
+            "
+          >
+
+            <Link
+              href={`/book-service?service=${service._id}`}
+              className="
+                rounded-2xl
+                bg-blue-600
+                px-8
+                py-4
+                text-center
+                font-semibold
+                transition-all
+                hover:bg-blue-500
+                hover:shadow-[0_0_35px_rgba(37,99,235,0.4)]
+              "
+            >
+              Book This Service
+            </Link>
+
+            <a
+              href="tel:+61406396397"
+              className="
+                rounded-2xl
+                border
+                border-white/10
+                bg-white/5
+                px-8
+                py-4
+                text-center
+                font-semibold
+                transition-all
+                hover:bg-white/10
+              "
+            >
+              Call Now
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PART 2 START HERE */}
+            {/* About Service */}
+
+      <section
+        className="
+          py-24
+        "
+      >
+
+        <div
+          className="
+            mx-auto
+            max-w-6xl
+            px-6
+            lg:px-8
+          "
+        >
+
+          <div
+            className="
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-8
+              backdrop-blur-xl
+              md:p-12
+            "
+          >
+
+            <div
+              className="
+                inline-flex
+                rounded-full
+                border
+                border-blue-500/20
+                bg-blue-500/10
+                px-5
+                py-2
+                text-sm
+                font-medium
+                text-blue-300
+              "
+            >
+              About This Service
+            </div>
+
+            <h2
+              className="
+                mt-6
+                text-4xl
+                font-bold
+                md:text-5xl
+              "
+            >
+              Professional Service
+              Designed Around
+              Your Vehicle
+            </h2>
+
+            <div
+              className="
+                mt-8
+                h-px
+                w-full
+                bg-gradient-to-r
+                from-blue-500/30
+                via-white/10
+                to-transparent
+              "
+            />
+
+            <div
+              className="
+                mt-10
+                max-w-none
+                whitespace-pre-line
+                text-lg
+                leading-relaxed
+                text-zinc-400
+              "
+            >
+              {service.description}
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* What's Included */}
+
+      <section
+        className="
+          pb-24
+        "
+      >
+
+        <div
+          className="
+            mx-auto
+            max-w-6xl
+            px-6
+            lg:px-8
+          "
+        >
+
+          <div
+            className="
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-8
+              backdrop-blur-xl
+              md:p-12
+            "
+          >
+
+            <div
+              className="
+                inline-flex
+                rounded-full
+                border
+                border-blue-500/20
+                bg-blue-500/10
+                px-5
+                py-2
+                text-sm
+                font-medium
+                text-blue-300
+              "
+            >
+              What's Included
+            </div>
+
+            <h2
+              className="
+                mt-6
+                text-4xl
+                font-bold
+                md:text-5xl
+              "
+            >
+              Everything Included
+              In This Service
+            </h2>
+
+            <p
+              className="
+                mt-6
+                max-w-3xl
+                text-zinc-400
+              "
+            >
+              Every service is carried out
+              with attention to detail,
+              professional workmanship
+              and a focus on long-term
+              vehicle reliability.
+            </p>
+
+            <div
+              className="
+                mt-12
+                grid
+                gap-5
+                md:grid-cols-2
+              "
+            >
+
+              {service.serviceDetails?.map(
+                (item, index) => (
+
+                  <div
+                    key={index}
+                    className="
+                      flex
+                      items-start
+                      gap-4
+                      rounded-3xl
+                      border
+                      border-white/10
+                      bg-black/30
+                      p-6
+                    "
+                  >
+
+                    <div
+                      className="
+                        mt-1
+                        flex
+                        h-8
+                        w-8
+                        items-center
+                        justify-center
+                        rounded-full
+                        bg-blue-500/15
+                        text-blue-400
+                        font-bold
+                      "
+                    >
+                      ✓
+                    </div>
+
+                    <div>
+
+                      <p
+                        className="
+                          text-lg
+                          font-medium
+                          text-white
+                        "
+                      >
+                        {item}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                )
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PART 3 START HERE */}
+            {/* Gallery Section */}
+
+      {service.gallery &&
+        service.gallery.length > 0 && (
+
+        <section
+          className="
+            pb-24
+          "
+        >
+
+          <div
+            className="
+              mx-auto
+              max-w-6xl
+              px-6
+              lg:px-8
+            "
+          >
+
+            <div
+              className="
+                rounded-[32px]
+                border
+                border-white/10
+                bg-white/[0.03]
+                p-8
+                backdrop-blur-xl
+                md:p-12
+              "
+            >
+
+              <div
+                className="
+                  inline-flex
+                  rounded-full
+                  border
+                  border-blue-500/20
+                  bg-blue-500/10
+                  px-5
+                  py-2
+                  text-sm
+                  font-medium
+                  text-blue-300
+                "
+              >
+                Service Gallery
+              </div>
+
+              <h2
+                className="
+                  mt-6
+                  text-4xl
+                  font-bold
+                  md:text-5xl
+                "
+              >
+                See Our Work
+              </h2>
+
+              <p
+                className="
+                  mt-6
+                  max-w-3xl
+                  text-zinc-400
+                "
+              >
+                Take a closer look at
+                our professional mobile
+                mechanic service and
+                the quality workmanship
+                delivered to customers.
+              </p>
+
+              <div
+                className="
+                  mt-12
+                  grid
+                  gap-6
+                  md:grid-cols-2
+                "
+              >
+
+                {service.gallery.map(
+                  (
+                    image,
+                    index
+                  ) => (
+
+                    <div
+                      key={index}
+                      className="
+                        group
+                        overflow-hidden
+                        rounded-3xl
+                        border
+                        border-white/10
+                      "
+                    >
+
+                      <div
+                        className="
+                          relative
+                          h-[260px]
+                          md:h-[320px]
+                        "
+                      >
+
+                        <img
+                          src={image}
+                          alt={`${service.title} ${index + 1}`}
+                          
+                          className="
+                            object-cover
+                            transition-all
+                            duration-700
+                            group-hover:scale-110
+                          "
+                        />
+
+                        <div
+                          className="
+                            absolute
+                            inset-0
+                            bg-gradient-to-t
+                            from-black/60
+                            to-transparent
+                          "
+                        />
+
+                      </div>
+
+                    </div>
+
+                  )
+                )}
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      )}
+
+      {/* Premium Information Section */}
+
+      <section
+        className="
+          pb-24
+        "
+      >
+
+        <div
+          className="
+            mx-auto
+            max-w-6xl
+            px-6
+            lg:px-8
+          "
+        >
+
+          <div
+            className="
+              rounded-[32px]
+              border
+              border-white/10
+              bg-gradient-to-br
+              from-blue-500/5
+              to-white/[0.02]
+              p-8
+              backdrop-blur-xl
+              md:p-12
+            "
+          >
+
+            <div
+              className="
+                inline-flex
+                rounded-full
+                border
+                border-blue-500/20
+                bg-blue-500/10
+                px-5
+                py-2
+                text-sm
+                font-medium
+                text-blue-300
+              "
+            >
+              Why This Service Matters
+            </div>
+
+            <h2
+              className="
+                mt-6
+                text-4xl
+                font-bold
+                md:text-5xl
+              "
+            >
+              Protect Your Vehicle
+              Investment
+            </h2>
+
+            <p
+              className="
+                mt-8
+                text-lg
+                leading-relaxed
+                text-zinc-400
+              "
+            >
+              Regular servicing and
+              professional maintenance
+              help reduce costly repairs,
+              improve reliability and
+              keep your vehicle operating
+              safely and efficiently.
+            </p>
+
+            <p
+              className="
+                mt-6
+                text-lg
+                leading-relaxed
+                text-zinc-400
+              "
+            >
+              Our mobile mechanic service
+              is designed to save you time
+              while delivering workshop-
+              quality workmanship directly
+              to your location.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PART 4 START HERE */}
+            {/* Final CTA */}
+
+      <section
+        className="
+          pb-24
+        "
+      >
+
+        <div
+          className="
+            mx-auto
+            max-w-6xl
+            px-6
+            lg:px-8
+          "
+        >
+
+          <div
+            className="
+              relative
+              overflow-hidden
+              rounded-[36px]
+              border
+              border-blue-500/20
+              bg-gradient-to-br
+              from-blue-600/10
+              via-black
+              to-blue-600/5
+              p-8
+              text-center
+              md:p-16
+            "
+          >
+
+            {/* Glow */}
+
+            <div
+              className="
+                absolute
+                left-1/2
+                top-1/2
+                h-[350px]
+                w-[350px]
+                -translate-x-1/2
+                -translate-y-1/2
+                rounded-full
+                bg-blue-600/10
+                blur-[120px]
+              "
+            />
+
+            <div className="relative z-10">
+
+              <div
+                className="
+                  inline-flex
+                  rounded-full
+                  border
+                  border-blue-500/20
+                  bg-blue-500/10
+                  px-5
+                  py-2
+                  text-sm
+                  font-medium
+                  text-blue-300
+                "
+              >
+                Ready To Get Started?
+              </div>
+
+              <h2
+                className="
+                  mt-6
+                  text-4xl
+                  font-bold
+                  md:text-6xl
+                "
+              >
+                Book
+                {" "}
+                {service.title}
+                {" "}
+                Today
+              </h2>
+
+              <p
+                className="
+                  mx-auto
+                  mt-6
+                  max-w-3xl
+                  text-lg
+                  leading-relaxed
+                  text-zinc-400
+                "
+              >
+                Get professional mobile
+                mechanic service delivered
+                directly to your location.
+                Fast response, transparent
+                pricing and quality
+                workmanship you can trust.
+              </p>
+
+              <div
+                className="
+                  mt-10
+                  flex
+                  flex-col
+                  justify-center
+                  gap-4
+                  sm:flex-row
+                "
+              >
+
+                <Link
+                  href={`/book-service?service=${service._id}`}
+                  className="
+                    rounded-2xl
+                    bg-blue-600
+                    px-10
+                    py-4
+                    font-semibold
+                    text-white
+                    transition-all
+                    hover:bg-blue-500
+                    hover:shadow-[0_0_40px_rgba(37,99,235,0.45)]
+                  "
+                >
+                  Book This Service
+                </Link>
+
+                <a
+                  href="tel:+61406396397"
+                  className="
+                    rounded-2xl
+                    border
+                    border-white/10
+                    bg-white/5
+                    px-10
+                    py-4
+                    font-semibold
+                    text-white
+                    transition-all
+                    hover:bg-white/10
+                  "
+                >
+                  Call Now
+                </a>
+
+              </div>
+
+              <div className="mt-12">
+
+                <Link
+                  href="/services"
+                  className="
+                    text-sm
+                    font-medium
+                    text-zinc-400
+                    transition
+                    hover:text-white
+                  "
+                >
+                  ← Back To All Services
+                </Link>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  );
+}
