@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Menu, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 export default function Topbar({
   setSidebarOpen,
@@ -17,27 +18,37 @@ export default function Topbar({
   
 
 
+<Link
+  href="/admin/dashboard"
+  className="
+    flex
+    items-center
+    gap-3
+    transition-all
+    duration-300
+    hover:opacity-80
+  "
+>
+  <div className="relative h-11 w-11 overflow-hidden rounded-xl border border-blue-500/20 bg-white/5">
+    <Image
+      src="/logo.png"
+      alt="Logo"
+      fill
+      sizes="44px"
+      className="object-contain p-2"
+    />
+  </div>
 
-        <div className="flex items-center gap-3">
-          <div className="relative h-11 w-11 overflow-hidden rounded-xl border border-blue-500/20 bg-white/5">
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              fill
-              className="object-contain p-2"
-            />
-          </div>
+  <div>
+    <h1 className="text-lg font-bold text-white">
+      Mechanic Near You
+    </h1>
 
-          <div>
-            <h1 className="text-lg font-bold text-white">
-              Mechanic Near You
-            </h1>
-
-            <p className="text-xs text-zinc-500">
-              Admin Control Panel
-            </p>
-          </div>
-        </div>
+    <p className="text-xs text-zinc-500">
+      Admin Control Panel
+    </p>
+  </div>
+</Link>
       </div>
 
       {/* Right */}

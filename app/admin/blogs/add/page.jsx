@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
+import { useRouter } from "next/navigation";
 
 const ReactQuill = dynamic(
   () => import("react-quill-new"),
@@ -20,6 +21,7 @@ export default function AddBlogPage() {
     content: "",
     status: "draft",
   });
+  const router = useRouter();
 
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -99,7 +101,11 @@ export default function AddBlogPage() {
         return;
       }
 
-      alert("Blog Created Successfully");
+      router.push(
+  "/admin/blogs/manage"
+);
+
+router.refresh();
 
       setFormData({
         title: "",

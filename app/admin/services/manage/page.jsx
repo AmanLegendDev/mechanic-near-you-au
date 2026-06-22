@@ -12,6 +12,9 @@ import {
 
 export default function ManageServicesPage() {
 const router = useRouter();
+const [actionModal,
+  setActionModal] =
+  useState(null);
   const [services, setServices] =
     useState([]);
 
@@ -99,13 +102,7 @@ const router = useRouter();
   const deleteService =
     async (id) => {
 
-      const confirmDelete =
-        window.confirm(
-          "Delete this service?"
-        );
-
-      if (!confirmDelete)
-        return;
+     
 
       try {
 
@@ -245,6 +242,7 @@ const router = useRouter();
   }
 
   return (
+    <>
     <div className="space-y-8">
 
       {/* Header */}
@@ -787,11 +785,20 @@ const router = useRouter();
                   >
 
                     <button
-                      onClick={() =>
-                        toggleFeatured(
-                          service
-                        )
-                      }
+                   onClick={() =>
+  setActionModal({
+    type: "featured",
+    service,
+    title:
+      service.featured
+        ? "Remove Featured Service?"
+        : "Make Featured Service?",
+    description:
+      service.featured
+        ? "This service will be removed from featured listings."
+        : "This service will appear in featured service sections.",
+  })
+}
                       className={`
                         flex-1
                         rounded-2xl
@@ -813,11 +820,22 @@ const router = useRouter();
                     </button>
 
                     <button
-                      onClick={() =>
-                        toggleStatus(
-                          service
-                        )
-                      }
+                     onClick={() =>
+  setActionModal({
+    type: "status",
+    service,
+    title:
+      service.status ===
+      "active"
+        ? "Deactivate Service?"
+        : "Activate Service?",
+    description:
+      service.status ===
+      "active"
+        ? "Customers will no longer see this service."
+        : "Customers will be able to book this service again.",
+  })
+}
                       className={`
                         flex-1
                         rounded-2xl
@@ -843,11 +861,16 @@ const router = useRouter();
                   </div>
 
                   <button
-                    onClick={() =>
-                      deleteService(
-                        service._id
-                      )
-                    }
+               onClick={() =>
+  setActionModal({
+    type: "delete",
+    service,
+    title:
+      "Delete Service?",
+    description:
+      "This action cannot be undone and will permanently remove the service.",
+  })
+}
                     className="
                       rounded-2xl
                       bg-red-600
@@ -1537,5 +1560,154 @@ const router = useRouter();
 )}
 
     </div>
+    {actionModal && (
+  <div
+    className="
+      fixed
+      inset-0
+      z-[999999]
+      flex
+      items-center
+      justify-center
+      bg-black/80
+      backdrop-blur-sm
+      p-4
+    "
+    onClick={() =>
+      setActionModal(null)
+    }
+  >
+    <div
+      onClick={(e) =>
+        e.stopPropagation()
+      }
+      className="
+        w-full
+        max-w-md
+        overflow-hidden
+        rounded-3xl
+        border
+        border-white/10
+        bg-[#0b0b0b]
+        p-8
+      "
+    >
+      <div
+        className="
+          absolute
+          right-0
+          top-0
+          h-40
+          w-40
+          rounded-full
+          bg-blue-600/10
+          blur-[90px]
+        "
+      />
+
+      <h3
+        className="
+          text-2xl
+          font-bold
+          text-white
+        "
+      >
+        {actionModal.title}
+      </h3>
+
+      <p
+        className="
+          mt-4
+          text-zinc-400
+          leading-7
+        "
+      >
+        {actionModal.description}
+      </p>
+
+      <div
+        className="
+          mt-8
+          flex
+          gap-4
+        "
+      >
+        <button
+          onClick={() =>
+            setActionModal(null)
+          }
+          className="
+            flex-1
+            rounded-2xl
+            border
+            border-white/10
+            py-3
+            text-white
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={async () => {
+
+            if (
+              actionModal.type ===
+              "delete"
+            ) {
+
+              await deleteService(
+                actionModal.service._id
+              );
+
+            }
+
+            if (
+              actionModal.type ===
+              "featured"
+            ) {
+
+              await toggleFeatured(
+                actionModal.service
+              );
+
+            }
+
+            if (
+              actionModal.type ===
+              "status"
+            ) {
+
+              await toggleStatus(
+                actionModal.service
+              );
+
+            }
+
+            setActionModal(null);
+
+          }}
+          className={`
+            flex-1
+            rounded-2xl
+            py-3
+            font-semibold
+            text-white
+
+            ${
+              actionModal.type ===
+              "delete"
+                ? "bg-red-600 hover:bg-red-700"
+                : "bg-blue-600 hover:bg-blue-700"
+            }
+          `}
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+    </>
   );
 }

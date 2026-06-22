@@ -373,9 +373,7 @@ const handleUpdate =
         return;
       }
 
-      alert(
-  "Service Updated Successfully"
-);
+   
 
 
 router.push(

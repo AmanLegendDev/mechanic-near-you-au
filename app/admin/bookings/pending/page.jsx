@@ -23,6 +23,9 @@ export default function PendingBookingsPage() {
   const [selectedBooking,
     setSelectedBooking] =
     useState(null);
+    const [actionModal,
+  setActionModal] =
+  useState(null);
 
   useEffect(() => {
     fetchBookings();
@@ -136,6 +139,7 @@ export default function PendingBookingsPage() {
   }
 
   return (
+    <>
     <div className="space-y-8">
 
       {/* Header */}
@@ -356,41 +360,50 @@ export default function PendingBookingsPage() {
                     </button>
 
                     <button
-                      onClick={(e) =>
-                        
-                        updateStatus(
-                          booking._id,
-                          "completed"
-                        )
-                        
-                      }
-                      className="
-                        rounded-2xl
-                        bg-green-600
-                        px-4
-                        text-white
-                      "
-                    >
-                      ✓
-                    </button>
+  onClick={() =>
+    setActionModal({
+      bookingId:
+        booking._id,
+      status:
+        "completed",
+      title:
+        "Complete Booking?",
+      description:
+        "This booking will be moved to completed bookings.",
+    })
+  }
+  className="
+    rounded-2xl
+    bg-green-600
+    px-4
+    text-white
+  "
+>
+  ✓
+</button>
 
-                    <button
-                      onClick={(e) =>
-                        
-                        updateStatus(
-                          booking._id,
-                          "cancelled"
-                        )
-                      }
-                      className="
-                        rounded-2xl
-                        bg-red-600
-                        px-4
-                        text-white
-                      "
-                    >
-                      ✕
-                    </button>
+                   <button
+  onClick={() =>
+    setActionModal({
+      bookingId:
+        booking._id,
+      status:
+        "cancelled",
+      title:
+        "Cancel Booking?",
+      description:
+        "This booking will be moved to cancelled bookings.",
+    })
+  }
+  className="
+    rounded-2xl
+    bg-red-600
+    px-4
+    text-white
+  "
+>
+  ✕
+</button>
                   </div>
                 </div>
               </div>
@@ -851,5 +864,136 @@ export default function PendingBookingsPage() {
 
 
     </div>
+    {actionModal && (
+  <div
+    className="
+      fixed
+      inset-0
+      z-[99999]
+      flex
+      items-center
+      justify-center
+      bg-black/80
+      backdrop-blur-sm
+      p-4
+    "
+    onClick={() =>
+      setActionModal(null)
+    }
+  >
+    <div
+      onClick={(e) =>
+        e.stopPropagation()
+      }
+      className="
+        relative
+        w-full
+        max-w-md
+        overflow-hidden
+        rounded-3xl
+        border
+        border-white/10
+        bg-[#0b0b0b]
+        p-8
+      "
+    >
+      <div
+        className="
+          absolute
+          right-0
+          top-0
+          h-40
+          w-40
+          rounded-full
+          bg-blue-600/10
+          blur-[90px]
+        "
+      />
+
+      <h3
+        className="
+          text-3xl
+          font-bold
+          text-white
+        "
+      >
+        {actionModal.title}
+      </h3>
+
+      <p
+        className="
+          mt-4
+          leading-7
+          text-zinc-400
+        "
+      >
+        {
+          actionModal.description
+        }
+      </p>
+
+      <div
+        className="
+          mt-8
+          flex
+          gap-4
+        "
+      >
+        <button
+          onClick={() =>
+            setActionModal(
+              null
+            )
+          }
+          className="
+            flex-1
+            rounded-2xl
+            border
+            border-white/10
+            py-3
+            font-medium
+            text-white
+            transition-all
+            hover:bg-white/5
+          "
+        >
+          Keep Booking
+        </button>
+
+        <button
+          onClick={() => {
+            updateStatus(
+              actionModal.bookingId,
+              actionModal.status
+            );
+
+            setActionModal(
+              null
+            );
+          }}
+          className={`
+            flex-1
+            rounded-2xl
+            py-3
+            font-semibold
+            text-white
+            transition-all
+
+            ${
+              actionModal.status ===
+              "completed"
+                ? "bg-green-600 hover:bg-green-700"
+                : "bg-red-600 hover:bg-red-700"
+            }
+          `}
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+    </>
+    
   );
 }

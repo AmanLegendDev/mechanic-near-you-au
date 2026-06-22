@@ -11,7 +11,9 @@ import { useEffect, useState } from "react";
     Settings,
     Clock3,
     XCircle,
-    CalendarX2
+    CalendarX2,
+    BookOpen,
+  PenSquare,
   } from "lucide-react";
 
   export default function DashboardPage() {
@@ -22,6 +24,7 @@ import { useEffect, useState } from "react";
     cancelledBookings: 0,
     totalBookings: 0,
     totalServices: 0,
+     totalBlogs: 0,
     blockedDates: 0,
   });
 
@@ -248,6 +251,90 @@ const fetchStats =
             </div>
           </Link>
 
+          <Link
+  href="/admin/blogs/manage"
+  className="
+    relative
+    overflow-hidden
+    rounded-3xl
+    border
+    border-white/10
+    bg-[#0b0b0b]
+    p-6
+    transition-all
+    duration-300
+    hover:border-orange-500/30
+    hover:-translate-y-1
+  "
+>
+
+  <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-orange-500/10 blur-[80px]" />
+
+  <div className="relative">
+
+    <div className="flex items-center justify-between">
+
+      <div className="rounded-2xl bg-orange-500/10 p-3">
+
+        <BookOpen
+          size={28}
+          className="text-orange-400"
+        />
+
+      </div>
+
+      <span
+        className="
+          rounded-full
+          border
+          border-orange-500/20
+          bg-orange-500/10
+          px-3
+          py-1
+          text-xs
+          text-orange-300
+        "
+      >
+        Blogs
+      </span>
+
+    </div>
+
+    <h2
+      className="
+        mt-6
+        text-xl
+        font-semibold
+        text-white
+      "
+    >
+      Manage Blogs
+    </h2>
+
+    <p
+      className="
+        mt-2
+        text-5xl
+        font-bold
+        text-white
+      "
+    >
+      {stats.totalBlogs}
+    </p>
+
+    <p
+      className="
+        mt-2
+        text-zinc-400
+      "
+    >
+      Total blog articles.
+    </p>
+
+  </div>
+
+</Link>
+
           {/* Manage Services */}
           <Link
             href="/admin/services/manage"
@@ -414,7 +501,82 @@ const fetchStats =
             </div>
           </Link>
 
+          <Link
+  href="/admin/blogs/add"
+  className="
+    relative
+    overflow-hidden
+    rounded-3xl
+    border
+    border-white/10
+    bg-[#0b0b0b]
+    p-6
+    transition-all
+    duration-300
+    hover:border-pink-500/30
+    hover:-translate-y-1
+  "
+>
+
+  <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-pink-500/10 blur-[80px]" />
+
+  <div className="relative">
+
+    <div className="flex items-center justify-between">
+
+      <div className="rounded-2xl bg-pink-500/10 p-3">
+
+        <PenSquare
+          size={28}
+          className="text-pink-400"
+        />
+
+      </div>
+
+      <span
+        className="
+          rounded-full
+          border
+          border-pink-500/20
+          bg-pink-500/10
+          px-3
+          py-1
+          text-xs
+          text-pink-300
+        "
+      >
+        Action
+      </span>
+
+    </div>
+
+    <h2
+      className="
+        mt-6
+        text-xl
+        font-semibold
+        text-white
+      "
+    >
+      Add Blog
+    </h2>
+
+    <p
+      className="
+        mt-2
+        text-zinc-400
+      "
+    >
+      Create and publish a new article.
+    </p>
+
+  </div>
+
+</Link>
+
         </div>
+
+        
 
         {/* Overview */}
         <div className="rounded-3xl border border-white/10 bg-[#0b0b0b] p-6">

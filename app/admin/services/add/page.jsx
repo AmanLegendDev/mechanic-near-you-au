@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function AddServicePage() {
-
+const router = useRouter();
   const [formData, setFormData] =
     useState({
       title: "",
@@ -269,12 +270,11 @@ const handleSubmit =
 
         return;
       }
+;router.push(
+  "/admin/services/manage"
+);
 
-      alert(
-        "Service Added Successfully"
-      );
-
-      console.log(data);
+router.refresh();
 
     } catch (error) {
 

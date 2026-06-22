@@ -33,6 +33,18 @@ export default function ManageBlogsPage() {
     setSelectedBlog] =
     useState(null);
 
+    const [showDeleteModal,
+  setShowDeleteModal] =
+  useState(false);
+
+const [showStatusModal,
+  setShowStatusModal] =
+  useState(false);
+
+const [selectedBlogAction,
+  setSelectedBlogAction] =
+  useState(null);
+
   const fetchBlogs =
     async () => {
 
@@ -90,13 +102,6 @@ export default function ManageBlogsPage() {
     const deleteBlog =
   async (id) => {
 
-    const confirmed =
-      window.confirm(
-        "Delete this blog?"
-      );
-
-    if (!confirmed)
-      return;
 
     try {
 
@@ -113,6 +118,11 @@ export default function ManageBlogsPage() {
             blog._id !== id
         )
       );
+      setShowDeleteModal(false);
+
+setSelectedBlogAction(
+  null
+);
 
     } catch (error) {
 
@@ -170,6 +180,11 @@ export default function ManageBlogsPage() {
               : blog
         )
       );
+      setShowStatusModal(false);
+
+setSelectedBlogAction(
+  null
+);
 
     } catch (error) {
 
@@ -203,6 +218,7 @@ export default function ManageBlogsPage() {
 }, [selectedBlog]);
 
   return (
+    <>
 
     <div className="space-y-8">
 
@@ -600,12 +616,17 @@ export default function ManageBlogsPage() {
   </Link>
 
   <button
-    onClick={() =>
-      changeStatus(
-        blog._id,
-        blog.status
-      )
-    }
+   onClick={() => {
+
+  setSelectedBlogAction(
+    blog
+  );
+
+  setShowStatusModal(
+    true
+  );
+
+}}
     className={`
       rounded-xl
       py-3
@@ -627,9 +648,17 @@ export default function ManageBlogsPage() {
   </button>
 
   <button
-    onClick={() =>
-      deleteBlog(blog._id)
-    }
+   onClick={() => {
+
+  setSelectedBlogAction(
+    blog
+  );
+
+  setShowDeleteModal(
+    true
+  );
+
+}}
     className="
       rounded-xl
       bg-red-600
@@ -1065,6 +1094,221 @@ export default function ManageBlogsPage() {
       )}
 
     </div>
+    {showDeleteModal && (
+
+  <div
+    className="
+      fixed
+      inset-0
+      z-[99999]
+      flex
+      items-center
+      justify-center
+      bg-black/80
+      backdrop-blur-sm
+      p-4
+    "
+  >
+
+    <div
+      className="
+        w-full
+        max-w-md
+        rounded-3xl
+        border
+        border-red-500/20
+        bg-[#0b0b0b]
+        p-8
+      "
+    >
+
+      <h3
+        className="
+          text-2xl
+          font-bold
+          text-white
+        "
+      >
+        Delete Blog?
+      </h3>
+
+      <p
+        className="
+          mt-3
+          text-zinc-400
+        "
+      >
+        This blog will be
+        permanently removed.
+      </p>
+
+      <div
+        className="
+          mt-8
+          flex
+          gap-4
+        "
+      >
+
+        <button
+          onClick={() => {
+
+            setShowDeleteModal(
+              false
+            );
+
+            setSelectedBlogAction(
+              null
+            );
+
+          }}
+          className="
+            flex-1
+            rounded-2xl
+            border
+            border-white/10
+            py-3
+            text-white
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={() =>
+            deleteBlog(
+              selectedBlogAction._id
+            )
+          }
+          className="
+            flex-1
+            rounded-2xl
+            bg-red-600
+            py-3
+            font-semibold
+            text-white
+          "
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+)}
+
+{showStatusModal && (
+
+  <div
+    className="
+      fixed
+      inset-0
+      z-[99999]
+      flex
+      items-center
+      justify-center
+      bg-black/80
+      backdrop-blur-sm
+      p-4
+    "
+  >
+
+    <div
+      className="
+        w-full
+        max-w-md
+        rounded-3xl
+        border
+        border-blue-500/20
+        bg-[#0b0b0b]
+        p-8
+      "
+    >
+
+      <h3
+        className="
+          text-2xl
+          font-bold
+          text-white
+        "
+      >
+        Change Blog Status?
+      </h3>
+
+      <p
+        className="
+          mt-3
+          text-zinc-400
+        "
+      >
+        {selectedBlogAction?.status ===
+        "published"
+          ? "Move this blog back to draft?"
+          : "Publish this blog now?"}
+      </p>
+
+      <div
+        className="
+          mt-8
+          flex
+          gap-4
+        "
+      >
+
+        <button
+          onClick={() => {
+
+            setShowStatusModal(
+              false
+            );
+
+            setSelectedBlogAction(
+              null
+            );
+
+          }}
+          className="
+            flex-1
+            rounded-2xl
+            border
+            border-white/10
+            py-3
+            text-white
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={() =>
+            changeStatus(
+              selectedBlogAction._id,
+              selectedBlogAction.status
+            )
+          }
+          className="
+            flex-1
+            rounded-2xl
+            bg-blue-600
+            py-3
+            font-semibold
+            text-white
+          "
+        >
+          Confirm
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+)}
+    </>
 
   );
 

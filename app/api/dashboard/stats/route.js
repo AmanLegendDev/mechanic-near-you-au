@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { connectDB } from "@/app/lib/db";
 import BlockedDate from "@/models/BlockedDate";
+import Blog from "@/models/Blog";
 
 import Booking from "@/models/Booking";
 import Service from "@/models/Service";
@@ -14,6 +15,8 @@ export async function GET() {
       await Booking.countDocuments({
         status: "pending",
       });
+      const totalBlogs =
+  await Blog.countDocuments();
 
     const completedBookings =
       await Booking.countDocuments({
@@ -40,6 +43,7 @@ export async function GET() {
       cancelledBookings,
       totalBookings,
       totalServices,
+      totalBlogs,
       blockedDates
     });
 

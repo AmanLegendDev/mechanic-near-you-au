@@ -4,30 +4,36 @@ import Blog from "@/models/Blog";
 
 export async function DELETE(
   req,
-  { params }
+  context
 ) {
-
   try {
+
+    const { id } =
+      await context.params;
 
     await connectDB();
 
-    await Blog.findByIdAndDelete(
-      params.id
-    );
+    const deletedBlog =
+      await Blog.findByIdAndDelete(
+        id
+      );
 
     return NextResponse.json({
       success: true,
+      deletedBlog,
     });
 
   } catch (error) {
 
     return NextResponse.json(
       {
-        error: error.message,
+        error:
+          error.message,
       },
       {
         status: 500,
       }
     );
+
   }
 }
