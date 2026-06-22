@@ -99,6 +99,7 @@ export default function BlogDetailsPage() {
     }
 
   }, [params.slug]);
+  
 
   if (loading) {
 
@@ -414,8 +415,9 @@ export default function BlogDetailsPage() {
               border
               border-white/10
               bg-[#0b0b0b]
-              p-6
-              md:p-12
+              p-5
+sm:p-6
+md:p-12
             "
           >
 
@@ -424,10 +426,11 @@ export default function BlogDetailsPage() {
     w-full
     max-w-full
     overflow-hidden
-    break-words
+    break-normal
 
     [&_*]:max-w-full
     [&_*]:break-words
+    
 
     [&_img]:max-w-full
     [&_img]:h-auto
@@ -442,14 +445,16 @@ export default function BlogDetailsPage() {
 
     text-zinc-300
 
-    [&_h1]:text-5xl
+    [&_h1]:text-3xl
+md:[&_h1]:text-5xl
     [&_h1]:font-black
     [&_h1]:text-white
     [&_h1]:mb-8
 
     [&_h2]:mt-10
     [&_h2]:mb-5
-    [&_h2]:text-3xl
+    [&_h2]:text-2xl
+    md:[&_h2]:text-3xl
     [&_h2]:font-bold
     [&_h2]:text-white
 

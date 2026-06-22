@@ -226,6 +226,7 @@ router.refresh();
         </h2>
 
        <ReactQuill
+       
   theme="snow"
   value={formData.content}
   onChange={(value) =>
