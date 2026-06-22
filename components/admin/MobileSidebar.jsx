@@ -10,7 +10,9 @@ import {
   ClipboardList,
   X,
   LogOut
-  ,CalendarX2
+  ,CalendarX2,
+  FileText,
+ Newspaper
 } from "lucide-react";
 
 export default function MobileSidebar({
@@ -44,6 +46,16 @@ export default function MobileSidebar({
     href: "/admin/bookings",
     icon: ClipboardList,
   },
+  {
+  name: "Add Blog",
+  href: "/admin/blogs/add",
+  icon: FileText,
+},
+{
+  name: "Manage Blogs",
+  href: "/admin/blogs/manage",
+  icon: Newspaper,
+},
 ];
 
 const router = useRouter();

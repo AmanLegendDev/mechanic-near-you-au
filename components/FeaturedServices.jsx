@@ -20,11 +20,17 @@ export default function FeaturedServices() {
      const data = await res.json();
 
 setServices(
-  data.filter(
-    (service) =>
-      service.featured &&
-      service.status === "active"
-  )
+  data
+    .filter(
+      (service) =>
+        service.featured &&
+        service.status === "active"
+    )
+    .sort(
+      (a, b) =>
+        a.displayOrder -
+        b.displayOrder
+    )
 );
     } catch (error) {
       console.log(error);
@@ -217,7 +223,7 @@ setServices(
                     text-zinc-400
                   "
                   >
-                    {service.description}
+                    {service.shortDescription}
                   </p>
 
                   <Link

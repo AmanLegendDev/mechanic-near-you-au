@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "react-quill-new/dist/quill.snow.css";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #070b14;
@@ -104,4 +106,30 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #2563eb;
   border-radius: 999px;
+}
+.ql-toolbar {
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,.1) !important;
+}
+
+.ql-container {
+  background: #050505;
+  border: 1px solid rgba(255,255,255,.1) !important;
+}
+
+.ql-editor {
+  min-height: 300px;
+  color: white;
+}
+
+.ql-picker {
+  color: white !important;
+}
+
+.ql-stroke {
+  stroke: white !important;
+}
+
+.ql-fill {
+  fill: white !important;
 }

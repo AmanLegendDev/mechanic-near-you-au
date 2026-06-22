@@ -8,6 +8,7 @@ import EmergencyAssistance from "@/components/EmergencyAssistance";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import LatestBlogs from "@/components/LatestBlogs";
 
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <FeaturedServices/>
       <WhyChooseUs/>
       <HowItWorks/>
+      <LatestBlogs/>
       <ServiceAreas/>
       <EmergencyAssistance/>
       <FAQSection/>
