@@ -55,188 +55,13 @@ useEffect(() => {
 
       {/* Hero */}
 
-<section
-  className="
-    relative
-    overflow-hidden
-    min-h-screen
-    flex
-    items-center
-    pt-24
-    pb-4
-    lg:min-h-[85vh]
-  "
->
-
-        {/* Background Image */}
-
-        <Image
-          src="/hero.png"
-          alt="Professional Mechanic"
-          fill
-          priority
-          className="
-            object-cover
-          "
-        />
-
-        {/* Overlay */}
-
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-r
-            from-black
-            via-black/80
-            to-black/40
-          "
-        />
-
-        <div
-          className="
-            absolute
-            inset-0
-            bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_70%)]
-          "
-        />
-
-        {/* Content */}
-
-        <div
-          className="
-            relative
-            z-10
-            mx-auto
-            w-full
-            max-w-7xl
-            px-6
-            lg:px-8
-          "
-        >
-
-          <div className="max-w-3xl">
-
-            <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                rounded-full
-                border
-                border-blue-500/30
-                bg-blue-500/10
-                px-5
-                py-2
-                text-sm
-                font-medium
-                text-blue-300
-                backdrop-blur-md
-              "
-            >
-              <Wrench size={16} />
-              Professional Mobile Mechanic
-            </div>
-
-            <h1
-              className="
-                mt-6
-                text-5xl
-                font-bold
-                leading-tight
-                md:text-7xl
-              "
-            >
-              Professional
-              <span className="text-blue-500">
-                {" "}Automotive
-              </span>
-              <br />
-              Services
-            </h1>
-
-            <p
-              className="
-                mt-6
-                max-w-2xl
-                text-lg
-                leading-relaxed
-                text-zinc-300
-                md:text-xl
-              "
-            >
-              Expert mobile mechanic services
-              delivered directly to your location.
-              Fast diagnostics, repairs, maintenance
-              and vehicle inspections with
-              professional workmanship.
-            </p>
-
-      <div className="
-  mt-10
-  mb-8
-  flex
-  flex-col
-  gap-4
-  sm:flex-row
-">
-
-              <Link
-                href="/booking"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-2xl
-                  bg-blue-600
-                  px-8
-                  py-4
-                  font-semibold
-                  transition-all
-                  hover:bg-blue-500
-                  hover:shadow-[0_0_35px_rgba(37,99,235,0.4)]
-                "
-              >
-                Book A Service
-
-                <ArrowRight size={18} />
-              </Link>
-
-              <a
-                href="tel:+61000000000"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border
-                  border-white/10
-                  bg-white/5
-                  px-8
-                  py-4
-                  font-semibold
-                  backdrop-blur-md
-                  transition-all
-                  hover:bg-white/10
-                "
-              >
-                Call Now
-              </a>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
 
       {/* Part 2 Here */}
     
 
   <section
   className="
+  mt-4
     relative
     bg-[#050505]
     py-20
@@ -245,6 +70,7 @@ useEffect(() => {
         <div
           className="
             absolute
+            
             left-0
             top-0
             h-72

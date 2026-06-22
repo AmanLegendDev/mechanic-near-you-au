@@ -43,7 +43,7 @@ desc: "Emergency support available when unexpected issues arise.",
 },
 ];
 
-return ( <section className="relative py-10 overflow-hidden"> <div className="absolute left-0 top-0 h-96 w-96 bg-blue-600/10 blur-[120px]" />
+return ( <section id="why-us" className="relative py-10 overflow-hidden"> <div className="absolute left-0 top-0 h-96 w-96 bg-blue-600/10 blur-[120px]" />
 
 
   <div className="container mx-auto px-6">

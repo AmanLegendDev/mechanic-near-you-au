@@ -64,7 +64,7 @@ export default function FAQSection() {
   ];
 
   return (
-    <section
+    <section id="faq"
       className="
         relative
         overflow-hidden

@@ -3,294 +3,325 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Phone,
-  Mail,
-  ArrowUpRight,
+Phone,
+Mail,
+MapPin,
+Wrench,
+ArrowRight,
 } from "lucide-react";
 
 export default function Footer() {
-  return (
-    <footer
-      className="
-        relative
-        overflow-hidden
-        border-t
-        border-white/10
-        bg-black
-      "
-    >
+return ( <footer
+   className="
+     relative
+     overflow-hidden
+     border-t
+     border-white/10
+     bg-black
+   "
+ >
+{/* Background Glow */}
 
-      {/* Glow */}
+  <div
+    className="
+      absolute
+      left-0
+      top-0
+      
+      rounded-full
+      bg-blue-600/10
+      blur-[180px]
+    "
+  />
 
+  <div
+    className="
+      absolute
+      right-0
+      bottom-0
+      
+      rounded-full
+      bg-blue-600/10
+      blur-[180px]
+    "
+  />
+
+  <div
+    className="
+      relative
+      z-10
+      mx-auto
+      max-w-7xl
+      px-6
+      
+      lg:px-8
+    "
+  >
+    {/* CTA SECTION */}
+
+   
       <div
         className="
-          absolute
-          left-0
-          top-0
-          h-80
-          w-80
-          rounded-full
-          bg-blue-600/10
-          blur-[140px]
-        "
-      />
-
-      <div
-        className="
-          absolute
-          right-0
-          bottom-0
-          h-80
-          w-80
-          rounded-full
-          bg-blue-600/10
-          blur-[140px]
-        "
-      />
-
-      <div
-        className="
-          relative
-          z-10
-          mx-auto
-          max-w-7xl
-          px-6
-          py-20
-          lg:px-8
+          flex
+          flex-col
+          gap-8
+          lg:flex-row
+          lg:items-center
+          lg:justify-between
         "
       >
+        
 
-        {/* Top */}
+      </div>
+    
 
-        <div
-          className="
-            grid
-            gap-14
-            lg:grid-cols-[1.3fr_1fr_1fr]
-          "
-        >
+    {/* MAIN GRID */}
 
-          {/* Logo */}
+    <div
+      className="
+        mt-20
+        grid
+        gap-12
+        lg:grid-cols-4
+      "
+    >
+      {/* Brand */}
 
-          <div>
-
-            <Image
-              src="/logo.png"
-              alt="Mechanic Near You"
-              width={140}
-              height={50}
-              className="h-auto w-auto"
-            />
-
-            <p
-              className="
-                mt-6
-                max-w-md
-                leading-relaxed
-                text-zinc-400
-              "
-            >
-              Professional mobile mechanic
-              services delivered directly
-              to your location. Fast,
-              reliable and trusted vehicle
-              repairs, diagnostics and
-              maintenance.
-            </p>
-
-          </div>
-
-          {/* Quick Links */}
-
-          <div>
-
-            <h3
-              className="
-                text-lg
-                font-semibold
-                text-white
-              "
-            >
-              Quick Links
-            </h3>
-
-            <div
-              className="
-                mt-6
-                flex
-                flex-col
-                gap-4
-              "
-            >
-
-              <Link
-                href="/"
-                className="
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                Home
-              </Link>
-
-              <Link
-                href="/services"
-                className="
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                Services
-              </Link>
-
-              <Link
-                href="/book-service"
-                className="
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                Book Service
-              </Link>
-
-            </div>
-
-          </div>
-
-          {/* Contact */}
-
-          <div>
-
-            <h3
-              className="
-                text-lg
-                font-semibold
-                text-white
-              "
-            >
-              Contact
-            </h3>
-
-            <div
-              className="
-                mt-6
-                flex
-                flex-col
-                gap-4
-              "
-            >
-
-              <a
-                href="tel:+61406396397"
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                <Phone size={18} />
-                +61 406 396 397
-              </a>
-
-              <a
-                href="mailto:info@mechanicnearyou.com.au"
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  text-zinc-400
-                  transition
-                  hover:text-blue-400
-                "
-              >
-                <Mail size={18} />
-                Email Support
-              </a>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Divider */}
-
-        <div
-          className="
-            my-10
-            h-px
-            w-full
-            bg-gradient-to-r
-            from-transparent
-            via-white/10
-            to-transparent
-          "
+      <div>
+        <Image
+          src="/logo.png"
+          alt="Mechanic Near You"
+          width={240}
+          height={240}
+          className="h-24 w-auto"
         />
 
-        {/* Bottom */}
+        <p
+          className="
+            mt-6
+            leading-8
+            text-zinc-400
+          "
+        >
+          Professional mobile mechanic
+          services across Melbourne with
+          trusted technicians, transparent
+          pricing and reliable support.
+        </p>
 
         <div
           className="
-            flex
-            flex-col
-            items-center
-            justify-between
-            gap-6
-            text-center
-            md:flex-row
+            mt-6
+            rounded-3xl
+            border
+            border-blue-500/20
+            bg-blue-500/10
+            p-5
           "
         >
+          <p className="text-xs text-zinc-400">
+            Emergency Support
+          </p>
 
           <p
             className="
-              text-sm
-              text-zinc-500
+              mt-2
+              text-2xl
+              font-bold
+              text-white
             "
           >
-            © 2026 All Rights Reserved.
-            <br />
-            By Mechanic Near You
+            +61 406 396 397
           </p>
-
-          <a
-            href="https://amandigitalsolution.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              group
-              inline-flex
-              items-center
-              gap-2
-              text-sm
-              text-zinc-400
-              transition
-              hover:text-blue-400
-            "
-          >
-            Developed By
-
-            <span
-              className="
-                font-semibold
-                text-white
-              "
-            >
-              Aman Digital Solutions
-            </span>
-
-          
-          </a>
-
         </div>
-
       </div>
 
-    </footer>
-  );
+      {/* Quick Links */}
+
+      <div>
+        <h3
+          className="
+            text-xl
+            font-bold
+            text-white
+          "
+        >
+          Quick Links
+        </h3>
+
+        <div
+          className="
+            mt-6
+            flex
+            flex-col
+            gap-4
+          "
+        >
+          <Link href="/" className="text-zinc-400 hover:text-blue-400">
+            Home
+          </Link>
+
+          <Link href="/services" className="text-zinc-400 hover:text-blue-400">
+            Services
+          </Link>
+
+          <Link href="/blogs" className="text-zinc-400 hover:text-blue-400">
+            Blogs
+          </Link>
+
+          <Link href="/book-service" className="text-zinc-400 hover:text-blue-400">
+            Book Service
+          </Link>
+        </div>
+      </div>
+
+      {/* Services */}
+
+      <div>
+        <h3
+          className="
+            text-xl
+            font-bold
+            text-white
+          "
+        >
+          Popular Services
+        </h3>
+
+        <div
+          className="
+            mt-6
+            flex
+            flex-col
+            gap-4
+          "
+        >
+          <p className="text-zinc-400">Engine Diagnostics</p>
+          <p className="text-zinc-400">Battery Replacement</p>
+          <p className="text-zinc-400">Brake Repairs</p>
+          <p className="text-zinc-400">Oil Change Service</p>
+          <p className="text-zinc-400">Fuel Pump Replacement</p>
+        </div>
+      </div>
+
+      {/* Contact */}
+
+      <div>
+        <h3
+          className="
+            text-xl
+            font-bold
+            text-white
+          "
+        >
+          Contact Info
+        </h3>
+
+        <div
+          className="
+            mt-6
+            flex
+            flex-col
+            gap-5
+          "
+        >
+          <div className="flex gap-3 text-zinc-400">
+            <Phone size={18} />
+            +61 406 396 397
+          </div>
+
+          <div className="flex gap-3 text-zinc-400">
+            <Mail size={18} />
+            info@mechanicnearyou.com.au
+          </div>
+
+          <div className="flex gap-3 text-zinc-400">
+            <MapPin size={18} />
+            Melbourne, Victoria, Australia
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* TRUST BADGES */}
+
+    <div
+      className="
+        mt-16
+        flex
+        flex-wrap
+        justify-center
+        gap-4
+      "
+    >
+      {[
+        "Mobile Mechanics",
+        "Same Day Service",
+        "Licensed Technicians",
+        "Transparent Pricing",
+      ].map((item) => (
+        <div
+          key={item}
+          className="
+            rounded-full
+            border
+            border-blue-500/20
+            bg-blue-500/10
+            px-5
+            py-3
+            text-sm
+            text-blue-300
+          "
+        >
+          ✓ {item}
+        </div>
+      ))}
+    </div>
+
+    {/* Bottom */}
+
+    <div
+      className="
+        mt-14
+        border-t
+        border-white/10
+        pt-8
+      "
+    >
+      <div
+        className="
+          flex
+          flex-col
+          gap-4
+          text-center
+          md:flex-row
+          md:items-center
+          md:justify-between
+        "
+      >
+        <p className="text-zinc-500">
+          © 2026 All Rights Reserved. By Mechanic Near You
+        </p>
+
+        <a
+          href="https://amandigitalsolution.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="
+            text-zinc-400
+            hover:text-blue-400
+          "
+        >
+          Developed By
+          <span className="ml-2 font-semibold text-white">
+            Aman Digital Solutions
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+);
 }

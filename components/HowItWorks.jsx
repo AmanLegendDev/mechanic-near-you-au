@@ -32,7 +32,7 @@ desc: "Your vehicle is repaired and ready to get back on the road.",
 },
 ];
 
-return ( <section className="relative py-10">
+return ( <section id="how-it-works" className="relative py-10">
 
 
   <div className="absolute right-0 bottom-0 h-96 w-96 bg-blue-500/10 blur-[120px]" />

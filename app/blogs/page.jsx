@@ -6,6 +6,8 @@ import {
 } from "@/app/lib/timezone";
 
 import { useEffect, useState } from "react";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 
 import Link from "next/link";
@@ -82,6 +84,9 @@ export default function BlogsPage() {
     });
 
   return (
+<>
+
+<Nav />
 
     <div className="bg-black">
 
@@ -782,7 +787,8 @@ export default function BlogsPage() {
       </section>
 
     </div>
-
+    <Footer/>
+</>
   );
 
 }

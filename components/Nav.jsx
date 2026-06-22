@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
@@ -9,15 +9,23 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   {
     name: "SERVICES",
-    href: "#services",
+    href: "/services",
   },
   {
-    name: "ABOUT",
-    href: "#about",
+    name: "WHY US",
+    href: "#why-us",
   },
   {
-    name: "PRICING",
-    href: "#pricing",
+    name: "HOW IT WORKS",
+    href: "#how-it-works",
+  },
+  {
+    name: "BLOGS",
+    href: "/blogs",
+  },
+  {
+    name: "FAQ",
+    href: "#faq",
   },
   {
     name: "CONTACT",
@@ -27,6 +35,18 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+  if (isOpen) {
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "auto";
+  }
+
+  return () => {
+    document.body.style.overflow = "auto";
+  };
+}, [isOpen]);
 
   return (
     <>
@@ -50,7 +70,7 @@ export default function Navbar() {
   h-24
   w-auto
   object-contain
-  lg:h-32
+  lg:h-28
   transition-transform
   duration-300
   hover:scale-105
@@ -81,6 +101,8 @@ export default function Navbar() {
 
             {/* Right Side */}
             <div className="flex items-center gap-2 lg:gap-4">
+
+              
               {/* Desktop CTA */}
               <Link
                 href="tel:+61406396397"
@@ -110,7 +132,7 @@ export default function Navbar() {
 
               {/* Mobile CTA */}
              <Link
-  href="tel:+61000000000"
+ href="tel:+61406396397"
   className="
     flex
     lg:hidden
@@ -178,29 +200,45 @@ export default function Navbar() {
                 stiffness: 250,
                 damping: 25,
               }}
-              className="
-                fixed
-                top-0
-                right-0
-                z-[100]
-                h-screen
-                w-[85%]
-                max-w-sm
-                bg-zinc-950
-                border-l
-                border-white/10
-                lg:hidden
-              "
+     className="
+fixed
+top-0
+right-0
+z-[100]
+h-full
+overflow-y-auto
+w-[85%]
+max-w-sm
+bg-zinc-950
+border-l
+border-white/10
+lg:hidden
+"
             >
               {/* Top */}
-              <div className="flex items-center justify-between p-5 border-b border-white/10">
-                <Image
-                  src="/logo.png"
-                  alt="Mechanic Near You"
-                  width={140}
-                  height={140}
-                  className="h-14 w-auto"
-                />
+              <div
+  className="
+    flex
+    items-center
+    justify-between
+    px-5
+    py-6
+    border-b
+    border-white/10
+  "
+>
+             <Image
+  src="/logo.png"
+  alt="Mechanic Near You"
+  width={300}
+  height={300}
+  className="
+    h-24
+    w-auto
+    object-contain
+  "
+/>
+                
 
                 <button
                   onClick={() => setIsOpen(false)}
@@ -242,7 +280,7 @@ export default function Navbar() {
                 {/* CTA Buttons */}
 <div className="px-6 mt-8 flex flex-col gap-4">
   <Link
-    href="#contact"
+    href="/book-service"
     onClick={() => setIsOpen(false)}
     className="
       flex
@@ -285,6 +323,27 @@ export default function Navbar() {
     <Phone size={18} />
     CALL NOW
   </Link>
+<div
+  className="
+    mt-6
+    rounded-2xl
+    border
+    border-white/10
+    bg-white/5
+    p-4
+    text-center
+  "
+>
+  <p className="text-xs text-zinc-400">
+    24/7 Emergency Support
+  </p>
+
+  <p className="mt-1 text-lg font-bold text-white">
+    +61 406 396 397
+  </p>
+</div>
+
+  
 </div>
               </div>
 

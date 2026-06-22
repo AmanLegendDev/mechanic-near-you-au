@@ -14,7 +14,7 @@ export default function Hero() {
     <>
       <Nav />
 
-      <section className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
+      <section id="home" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
         {/* Background */}
         <div
           className="absolute inset-0 bg-cover bg-[40%_center] md:bg-center"

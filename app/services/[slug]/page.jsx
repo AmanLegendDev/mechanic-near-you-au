@@ -964,7 +964,7 @@ export default async function ServiceDetailsPage({
         </div>
 
       </section>
-<div className="p-4"><Footer/></div>
+
     </main>
   );
 }

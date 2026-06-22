@@ -191,7 +191,7 @@ export default function BookingSuccessPage() {
           </div>
 
         </div>
-<div className="p-4"><Footer/></div>
+<div ><Footer/></div>
       </main>
     </>
   );
