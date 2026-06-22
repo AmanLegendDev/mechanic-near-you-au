@@ -162,7 +162,7 @@ export default function BookServicePage() {
         </div>
 
       </section>
-      <div className="p-4"><Footer /></div>
+      <div ><Footer /></div>
     </main>
     
     </>

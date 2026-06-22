@@ -92,16 +92,18 @@ export default function BlogsPage() {
 
       {/* Hero */}
 
-      <section
-        className="
-          relative
-          overflow-hidden
-          border-b
-          border-white/10
-          py-24
-          md:py-32
-        "
-      >
+   <section
+ className="
+ relative
+ overflow-hidden
+ border-b
+ border-white/10
+ pt-24
+ pb-20
+ md:pt-28
+ md:pb-24
+ "
+>
 
         {/* Glow */}
 
@@ -207,7 +209,7 @@ export default function BlogsPage() {
           <div
             className="
               mx-auto
-              mt-12
+              mt-10
               max-w-2xl
             "
           >
@@ -219,15 +221,18 @@ export default function BlogsPage() {
             >
 
               <Search
-                size={20}
-                className="
-                  absolute
-                  left-5
-                  top-1/2
-                  -translate-y-1/2
-                  text-zinc-500
-                "
-              />
+  size={20}
+  className="
+    absolute
+    left-5
+    top-1/2
+    -translate-y-1/2
+    text-zinc-500
+    transition-colors
+    duration-300
+    peer-focus:text-blue-400
+  "
+/>
 
               <input
                 type="text"
@@ -237,22 +242,29 @@ export default function BlogsPage() {
                     e.target.value
                   )
                 }
-                placeholder="Search automotive articles..."
+                placeholder="Search guides, maintenance tips & repair articles..."
                 className="
-                  h-16
-                  w-full
-                  rounded-2xl
-                  border
-                  border-white/10
-                  bg-white/5
-                  pl-14
-                  pr-5
-                  text-white
-                  backdrop-blur-xl
-                  outline-none
-                  transition-all
-                  focus:border-blue-500/40
-                "
+  h-16
+  w-full
+  rounded-2xl
+  border
+  border-white/10
+  bg-gradient-to-r
+  from-white/[0.04]
+  to-white/[0.02]
+  pl-14
+  pr-5
+  text-white
+  placeholder:text-zinc-500
+  placeholder:font-medium
+  backdrop-blur-xl
+  outline-none
+  transition-all
+  duration-300
+  focus:border-blue-500/40
+  focus:bg-white/[0.06]
+  focus:shadow-[0_0_30px_rgba(37,99,235,0.15)]
+"
               />
 
             </div>
@@ -263,7 +275,7 @@ export default function BlogsPage() {
 
           <div
             className="
-              mt-14
+              mt-10
               flex
               flex-wrap
               justify-center
@@ -341,12 +353,12 @@ export default function BlogsPage() {
 
       {/* PART 2 YAHAN SE START HOGA */}
             {/* Featured Articles Grid */}
-
-      <section
-        className="
-          py-20
-        "
-      >
+<section
+ className="
+ pt-14
+ pb-20
+ "
+>
 
         <div
           className="

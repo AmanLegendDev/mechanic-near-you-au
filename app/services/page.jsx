@@ -59,12 +59,13 @@ useEffect(() => {
       {/* Part 2 Here */}
     
 
-  <section
+<section
   className="
-  mt-4
+    mt-4
     relative
     bg-[#050505]
-    py-20
+    pt-20
+    pb-10
   "
 >
         <div
@@ -90,20 +91,7 @@ useEffect(() => {
           "
         >
 
-          <div
-            className="
-              grid
-              gap-6
-              md:grid-cols-2
-              xl:grid-cols-4
-            "
-          >
-
-            
-
-          
-
-          </div>
+    
 
           {/* Intro */}
 
@@ -130,14 +118,17 @@ useEffect(() => {
               OUR SERVICES
             </span>
 
-            <h2
-              className="
-                mt-6
-                text-4xl
-                font-bold
-                md:text-6xl
-              "
-            >
+         <h2
+ className="
+ mt-6
+ mx-auto
+ max-w-4xl
+ text-4xl
+ font-bold
+ leading-tight
+ md:text-6xl
+ "
+>
               Automotive Solutions
               <br />
               Built Around You
@@ -169,14 +160,15 @@ useEffect(() => {
       {/* Part 3 Here */}
             {/* Services Grid */}
 
-      <section
-        className="
-          relative
-          overflow-hidden
-          bg-[#050505]
-          py-24
-        "
-      >
+ <section
+  className="
+    relative
+    overflow-hidden
+    bg-[#050505]
+    pt-8
+    pb-20
+  "
+>
 
         <div
           className="
