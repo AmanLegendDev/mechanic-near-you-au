@@ -192,15 +192,14 @@ export default function Navbar() {
             />
 
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{
-                type: "spring",
-                stiffness: 250,
-                damping: 25,
-              }}
-     className="
+  initial={{ opacity: 0, x: 80 }}
+  animate={{ opacity: 1, x: 0 }}
+  exit={{ opacity: 0, x: 80 }}
+            transition={{
+  duration: 0.25,
+  ease: "easeOut",
+}}
+className="
 fixed
 top-0
 right-0
@@ -212,6 +211,8 @@ max-w-sm
 bg-zinc-950
 border-l
 border-white/10
+transform-gpu
+will-change-transform
 lg:hidden
 "
             >
