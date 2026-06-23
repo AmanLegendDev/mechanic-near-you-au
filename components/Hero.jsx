@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { motion } from "framer-motion";
+
 import Nav from "./Nav";
 import { greatVibes } from "@/app/layout";
 import { italianno } from "@/app/layout";
@@ -27,15 +27,15 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/30 md:bg-black/40" />
 
         {/* Blue Glow */}
-        <div className="absolute left-[-120px] top-[-120px] h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[120px]" />
+        {/* <div className="absolute left-[-120px] top-[-120px] h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[120px]" /> */}
 
         {/* Content */}
         <div className="relative z-10 mx-auto flex min-h-[70vh] md:min-h-screen max-w-7xl items-start pt-20 px-4 lg:px-8 pb-4 md:pb-20">
           <div className="max-w-3xl">
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+            <div
+              // initial={{ opacity: 0, y: 15 }}
+              // animate={{ opacity: 1, y: 0 }}
               className="
                 inline-flex
                 items-center
@@ -55,13 +55,13 @@ export default function Hero() {
               "
             >
               MOBILE MECHANIC SERVICES
-            </motion.div>
+            </div>
 
             {/* Heading */}
-           <motion.h1
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.1 }}
+           <h1
+  // initial={{ opacity: 0, y: 20 }}
+  // animate={{ opacity: 1, y: 0 }}
+  // transition={{ delay: 0.1 }}
   className="
     mt-3
     text-3xl
@@ -80,12 +80,12 @@ export default function Hero() {
   </span>
 
   DOORSTEP
-</motion.h1>
+</h1>
             {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+            <p
+              // initial={{ opacity: 0, y: 20 }}
+              // animate={{ opacity: 1, y: 0 }}
+              // transition={{ delay: 0.2 }}
               className="
                 mt-3
                 max-w-xl
@@ -97,13 +97,13 @@ export default function Hero() {
               "
             >
               Fast, reliable mobile mechanic services delivered directly to your home, workplace or roadside location.
-            </motion.p>
+            </p>
 
             {/* Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            <div
+              // initial={{ opacity: 0, y: 20 }}
+              // animate={{ opacity: 1, y: 0 }}
+              // transition={{ delay: 0.3 }}
               className="mt-5 flex flex-col gap-3 sm:flex-row"
             >
               <Link
@@ -150,15 +150,13 @@ export default function Hero() {
                 <Phone size={18} />
                 Call Now
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Services Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+        <div
+         
           className="
             absolute
             bottom-0
@@ -244,8 +242,9 @@ export default function Hero() {
               </h3>
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
+      
     </>
   );
 }

@@ -189,7 +189,7 @@ if(isOpen){
       
         {isOpen && (
           <>
-            <motion.div
+            <div
              
               onClick={() => setIsOpen(false)}
               className="fixed inset-0 z-[90] bg-black/70  lg:hidden"
