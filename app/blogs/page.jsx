@@ -4,6 +4,7 @@ import {
   formatMelbourneDate,
   formatMelbourneDateTime,
 } from "@/app/lib/timezone";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Nav from "@/components/Nav";
@@ -117,7 +118,7 @@ export default function BlogsPage() {
             -translate-x-1/2
             rounded-full
             bg-blue-600/10
-            blur-[140px]
+            blur-[40px]
           "
         />
 
@@ -257,7 +258,7 @@ export default function BlogsPage() {
   text-white
   placeholder:text-zinc-500
   placeholder:font-medium
-  backdrop-blur-xl
+
   outline-none
   transition-all
   duration-300
@@ -479,29 +480,18 @@ export default function BlogsPage() {
 
                     {/* Image */}
 
-                    <div
-                      className="
-                        relative
-                        overflow-hidden
-                      "
-                    >
-
-                      <img
-                        src={
-                          blog.featuredImage
-                        }
-                        alt={
-                          blog.title
-                        }
-                        className="
-                          h-72
-                          w-full
-                          object-cover
-                          transition-all
-                          duration-700
-                          group-hover:scale-110
-                        "
-                      />
+           <div className="relative h-72 overflow-hidden">
+  <Image
+    src={blog.featuredImage}
+    alt={blog.title}
+    fill
+    className="
+      object-cover
+      transition-all
+      duration-700
+      group-hover:scale-110
+    "
+  />
 
                       <div
                         className="

@@ -1,4 +1,4 @@
-"use client";
+
 
 import {
 MapPin,
@@ -9,7 +9,6 @@ ShieldCheck,
 Siren,
 } from "lucide-react";
 
-export default function WhyChooseUs() {
 const features = [
 {
 icon: MapPin,
@@ -43,7 +42,10 @@ desc: "Emergency support available when unexpected issues arise.",
 },
 ];
 
-return ( <section id="why-us" className="relative py-10 overflow-hidden"> <div className="absolute left-0 top-0 h-96 w-96 bg-blue-600/10 blur-[120px]" />
+export default function WhyChooseUs() {
+
+
+return ( <section id="why-us" className="relative py-10 overflow-hidden"> <div className="absolute left-0 top-0 h-96 w-96 bg-blue-600/10 blur-[50px]" />
 
 
   <div className="container mx-auto px-6">
@@ -76,16 +78,16 @@ return ( <section id="why-us" className="relative py-10 overflow-hidden"> <div c
               rounded-3xl
               border
               border-white/10
-              bg-white/5
+              
               p-7
-              backdrop-blur-xl
+              bg-zinc-900/50
               transition-all
               duration-300
               hover:-translate-y-2
               hover:border-blue-500/30
             "
           >
-            <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-blue-600/10 blur-3xl opacity-0 transition duration-300 group-hover:opacity-100" />
+           
 
             <div className="relative">
               <div className="inline-flex rounded-2xl bg-blue-500/10 p-4">

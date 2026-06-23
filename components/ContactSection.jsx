@@ -1,4 +1,3 @@
-"use client";
 
 import {
   Phone,
@@ -28,7 +27,7 @@ export default function ContactSection() {
           h-96
           w-96
           bg-blue-500/10
-          blur-[140px]
+          blur-[40px]
         "
       />
 
@@ -40,16 +39,16 @@ export default function ContactSection() {
           h-96
           w-96
           bg-blue-500/10
-          blur-[140px]
+        blur-[40px]
         "
       />
 
       <div
         className="
-          container
           mx-auto
-          max-w-7xl
-          px-6
+max-w-7xl
+px-6
+lg:px-8
         "
       >
 
@@ -121,9 +120,9 @@ export default function ContactSection() {
               rounded-[32px]
               border
               border-white/10
-              bg-white/[0.03]
+              
               p-8
-              backdrop-blur-xl
+             bg-zinc-900/50
               transition-all
               duration-300
               hover:border-blue-500/30
@@ -199,9 +198,9 @@ export default function ContactSection() {
               rounded-[32px]
               border
               border-white/10
-              bg-white/[0.03]
+              bg-zinc-900/50
               p-8
-              backdrop-blur-xl
+              
               transition-all
               duration-300
               hover:border-blue-500/30
@@ -276,9 +275,9 @@ export default function ContactSection() {
               rounded-[32px]
               border
               border-white/10
-              bg-white/[0.03]
+              bg-zinc-900/50
               p-8
-              backdrop-blur-xl
+              
             "
           >
 

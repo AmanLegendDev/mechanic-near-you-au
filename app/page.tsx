@@ -1,4 +1,9 @@
-import Nav from "../components/Nav";
+
+import { connectDB } from "@/app/lib/db";
+import Service from "@/models/Service";
+import Blog from "@/models/Blog";
+
+
 import Hero from "../components/Hero";
 import FeaturedServices from "../components/FeaturedServices";
 import WhyChooseUs from "@/components/WhyChooseUs";
@@ -10,16 +15,46 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import LatestBlogs from "@/components/LatestBlogs";
 
+export default async function Home() {
 
-export default function Home() {
+  await connectDB();
+
+const featuredServices = await Service.find({
+  featured: true,
+  status: "active",
+})
+.sort({ displayOrder: 1 })
+.lean();
+
+const latestBlogs =
+ await Blog.find({
+   status:"published"
+ })
+ .sort({
+   createdAt:-1
+ })
+ .limit(2)
+ .lean();
   return (
     <>
     
       <Hero/>
-      <FeaturedServices/>
+    <FeaturedServices
+        services={JSON.parse(
+          JSON.stringify(
+            featuredServices
+          )
+        )}
+      />
       <WhyChooseUs/>
       <HowItWorks/>
-      <LatestBlogs/>
+      <LatestBlogs
+ blogs={JSON.parse(
+  JSON.stringify(
+   latestBlogs
+  )
+ )}
+/>
       <ServiceAreas/>
       <EmergencyAssistance/>
       <FAQSection/>

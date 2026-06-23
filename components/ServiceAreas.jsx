@@ -1,11 +1,10 @@
-"use client";
+
 
 import {
   MapPin,
   CheckCircle2,
 } from "lucide-react";
 
-export default function ServiceAreas() {
   const areas = [
     "Wyndham Vale",
     "Werribee",
@@ -14,6 +13,9 @@ export default function ServiceAreas() {
     "Point Cook",
     "Eynesbury",
   ];
+
+export default function ServiceAreas() {
+
 
   return (
     <section
@@ -34,7 +36,7 @@ export default function ServiceAreas() {
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[140px]
+          blur-[40px]
         "
       />
 
@@ -47,7 +49,7 @@ export default function ServiceAreas() {
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[140px]
+          blur-[40px]
         "
       />
 
@@ -118,9 +120,9 @@ export default function ServiceAreas() {
             rounded-[36px]
             border
             border-white/10
-            bg-white/[0.03]
+            bg-zinc-900/50
             p-8
-            backdrop-blur-xl
+            
             md:p-12
           "
         >

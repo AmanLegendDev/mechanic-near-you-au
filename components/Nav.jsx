@@ -4,7 +4,7 @@ import { useState,useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
 
 const navLinks = [
   {
@@ -48,18 +48,10 @@ export default function Navbar() {
   };
 }, [isOpen]);
 
-useEffect(()=>{
-if(isOpen){
-  console.timeEnd("menu")
-}
-},[isOpen])
 
   return (
     <>
-      <header
-       
-        className="fixed top-0 left-0 z-50 w-full"
-      >
+      <header className="fixed top-0 left-0 z-50 w-full bg-black/30 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <nav className="flex h-24 items-center justify-between">
             {/* Logo */}
@@ -157,8 +149,9 @@ if(isOpen){
 
               {/* Hamburger */}
               <button
+              aria-label="Open Menu"
   onClick={() => {
-  console.log("MENU CLICKED");
+ 
   setIsOpen(true);
 }}
   className="
@@ -174,7 +167,7 @@ if(isOpen){
     border-white/10
     bg-white/5
     text-white
-    backdrop-blur-xl
+   bg-zinc-950
     lg:hidden
   "
 >
@@ -240,6 +233,7 @@ lg:hidden
                 
 
                 <button
+                 aria-label="Close Menu"
                   onClick={() => setIsOpen(false)}
                   className="
                     flex
@@ -277,7 +271,7 @@ lg:hidden
                 ))}
 
                 {/* CTA Buttons */}
-<div className="px-6 mt-8 flex flex-col gap-4">
+<div className="mt-8 flex flex-col gap-4">
   <Link
     href="/book-service"
     onClick={() => setIsOpen(false)}

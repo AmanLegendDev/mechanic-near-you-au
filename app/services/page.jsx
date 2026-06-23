@@ -1,53 +1,18 @@
-"use client";
+import { connectDB } from "@/app/lib/db";
+import Service from "@/models/Service";
 
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Wrench } from "lucide-react";
-import { useEffect, useState } from "react";
+
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-export default function ServicesPage() {
-    const [services, setServices] =
-  useState([]);
+export default async function ServicesPage() {
+   await connectDB();
 
-const [loading, setLoading] =
-  useState(true);
-
-useEffect(() => {
-
-  const fetchServices =
-    async () => {
-
-      try {
-
-        const res =
-          await fetch("/api/services");
-
-        const data =
-          await res.json();
-
-        setServices(
-          data.filter(
-            (service) =>
-              service.status === "active"
-          )
-        );
-
-      } catch (error) {
-
-        console.log(error);
-
-      } finally {
-
-        setLoading(false);
-
-      }
-
-    };
-
-  fetchServices();
-
-}, []);console.log(services);
+const services = await Service.find({
+ status:"active"
+}).lean();
   return (
     <>
     <Nav></Nav>
@@ -179,7 +144,7 @@ useEffect(() => {
             w-80
             rounded-full
             bg-blue-600/10
-            blur-[140px]
+            blur-[40px]
           "
         />
 
@@ -212,7 +177,7 @@ useEffect(() => {
                   border
                   border-white/10
                   bg-white/[0.03]
-                  backdrop-blur-xl
+                  
                   transition-all
                   duration-500
                   hover:-translate-y-2
@@ -231,15 +196,14 @@ useEffect(() => {
     
   "
 >
-  <img
-    src={service.featuredImage}
-    alt={service.title}
-    className="
-      h-full
-      w-full
-      object-cover
-    "
-  />
+  <Image
+  src={service.featuredImage}
+  alt={service.title}
+  fill
+  className="
+    object-cover
+  "
+/>
 
                   <div
                     className="
@@ -268,7 +232,7 @@ useEffect(() => {
                         text-xs
                         font-semibold
                         text-blue-300
-                        backdrop-blur-xl
+                        
                       "
                     >
                       FEATURED
@@ -591,7 +555,7 @@ useEffect(() => {
             -translate-y-1/2
             rounded-full
             bg-blue-600/10
-            blur-[150px]
+            blur-[50px]
           "
         />
 

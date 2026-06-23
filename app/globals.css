@@ -27,11 +27,11 @@ body {
   box-sizing: border-box;
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+@media (max-width:768px) {
+  .glass {
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
 }
 
 .blue-glow {

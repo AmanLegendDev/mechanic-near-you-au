@@ -75,16 +75,15 @@ export default async function ServiceDetailsPage({
     lg:h-[480px]
   "
 >
-<img
-  src={service.featuredImage}
-  alt={service.title}
-  className="
-    h-full
-    w-full
-    object-cover
-    object-center
-  "
-/>
+<div className="relative h-[280px] md:h-[420px] lg:h-[480px]">
+  <Image
+    src={service.featuredImage}
+    alt={service.title}
+    fill
+    priority
+    className="object-cover object-center"
+  />
+</div>
           <div
             className="
               absolute
@@ -112,7 +111,7 @@ export default async function ServiceDetailsPage({
       border
       border-white/10
       bg-black/60
-      backdrop-blur-xl
+      
       transition-all
       hover:bg-blue-600
     "
@@ -195,7 +194,7 @@ export default async function ServiceDetailsPage({
                 bg-white/[0.03]
                 px-8
                 py-6
-                backdrop-blur-xl
+                
               "
             >
               <p
@@ -229,7 +228,7 @@ export default async function ServiceDetailsPage({
                 bg-white/[0.03]
                 px-8
                 py-6
-                backdrop-blur-xl
+               
               "
             >
               <p
@@ -327,6 +326,7 @@ export default async function ServiceDetailsPage({
             lg:px-8
           "
         >
+          
 
           <div
             className="
@@ -335,7 +335,7 @@ export default async function ServiceDetailsPage({
               border-white/10
               bg-white/[0.03]
               p-8
-              backdrop-blur-xl
+           
               md:p-12
             "
           >
@@ -425,7 +425,7 @@ export default async function ServiceDetailsPage({
               border-white/10
               bg-white/[0.03]
               p-8
-              backdrop-blur-xl
+              
               md:p-12
             "
           >
@@ -571,7 +571,7 @@ export default async function ServiceDetailsPage({
                 border-white/10
                 bg-white/[0.03]
                 p-8
-                backdrop-blur-xl
+                
                 md:p-12
               "
             >
@@ -652,9 +652,10 @@ export default async function ServiceDetailsPage({
                         "
                       >
 
-                        <img
+                        <Image
                           src={image}
                           alt={`${service.title} ${index + 1}`}
+                          fill
                           
                           className="
                             object-cover

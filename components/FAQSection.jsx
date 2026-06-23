@@ -6,13 +6,7 @@ import {
   Minus,
 } from "lucide-react";
 
-export default function FAQSection() {
-
-  const [openIndex,
-    setOpenIndex] =
-    useState(null);
-
-  const faqs = [
+const faqs = [
     {
       question:
         "How quickly can a mechanic arrive?",
@@ -63,6 +57,14 @@ export default function FAQSection() {
     }
   ];
 
+export default function FAQSection() {
+
+  const [openIndex,
+    setOpenIndex] =
+    useState(null);
+
+  
+
   return (
     <section id="faq"
       className="
@@ -81,7 +83,7 @@ export default function FAQSection() {
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[140px]
+          blur-[40px]
         "
       />
 
@@ -150,12 +152,13 @@ export default function FAQSection() {
                 rounded-3xl
                 border
                 border-white/10
-                bg-white/[0.03]
-                backdrop-blur-xl
+                bg-zinc-900/50
+               
               "
             >
 
               <button
+              aria-expanded={openIndex === index}
                 onClick={() =>
                   setOpenIndex(
                     openIndex === index

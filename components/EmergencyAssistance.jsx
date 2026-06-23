@@ -1,4 +1,3 @@
-"use client";
 
 import {
   Phone,
@@ -27,7 +26,7 @@ export default function EmergencyAssistance() {
           -translate-y-1/2
           rounded-full
           bg-blue-600/10
-          blur-[140px]
+          blur-[40px]
         "
       />
 
@@ -72,7 +71,7 @@ export default function EmergencyAssistance() {
               text-blue-300
             "
           >
-            <ShieldAlert size={16} />
+            <ShieldAlert size={16} aria-hidden="true" />
 
             Emergency Assistance
           </div>
@@ -139,6 +138,7 @@ export default function EmergencyAssistance() {
             >
               <a
                 href="tel:+61406396397"
+                aria-label="Call Mobile Mechanic Now"
                 className="
                   inline-flex
                   items-center
@@ -157,7 +157,7 @@ export default function EmergencyAssistance() {
                   hover:shadow-[0_0_40px_rgba(37,99,235,0.4)]
                 "
               >
-                <Phone size={20} />
+                <Phone size={20} aria-hidden="true" />
 
                 Call Now
               </a>

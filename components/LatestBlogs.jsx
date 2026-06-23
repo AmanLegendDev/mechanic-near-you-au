@@ -1,69 +1,20 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   formatMelbourneDate,
   formatMelbourneDateTime,
 } from "@/app/lib/timezone";
 
-export default function LatestBlogs() {
+export default function LatestBlogs({
+ blogs,
+}) {
 
-  const [blogs, setBlogs] =
-    useState([]);
+  
 
-  const [loading,
-    setLoading] =
-    useState(true);
+  if (!blogs?.length) {
+  return null;
+}
 
-  useEffect(() => {
-
-    const fetchBlogs =
-      async () => {
-
-        try {
-
-          const res =
-            await fetch("/api/blogs/published");
-
-          const data =
-            await res.json();
-
-          const published =
-            data
-              .filter(
-                (blog) =>
-                  blog.status ===
-                  "published"
-              )
-              .slice(0, 2);
-
-          setBlogs(
-            published
-          );
-
-        } catch (error) {
-
-          console.log(error);
-
-        } finally {
-
-          setLoading(false);
-
-        }
-
-      };
-
-    fetchBlogs();
-
-  }, []);
-
-  if (
-    !loading &&
-    blogs.length === 0
-  ) {
-    return null;
-  }
 
   return (
 
@@ -161,8 +112,7 @@ export default function LatestBlogs() {
                   rounded-[32px]
                   border
                   border-white/10
-                  bg-white/5
-                  backdrop-blur-xl
+                  bg-zinc-900/50
                   transition-all
                   duration-300
                   hover:border-blue-500/30
@@ -170,31 +120,20 @@ export default function LatestBlogs() {
                 "
               >
 
-                <div
-                  className="
-                    overflow-hidden
-                  "
-                >
-
-                  <img
-                    src={
-                      blog.featuredImage
-                    }
-                    alt={
-                      blog.title
-                    }
-                    className="
-                      h-72
-                      w-full
-                      object-cover
-                      transition-all
-                      duration-500
-                      group-hover:scale-105
-                    "
-                  />
-
-                </div>
-
+                <div className="overflow-hidden relative h-72">
+  <Image
+    src={blog.featuredImage}
+    alt={blog.title}
+    fill
+    sizes="(max-width:768px) 100vw, 50vw"
+    className="
+      object-cover
+      transition-all
+      duration-500
+      group-hover:scale-105
+    "
+  />
+</div>
                 <div
                   className="
                     p-8

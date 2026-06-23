@@ -1,4 +1,4 @@
-"use client";
+
 
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +6,7 @@ import {
 Phone,
 Mail,
 MapPin,
-Wrench,
-ArrowRight,
+
 } from "lucide-react";
 
 export default function Footer() {
@@ -22,29 +21,9 @@ return ( <footer
  >
 {/* Background Glow */}
 
-  <div
-    className="
-      absolute
-      left-0
-      top-0
-      
-      rounded-full
-      bg-blue-600/10
-      blur-[180px]
-    "
-  />
+ <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[50px]" />
 
-  <div
-    className="
-      absolute
-      right-0
-      bottom-0
-      
-      rounded-full
-      bg-blue-600/10
-      blur-[180px]
-    "
-  />
+<div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[50px]" />
 
   <div
     className="
@@ -93,7 +72,11 @@ return ( <footer
           alt="Mechanic Near You"
           width={240}
           height={240}
-          className="h-24 w-auto"
+          className="
+h-24
+w-auto
+object-contain
+"
         />
 
         <p

@@ -1,4 +1,4 @@
-"use client";
+
 
 import {
 CalendarCheck,
@@ -8,7 +8,6 @@ CheckCircle2,
 ArrowRight,
 } from "lucide-react";
 
-export default function HowItWorks() {
 const steps = [
 {
 icon: CalendarCheck,
@@ -32,12 +31,14 @@ desc: "Your vehicle is repaired and ready to get back on the road.",
 },
 ];
 
+
+export default function HowItWorks() {
+
 return ( <section id="how-it-works" className="relative py-10">
 
 
-  <div className="absolute right-0 bottom-0 h-96 w-96 bg-blue-500/10 blur-[120px]" />
-
-  <div className="container mx-auto px-6">
+  <div className="absolute right-0 bottom-0 h-96 w-96 bg-blue-500/10 blur-[50px]" />
+<div className="mx-auto max-w-7xl px-6 lg:px-8">
 
     <div className="mx-auto max-w-3xl text-center">
       <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
@@ -74,6 +75,7 @@ return ( <section id="how-it-works" className="relative py-10">
 
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 shadow-[0_0_35px_rgba(37,99,235,0.25)]">
               <Icon
+              aria-hidden="true"
                 size={32}
                 className="text-blue-400"
               />

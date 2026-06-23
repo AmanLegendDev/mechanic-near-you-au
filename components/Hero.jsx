@@ -1,12 +1,11 @@
-"use client";
+
 
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react"
+import Image from "next/image";
 
 import Nav from "./Nav";
-import { greatVibes } from "@/app/layout";
-import { italianno } from "@/app/layout";
-import { bebas } from "@/app/layout";
+
 import { cinzel } from "@/app/layout";
 
 export default function Hero() {
@@ -16,12 +15,15 @@ export default function Hero() {
 
       <section id="home" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
         {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-[40%_center] md:bg-center"
-          style={{
-            backgroundImage: "url('/hero-bg.jpg')",
-          }}
-        />
+        <Image
+  src="/hero-bg.jpg"
+alt="Mobile Mechanic Service"
+  fill
+  priority
+  quality={75}
+  sizes="100vw"
+  className="object-cover"
+/>
 
         {/* Overlay */}
         <div className="absolute inset-0 bg-black/30 md:bg-black/40" />
@@ -42,7 +44,7 @@ export default function Hero() {
                 rounded-full
                 border
                 border-blue-500/30
-                bg-blue-500/10
+                
                 mt-10
                 px-4
                 py-2
@@ -51,7 +53,8 @@ export default function Hero() {
                 font-semibold
                 tracking-[0.25em]
                 text-blue-300
-                backdrop-blur-xl
+               
+               bg-blue-500/15
               "
             >
               MOBILE MECHANIC SERVICES
@@ -144,7 +147,7 @@ export default function Hero() {
                   py-3
                   font-semibold
                   text-white
-                  backdrop-blur-xl
+                  
                 "
               >
                 <Phone size={18} />

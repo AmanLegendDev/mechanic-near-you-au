@@ -67,7 +67,8 @@ export default function ReviewStep({
   to-indigo-500/10
   px-8
   py-5
-  backdrop-blur-xl
+
+  
   "
 >
   {/* Vehicle */}
@@ -327,7 +328,7 @@ bg-gradient-to-br
 from-blue-500/10
 to-white/[0.02]
 p-6 md:p-7
-backdrop-blur-xl
+
 hover:-translate-y-1
 hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)]
 transition-all duration-300

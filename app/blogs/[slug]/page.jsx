@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import {
   useEffect,
   useState,
@@ -248,7 +250,7 @@ export default function BlogDetailsPage() {
             border-white/10
             bg-black/60
             text-white
-            backdrop-blur-xl
+            
             transition-all
             duration-300
             hover:bg-red-500
@@ -268,19 +270,15 @@ export default function BlogDetailsPage() {
           "
         >
 
-          <img
-            src={
-              blog.featuredImage
-            }
-            alt={
-              blog.title
-            }
-            className="
-              h-full
-              w-full
-              object-cover
-            "
-          />
+         <Image
+  src={blog.featuredImage}
+  alt={blog.title}
+  fill
+  priority
+  className="
+    object-cover
+  "
+/>
 
           <div
             className="

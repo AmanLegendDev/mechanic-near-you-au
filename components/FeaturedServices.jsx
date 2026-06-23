@@ -1,43 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 
-export default function FeaturedServices() {
-  const [services, setServices] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchServices();
-  }, []);
+export default function FeaturedServices({
+  services,
+}) {
 
-  const fetchServices = async () => {
-    try {
-      const res = await fetch("/api/services");
-     const data = await res.json();
 
-setServices(
-  data
-    .filter(
-      (service) =>
-        service.featured &&
-        service.status === "active"
-    )
-    .sort(
-      (a, b) =>
-        a.displayOrder -
-        b.displayOrder
-    )
-);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  
+
+  
 
   return (
     <section
@@ -46,21 +23,18 @@ setServices(
     >
       {/* Background Effects */}
 
-      <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[150px]" />
+      <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[40px]" />
 
-      <div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[150px]" />
+      <div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[40px]" />
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.12),transparent_65%)]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8">
         {/* Header */}
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mx-auto max-w-4xl text-center"
-        >
+     <div
+  className="mx-auto max-w-4xl text-center"
+>
           <div
             className="
             inline-flex
@@ -75,7 +49,7 @@ setServices(
             font-semibold
             tracking-[0.25em]
             text-blue-300
-            backdrop-blur-md
+           
           "
           >
             FEATURED SERVICES
@@ -92,54 +66,42 @@ setServices(
             we deliver professional automotive solutions with
             reliability, precision and care.
           </p>
-        </motion.div>
+        </div>
 
         {/* Loading */}
 
-        {loading ? (
-          <div className="mt-12 text-center text-zinc-400">
-            Loading Services...
-          </div>
-        ) : (
-          <div
-            className="
-            mt-10
-            grid
-            gap-6
-            md:mt-12
-            md:grid-cols-2
-            xl:grid-cols-3
-          "
-          >
+       <div
+ className="
+ mt-10
+ grid
+ gap-6
+ md:mt-12
+ md:grid-cols-2
+ xl:grid-cols-3
+"
+>
             {services.map((service, index) => (
-              <motion.div
-                key={service._id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                }}
-                viewport={{ once: true }}
-                className="
-                group
-                relative
-                flex
-                h-[400px]
-                flex-col
-                overflow-hidden
-                rounded-3xl
-                border
-                border-white/10
-                bg-white/[0.03]
-                backdrop-blur-xl
-                transition-all
-                duration-500
-                hover:-translate-y-2
-                hover:border-blue-500/40
-                hover:shadow-[0_25px_60px_rgba(37,99,235,0.25)]
-              "
-              >
+           <div
+  key={service._id}
+  className="
+    group
+    relative
+    flex
+    h-[400px]
+    flex-col
+    overflow-hidden
+    rounded-3xl
+    border
+    border-white/10
+    bg-white/[0.03]
+    
+    transition-all
+    duration-500
+    hover:-translate-y-2
+    hover:border-blue-500/40
+    hover:shadow-[0_25px_60px_rgba(37,99,235,0.25)]
+  "
+>
                 {/* Hover Glow */}
 
                 <div
@@ -177,23 +139,25 @@ setServices(
                     font-bold
                     tracking-[0.25em]
                     text-blue-300
-                    backdrop-blur-md
+                    
                   "
                   >
                     FEATURED
                   </div>
 
-                  <Image
-                    src={service.featuredImage}
-                    alt={service.title}
-                    fill
-                    className="
-                    object-cover
-                    transition-transform
-                    duration-700
-                    group-hover:scale-110
-                  "
-                  />
+                 <Image
+  src={service.featuredImage}
+  alt={service.title}
+  fill
+  sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 33vw"
+  className="
+    object-cover
+    transition-transform
+    duration-700
+    group-hover:scale-110
+  "
+/>
+
 
                   <div
                     className="
@@ -250,10 +214,10 @@ setServices(
   />
 </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        )}
+    
 
         {/* CTA */}
 
