@@ -48,12 +48,16 @@ export default function Navbar() {
   };
 }, [isOpen]);
 
+useEffect(()=>{
+if(isOpen){
+  console.timeEnd("menu")
+}
+},[isOpen])
+
   return (
     <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7 }}
+      <header
+       
         className="fixed top-0 left-0 z-50 w-full"
       >
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -179,10 +183,10 @@ export default function Navbar() {
             </div>
           </nav>
         </div>
-      </motion.header>
+      </header>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
+      
         {isOpen && (
           <>
             <motion.div
@@ -346,7 +350,7 @@ lg:hidden
             </div>
           </>
         )}
-      </AnimatePresence>
+      
     </>
   );
 }
