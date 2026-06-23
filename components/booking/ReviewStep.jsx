@@ -185,15 +185,6 @@ transition-all duration-300
   }
 />
 
-            <Info
-              label="Fuel Type"
-              value={formData.fuelType}
-            />
-
-            <Info
-              label="Transmission"
-              value={formData.transmission}
-            />
 
           </div>
         </div>

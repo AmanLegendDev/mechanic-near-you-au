@@ -51,7 +51,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 z-50 w-full bg-black/30 backdrop-blur-md">
+      <header className="fixed top-0 left-0 z-50 w-full bg-black/30 ">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <nav className="flex h-24 items-center justify-between">
             {/* Logo */}

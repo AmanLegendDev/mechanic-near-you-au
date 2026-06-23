@@ -241,15 +241,7 @@ const validateVehicleStep = () => {
       "Vehicle year is required";
   }
 
-  if (!formData.fuelType) {
-    newErrors.fuelType =
-      "Please select fuel type";
-  }
 
-  if (!formData.transmission) {
-    newErrors.transmission =
-      "Please select transmission";
-  }
 
   setErrors(newErrors);
 

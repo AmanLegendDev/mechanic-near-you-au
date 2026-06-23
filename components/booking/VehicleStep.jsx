@@ -168,17 +168,14 @@ pr-12
       {errors.vehicleModel}
     </p>
   )}
+
+
+
+  
 </div>
-          </div>
-        </div>
 
-        {/* Engine Card */}
-        <div className="rounded-[28px] border border-white/10 bg-white/[0.02] p-8 md:p-10">
-  <h3 className="mb-8 text-xl font-semibold text-white">
-    Engine & Transmission
-  </h3>
 
-  <div className="grid gap-2 md:grid-cols-3">
+
 
             <div>
   <input
@@ -204,84 +201,20 @@ onChange={(e) =>
     </p>
   )}
 </div>
-
-            <select
-              value={formData.fuelType}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  fuelType: e.target.value,
-                })
-              }
-              className={`${selectStyles} ${
-      errors.fuelType
-        ? "border-red-500"
-        : ""
-    }`}
-            >
-
-              <option value="">
-                Fuel Type
-              </option>
-
-              <option value="Petrol">
-                Petrol
-              </option>
-
-              <option value="Diesel">
-                Diesel
-              </option>
-
-              <option value="Hybrid">
-                Hybrid
-              </option>
-
-              <option value="Electric">
-                Electric
-              </option>
-            </select>
-                          {errors.fuelType && (
-  <p className="mt-2 text-sm font-medium text-red-400">
-    {errors.fuelType}
-  </p>
-)}
-
-            <select
-              value={formData.transmission}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  transmission: e.target.value,
-                })
-              }
-              className={`${selectStyles} ${
-      errors.transmission
-        ? "border-red-500"
-        : ""
-    }`}
-            >
-              <option value="">
-                Transmission
-              </option>
-
-              <option value="Automatic">
-                Automatic
-              </option>
-
-              <option value="Manual">
-                Manual
-              </option>
-            </select>
-
-
-                          {errors.fuelType && (
-  <p className="mt-2 text-sm font-medium text-red-400">
-    {errors.vehicleMake}
-  </p>
-)}
-
           </div>
         </div>
+
+        {/* Engine Card */}
+  
+
+
+       
+
+
+           
+
+          
+      
     
 
         {/* Footer */}

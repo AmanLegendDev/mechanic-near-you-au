@@ -571,13 +571,7 @@ export default function CancelledBookingsPage() {
                   Registration : {selectedBooking.registrationNumber || "N/A"}
                 </p>
 
-                <p className="text-zinc-300">
-                  Fuel Type : {selectedBooking.fuelType || "N/A"}
-                </p>
-
-                <p className="text-zinc-300">
-                  Transmission : {selectedBooking.transmission || "N/A"}
-                </p>
+                
               </div>
             </div>
 
