@@ -186,21 +186,13 @@ export default function Navbar() {
         {isOpen && (
           <>
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+             
               onClick={() => setIsOpen(false)}
               className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm lg:hidden"
             />
 
-            <motion.div
-  initial={{ opacity: 0, x: 80 }}
-  animate={{ opacity: 1, x: 0 }}
-  exit={{ opacity: 0, x: 80 }}
-            transition={{
-  duration: 0.25,
-  ease: "easeOut",
-}}
+            <div
+ 
 className="
 fixed
 top-0
@@ -213,8 +205,8 @@ max-w-sm
 bg-zinc-950
 border-l
 border-white/10
-transform-gpu
-will-change-transform
+
+
 lg:hidden
 "
             >
@@ -351,7 +343,7 @@ lg:hidden
               </div>
 
             
-            </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>
