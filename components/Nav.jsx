@@ -153,25 +153,27 @@ export default function Navbar() {
 
               {/* Hamburger */}
               <button
-                onClick={() => setIsOpen(true)}
-                className="
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-white/10
-                  bg-white/5
-                  text-white
-                  backdrop-blur-xl
-                  transition-all
-                  duration-300
-                  hover:bg-white/10
-                  lg:hidden
-                "
-              >
+  onClick={() => {
+  console.log("MENU CLICKED");
+  setIsOpen(true);
+}}
+  className="
+    z-[9999]
+    relative
+    flex
+    h-12
+    w-12
+    items-center
+    justify-center
+    rounded-full
+    border
+    border-white/10
+    bg-white/5
+    text-white
+    backdrop-blur-xl
+    lg:hidden
+  "
+>
                 <Menu size={24} />
               </button>
             </div>
