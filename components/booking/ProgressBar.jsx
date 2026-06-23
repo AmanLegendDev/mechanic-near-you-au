@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { cinzel } from "@/app/layout";
+import { cinzel } from "@/app/fonts";
 console.log("PROGRESS BAR LOADED");
 
 export default function ProgressBar({ step }) {

@@ -6,7 +6,7 @@ import Image from "next/image";
 
 import Nav from "./Nav";
 
-import { cinzel } from "@/app/layout";
+import { cinzel } from "@/app/fonts";
 
 export default function Hero() {
   return (
