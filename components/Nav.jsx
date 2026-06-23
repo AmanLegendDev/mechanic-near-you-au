@@ -188,7 +188,7 @@ export default function Navbar() {
             <motion.div
              
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[90] bg-black/70  lg:hidden"
             />
 
             <div
@@ -225,10 +225,10 @@ lg:hidden
              <Image
   src="/logo.png"
   alt="Mechanic Near You"
-  width={300}
-  height={300}
+  width={150}
+  height={150}
   className="
-    h-24
+    h-14
     w-auto
     object-contain
   "
@@ -309,7 +309,7 @@ lg:hidden
       py-4
       font-semibold
       text-white
-      backdrop-blur-xl
+      
       transition-all
       duration-300
       hover:bg-white/10
