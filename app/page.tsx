@@ -1,4 +1,4 @@
-
+export const dynamic = "force-dynamic";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 import Blog from "@/models/Blog";
@@ -26,6 +26,11 @@ const featuredServices = await Service.find({
 .sort({ displayOrder: 1 })
 .lean();
 
+ console.log(
+  "FEATURED SERVICES COUNT:",
+  featuredServices.length
+);
+
 const latestBlogs =
  await Blog.find({
    status:"published"
@@ -35,6 +40,8 @@ const latestBlogs =
  })
  .limit(2)
  .lean();
+
+
   return (
     <>
     

@@ -9,6 +9,9 @@ import Footer from "@/components/Footer";
 export default function ReviewBookingPage() {
   const [formData, setFormData] = useState(null);
 const router = useRouter();
+const [loading, setLoading] = useState(false);
+
+
   useEffect(() => {
     const data =
       sessionStorage.getItem("bookingData");
@@ -17,34 +20,43 @@ const router = useRouter();
       setFormData(JSON.parse(data));
     }
   }, []);
-  console.log(formData);
 
-  const submitBooking = async () => {
-  const response = await fetch(
-    "/api/bookings/create",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type":
-          "application/json",
-      },
-      body: JSON.stringify(formData),
-    }
-  );
 
-  const data = await response.json();
- 
+  
 
-  if (data.success) {
-    sessionStorage.removeItem(
-    "bookingData"
-  );
+ const submitBooking = async () => {
+  if (loading) return;
 
-    router.push(
-      `/booking-success?id=${data.booking.bookingId}`
+  try {
+    setLoading(true);
+
+    const response = await fetch(
+      "/api/bookings/create",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
     );
+
+    const data = await response.json();
+
+    if (data.success) {
+      sessionStorage.removeItem("bookingData");
+
+      router.replace(
+        `/booking-success?id=${data.booking.bookingId}`
+      );
+    }
+  } catch (error) {
+    console.log(error);
+  } finally {
+    setLoading(false);
   }
 };
+
 
   if (!formData) {
     return (
@@ -64,9 +76,9 @@ const router = useRouter();
         window.history.back()
       }
      submitBooking={submitBooking}
-      loading={false}
+      loading={loading}
     />
-    <div className="p-4"><Footer /></div>
+    <Footer />
     </>
   );
 }
