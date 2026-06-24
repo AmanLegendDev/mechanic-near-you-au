@@ -13,7 +13,7 @@ async function seedAdmin() {
     await connectDB();
 
     const exists = await Admin.findOne({
-      email: "admin@mechanicnearyou.com",
+      email: "ankitbedi176@gmail.com",
     });
 
     if (exists) {
@@ -22,12 +22,12 @@ async function seedAdmin() {
     }
 
     const hashedPassword = await bcrypt.hash(
-      "Admin@2025",
+      "MNY@2026#3024",
       10
     );
 
     await Admin.create({
-      email: "admin@mechanicnearyou.com",
+      email: "ankitbedi176@gmail.com",
       password: hashedPassword,
     });
 

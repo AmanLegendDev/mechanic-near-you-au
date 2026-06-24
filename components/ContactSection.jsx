@@ -192,7 +192,7 @@ lg:px-8
           {/* Email */}
 
           <a
-            href="mailto:info@mobilemechanic.com.au"
+            href="mailto:ankitbedi176@gmail.com"
             className="
               group
               rounded-[32px]
@@ -254,7 +254,7 @@ lg:px-8
                 break-all
               "
             >
-              info@mobilemechanic.com.au
+              ankitbedi176@gmail.com
 
               <ArrowRight
                 size={18}

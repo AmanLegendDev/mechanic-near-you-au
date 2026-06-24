@@ -215,7 +215,7 @@ object-contain
 
           <div className="flex gap-3 text-zinc-400">
             <Mail size={18} />
-            info@mechanicnearyou.com.au
+            ankitbedi176@gmail.com
           </div>
 
           <div className="flex gap-3 text-zinc-400">
