@@ -18,8 +18,8 @@ export default function BookServicePage() {
 
       {/* Background Effects */}
 
-      <div className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[150px]" />
-      <div className="pointer-events-none absolute right-0 top-[300px] h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[150px]" />
+      <div className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[50px]" />
+      <div className="pointer-events-none absolute right-0 top-[300px] h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[50px]" />
 
      <section className="relative container mx-auto max-w-7xl px-4 pb-24 pt-32 lg:pt-40">
 
@@ -44,7 +44,7 @@ export default function BookServicePage() {
 
         {/* Trust Bar */}
 
-        <div className="mx-auto mt-12 max-w-5xl rounded-[28px] border border-white/10 bg-white/[0.03] p-3 backdrop-blur-xl">
+        <div className="mx-auto mt-12 max-w-5xl rounded-[28px] border border-white/10 bg-white/[0.03] p-3">
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
 
@@ -94,7 +94,7 @@ export default function BookServicePage() {
 
           {/* Form Card */}
 
-          <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.02] p-6 backdrop-blur-xl md:p-10">
+          <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.02] p-6 md:p-10">
 
   <Suspense fallback={<div>Loading...</div>}>
     <BookingForm />
@@ -106,7 +106,7 @@ export default function BookServicePage() {
 
           <aside className="sticky top-28 h-fit">
 
-            <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.02] p-7 backdrop-blur-xl">
+            <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.02] p-7 ">
 
               <h2 className="text-2xl font-semibold">
                 Why Choose Us
