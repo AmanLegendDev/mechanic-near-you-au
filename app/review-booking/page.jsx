@@ -13,12 +13,16 @@ const [loading, setLoading] = useState(false);
 
 
   useEffect(() => {
-    const data =
-      sessionStorage.getItem("bookingData");
+    try {
+  const data =
+    sessionStorage.getItem("bookingData");
 
-    if (data) {
-      setFormData(JSON.parse(data));
-    }
+  if (data) {
+    setFormData(JSON.parse(data));
+  }
+} catch (error) {
+  console.error(error);
+}
   }, []);
 
 

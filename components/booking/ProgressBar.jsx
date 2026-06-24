@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { cinzel } from "@/app/fonts";
-console.log("PROGRESS BAR LOADED");
 
 export default function ProgressBar({ step }) {
   const steps = [
@@ -28,7 +27,7 @@ export default function ProgressBar({ step }) {
           </p>
         </div>
 
-        <div className="rounded-full border border-blue-400/30 bg-blue-500/10 px-5 py-2 text-sm font-semibold text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.4)] backdrop-blur-md">
+        <div className="rounded-full border border-blue-400/30 bg-blue-500/10 px-5 py-2 text-sm font-semibold text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.4)] ">
           Step {step} of 4
         </div>
       </div>
@@ -66,13 +65,6 @@ export default function ProgressBar({ step }) {
                 >
                   
                   {/* Animated Glow */}
-
-                  {currentStep && (
-  <>
-    <div className="absolute -inset-2 rounded-full border border-cyan-400/40 animate-ping" />
-    <div className="absolute inset-0 rounded-full bg-cyan-400/20 blur-xl" />
-  </>
-)}
 
                   {/* Outer Ring */}
 
@@ -131,10 +123,9 @@ export default function ProgressBar({ step }) {
     }
   `}
 />
-
-                    {completed && (
-                      <div className="absolute inset-0 bg-blue-400/30 blur-md" />
-                    )}
+{completed && (
+  <div className="absolute inset-0 bg-blue-400/15" />
+)}
                   </div>
                 </div>
               )}

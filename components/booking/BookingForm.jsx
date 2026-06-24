@@ -12,8 +12,7 @@ import ProgressBar from "./ProgressBar";
 import VehicleStep from "./VehicleStep";
 import CustomerStep from "./CustomerStep";
 import LocationStep from "./LocationStep";
-import ReviewStep from "./ReviewStep";
-import SuccessScreen from "./SuccessScreen";
+
 import { useRouter } from "next/navigation";
 export default function BookingForm() {
 const [step, setStep] = useState(1);
@@ -25,17 +24,11 @@ const searchParams =
 
 const serviceFromUrl =
   searchParams.get("service");
-const [loading, setLoading] =
-useState(false);
 
-const [success, setSuccess] =
-useState(false);
-const [errors, setErrors] = useState({});
-const [bookingId, setBookingId] =
-useState("");
 
 
 const [services, setServices] = useState([]);
+const [errors, setErrors] = useState({});
 
 
 const reviewBooking = () => { sessionStorage.setItem( "bookingData", JSON.stringify(formData) ); router.push("/review-booking"); }; 
@@ -100,14 +93,29 @@ const handleNextStep = () => {
 
 
 useEffect(() => {
-  const fetchServices = async () => {
-    const res = await fetch("/api/services");
-    const data = await res.json();
+  let mounted = true;
 
-    setServices(data);
+  const fetchServices = async () => {
+    try {
+      const res = await fetch("/api/services");
+
+      if (!res.ok) return;
+
+      const data = await res.json();
+
+      if (mounted) {
+        setServices(data);
+      }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   fetchServices();
+
+  return () => {
+    mounted = false;
+  };
 }, []);
 
 useEffect(() => {
@@ -147,80 +155,30 @@ useEffect(() => {
 
 
 useEffect(() => {
+  let mounted = true;
 
-  const fetchBlockedDates =
-    async () => {
+  const fetchBlockedDates = async () => {
+    try {
+      const res = await fetch("/api/availability");
 
-      try {
+      if (!res.ok) return;
 
-        const res =
-          await fetch(
-            "/api/availability"
-          );
+      const data = await res.json();
 
-        const data =
-          await res.json();
-
+      if (mounted) {
         setBlockedDates(data);
-
-      } catch (error) {
-
-        console.log(error);
-
       }
-
-    };
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   fetchBlockedDates();
 
+  return () => {
+    mounted = false;
+  };
 }, []);
-
-
-
-const submitBooking = async () => {
-try {
-setLoading(true);
-
-
-  const response =
-    await fetch(
-      "/api/bookings/create",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type":
-            "application/json",
-        },
-        body: JSON.stringify(
-          formData
-        ),
-      }
-    );
-
-  const data =
-    await response.json();
-
-  if (data.success) {
-    setBookingId(
-      data.booking.bookingId
-    );
-
-    setSuccess(true);
-  }
-} catch (error) {
-  console.log(error);
-} finally {
-  setLoading(false);
-}
-
-};
-
-if (success) {
-return ( <SuccessScreen
-     bookingId={bookingId}
-   />
-);
-}
 
 
 const validateVehicleStep = () => {

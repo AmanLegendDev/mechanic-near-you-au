@@ -7,32 +7,6 @@ export default function VehicleStep({
    
 }) {
 
-  
-const selectStyles = `
-w-full
-appearance-none
-rounded-2xl
-border border-white/10
-bg-[#050816]
-px-5 py-4
-text-white
-outline-none
-transition-all
-duration-300
-cursor-pointer
-
-hover:border-blue-500/40
-hover:bg-[#070b1d]
-
-focus:border-blue-500
-focus:shadow-[0_0_25px_rgba(59,130,246,0.3)]
-
-bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E")]
-bg-[length:18px]
-bg-[right_18px_center]
-bg-no-repeat
-pr-12
-`;
 
 
   const inputStyles =
@@ -43,8 +17,8 @@ pr-12
 <>
 <div className="mt-4">
       {/* Background Glow */}
-      <div className=" absolute -left-24 -top-28 h-72 w-72 rounded-full bg-blue-500/10 blur-[120px]" />
-      <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className=" absolute -left-24 -top-28 h-72 w-72 rounded-full bg-blue-500/10 blur-[50px]" />
+      <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-[50px]" />
 
       <div className="relative space-y-8">
 
@@ -235,7 +209,7 @@ onChange={(e) =>
               transition-all
               duration-300
               hover:-translate-y-1
-              hover:shadow-[0_15px_40px_rgba(59,130,246,0.45)]
+              hover:shadow-blue-500/20
             "
           >
             <span className="relative z-10">

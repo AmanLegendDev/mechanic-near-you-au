@@ -14,14 +14,10 @@ export default function LocationStep({
   blockedDates,
 }) {
 const [discussOnCall, setDiscussOnCall] =
-useState(false);
+useState(
+  formData.locationOnCall || false
+);
 
-const availabilityOptions = [
-"ASAP",
-"Today",
-"Tomorrow",
-"This Week",
-];
 
 const isBlockedDate =
   blockedDates.some(
@@ -129,7 +125,7 @@ return ( <div className="space-y-8">
               e.target.value,
           })
         }
-        className="bg-black w-full rounded-2xl border border-white/10 bg-[#111827] px-4 py-4 outline-none focus:border-blue-500"
+        className="bg-black w-full rounded-2xl border border-white/10 px-4 py-4 outline-none focus:border-blue-500"
       >
        <option value="">
   Select State / Territory
@@ -200,11 +196,7 @@ return ( <div className="space-y-8">
       />
 
       {
-  blockedDates.some(
-    (item) =>
-      item.date.split("T")[0] ===
-      formData.preferredDate
-  ) && (
+  isBlockedDate && (
     <p
       className="
         mt-2

@@ -61,6 +61,7 @@ return ( <div className="space-y-8">
 
       <input
         type="tel"
+        inputMode="numeric"
         placeholder="04xxxxxxxx"
         value={formData.phone}
         onChange={(e) =>

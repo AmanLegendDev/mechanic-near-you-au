@@ -26,7 +26,7 @@ hover:border-blue-500/40
 hover:bg-[#070b1d]
 
 focus:border-blue-500
-focus:shadow-[0_0_25px_rgba(59,130,246,0.3)]
+focus:ring-2 focus:ring-blue-500/30
 
 bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E")]
 bg-[length:18px]
@@ -36,7 +36,7 @@ pr-12
 `;
 
   const inputStyles =
-    "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:shadow-[0_0_25px_rgba(59,130,246,0.25)]";
+    "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30";
 
   return (
     <div className="space-y-10">
