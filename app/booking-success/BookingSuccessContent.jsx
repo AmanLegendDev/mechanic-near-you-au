@@ -3,8 +3,7 @@ export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer"
+
 
 export default function BookingSuccessPage() {
   const searchParams = useSearchParams();
@@ -14,7 +13,7 @@ export default function BookingSuccessPage() {
 
   return (
     <>
-      <Nav />
+      
 
       <main className="relative min-h-screen overflow-hidden bg-[#0B1220] text-white">
 
@@ -191,7 +190,7 @@ export default function BookingSuccessPage() {
           </div>
 
         </div>
-<div ><Footer/></div>
+
       </main>
     </>
   );
