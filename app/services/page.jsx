@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 
@@ -11,8 +12,10 @@ export default async function ServicesPage() {
    await connectDB();
 
 const services = await Service.find({
- status:"active"
-}).lean();
+  status: "active",
+})
+.sort({ displayOrder: 1 })
+.lean();
   return (
     <>
     <Nav></Nav>
