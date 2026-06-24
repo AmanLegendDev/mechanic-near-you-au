@@ -1,5 +1,7 @@
 
+import Nav from "@/components/Nav";
 
+import Footer from "@/components/Footer";
 export default function ReviewStep({
   formData = {},
   prevStep,
@@ -23,6 +25,8 @@ export default function ReviewStep({
   
 
   return (
+    <>
+    <Nav></Nav>
     <div className="relative space-y-8 md:space-y-10 p-4 pt-28 bg-[#0B1220] lg:pt-36">
 
       {/* Glow */}
@@ -440,6 +444,8 @@ transition-all duration-300
       </div>
 
     </div>
+    <Footer/>
+    </>
   );
 }
 
@@ -457,5 +463,6 @@ function Info({
         {value || "-"}
       </p>
     </div>
+    
   );
 }

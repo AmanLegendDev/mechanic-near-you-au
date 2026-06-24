@@ -1,10 +1,10 @@
 
 "use client";
 import { useRouter } from "next/navigation";
-import Nav from "@/components/Nav";
+
 import { useEffect, useState } from "react";
 import ReviewStep from "@/components/booking/ReviewStep";
-import Footer from "@/components/Footer";
+
 
 export default function ReviewBookingPage() {
   const [formData, setFormData] = useState(null);
@@ -68,7 +68,7 @@ const [loading, setLoading] = useState(false);
 
   return (
     <>
-    <Nav/>
+   
     
     <ReviewStep
       formData={formData}
@@ -78,7 +78,7 @@ const [loading, setLoading] = useState(false);
      submitBooking={submitBooking}
       loading={loading}
     />
-    <Footer />
+   
     </>
   );
 }
