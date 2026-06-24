@@ -67,7 +67,7 @@ pr-12
         </h3>
 
         <select
-        disabled={!!formData.serviceId}
+        
           value={formData.serviceId}
           onChange={(e) => {
             const selected = services.find(

@@ -57,7 +57,7 @@ alt="Mobile Mechanic Service"
                bg-blue-500/15
               "
             >
-              MOBILE MECHANIC SERVICES
+              MELBOURNE MOBILE MECHANIC
             </div>
 
             {/* Heading */}
@@ -99,7 +99,7 @@ alt="Mobile Mechanic Service"
                 lg:text-lg
               "
             >
-              Fast, reliable mobile mechanic services delivered directly to your home, workplace or roadside location.
+              Fast, reliable mobile mechanic services across Melbourne, delivered directly to your home, workplace or roadside location.
             </p>
 
             {/* Buttons */}
