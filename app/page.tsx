@@ -1,8 +1,52 @@
 export const dynamic = "force-dynamic";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Mobile Mechanic Melbourne | Mechanic Near You",
+
+  description:
+    "Professional mobile mechanic services across Melbourne and the Wyndham region. Book trusted mobile mechanics for car servicing, diagnostics, battery replacement, brake repairs, roadside assistance and more.",
+
+  alternates: {
+    canonical: "https://mechanicnearyou.com.au",
+  },
+
+  openGraph: {
+    title: "Mobile Mechanic Melbourne | Mechanic Near You",
+
+    description:
+      "Professional mobile mechanic services across Melbourne and the Wyndham region.",
+
+    url: "https://mechanicnearyou.com.au",
+
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mechanic Near You",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Mobile Mechanic Melbourne | Mechanic Near You",
+
+    description:
+      "Professional mobile mechanic services across Melbourne and the Wyndham region.",
+
+    images: ["/og-image.jpg"],
+  },
+};
+
+import WebPageSchema from "@/components/seo/WebPageSchema";
+import FAQSchema from "@/components/seo/FAQSchema";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 import Blog from "@/models/Blog";
-
 
 import Hero from "../components/Hero";
 import FeaturedServices from "../components/FeaturedServices";
@@ -26,11 +70,7 @@ const featuredServices = await Service.find({
 .sort({ displayOrder: 1 })
 .lean();
 
- console.log(
-  "FEATURED SERVICES COUNT:",
-  featuredServices.length
-);
-
+ 
 const latestBlogs =
  await Blog.find({
    status:"published"
@@ -42,8 +82,35 @@ const latestBlogs =
  .lean();
 
 
+
+ const homeFaqs = [
+  {
+    question: "Do you provide mobile mechanic services across Melbourne?",
+    answer:
+      "Yes. We provide professional mobile mechanic services across Melbourne and surrounding suburbs including Wyndham Vale, Werribee, Tarneit, Point Cook and Hoppers Crossing.",
+  },
+  {
+    question: "Can I book a mechanic online?",
+    answer:
+      "Yes. You can easily book a mobile mechanic online through our booking system.",
+  },
+  {
+    question: "Do you offer roadside assistance?",
+    answer:
+      "Yes. We provide roadside assistance, battery replacement, diagnostics and emergency repairs.",
+  },
+];
+
+
   return (
     <>
+    <WebPageSchema
+  title="Mobile Mechanic Melbourne | Mechanic Near You"
+  description="Professional mobile mechanic services across Melbourne and the Wyndham region."
+  url="https://mechanicnearyou.com.au"
+/>
+
+<FAQSchema faqs={homeFaqs} />
     
       <Hero/>
     <FeaturedServices

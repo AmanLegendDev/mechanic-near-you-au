@@ -1,4 +1,49 @@
 export const dynamic = "force-dynamic";
+
+export const metadata = {
+  title: "Mobile Mechanic Services Melbourne | Mechanic Near You",
+
+  description:
+    "Explore professional mobile mechanic services across Melbourne including car servicing, diagnostics, brake repairs, battery replacement, roadside assistance and more.",
+
+  alternates: {
+    canonical: "https://mechanicnearyou.com.au/services",
+  },
+
+  openGraph: {
+    title: "Mobile Mechanic Services Melbourne | Mechanic Near You",
+
+    description:
+      "Professional mobile mechanic services across Melbourne and surrounding suburbs.",
+
+    url: "https://mechanicnearyou.com.au/services",
+
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mechanic Near You",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Mobile Mechanic Services Melbourne",
+
+    description:
+      "Professional mobile mechanic services across Melbourne.",
+
+    images: ["/og-image.jpg"],
+  },
+};
+
+
+import WebPageSchema from "@/components/seo/WebPageSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 
@@ -18,6 +63,25 @@ const services = await Service.find({
 .lean();
   return (
     <>
+
+    <WebPageSchema
+  title="Mobile Mechanic Services Melbourne"
+  description="Professional mobile mechanic services across Melbourne."
+  url="https://mechanicnearyou.com.au/services"
+/>
+
+<BreadcrumbSchema
+  items={[
+    {
+      name: "Home",
+      url: "https://mechanicnearyou.com.au",
+    },
+    {
+      name: "Services",
+      url: "https://mechanicnearyou.com.au/services",
+    },
+  ]}
+/>
     <Nav></Nav>
     <main className="bg-black text-white">
 

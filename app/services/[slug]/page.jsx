@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { X } from "lucide-react";
 import Footer from "@/components/Footer";
 
+import WebPageSchema from "@/components/seo/WebPageSchema";
+import ServiceSchema from "@/components/seo/ServiceSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 
@@ -28,10 +32,41 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${service.title} | Mechanic Near You`,
-    description:
-      service.shortDescription,
-  };
+  title: `${service.title} Melbourne | Mechanic Near You`,
+
+  description: service.shortDescription,
+
+  alternates: {
+    canonical: `https://mechanicnearyou.com.au/services/${service.slug}`,
+  },
+
+  openGraph: {
+    title: `${service.title} Melbourne | Mechanic Near You`,
+
+    description: service.shortDescription,
+
+    url: `https://mechanicnearyou.com.au/services/${service.slug}`,
+
+    images: [
+      {
+        url: service.featuredImage,
+        width: 1200,
+        height: 630,
+        alt: service.title,
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: `${service.title} Melbourne`,
+
+    description: service.shortDescription,
+
+    images: [service.featuredImage],
+  },
+};
 }
 export default async function ServiceDetailsPage({
   params,
@@ -54,7 +89,38 @@ export default async function ServiceDetailsPage({
 
 
   return (
-    <main className="bg-black text-white">
+   <>
+  <WebPageSchema
+    title={`${service.title} Melbourne`}
+    description={service.shortDescription}
+    url={`https://mechanicnearyou.com.au/services/${service.slug}`}
+  />
+
+  <ServiceSchema
+    title={service.title}
+    description={service.shortDescription}
+    image={service.featuredImage}
+    slug={service.slug}
+  />
+
+  <BreadcrumbSchema
+    items={[
+      {
+        name: "Home",
+        url: "https://mechanicnearyou.com.au",
+      },
+      {
+        name: "Services",
+        url: "https://mechanicnearyou.com.au/services",
+      },
+      {
+        name: service.title,
+        url: `https://mechanicnearyou.com.au/services/${service.slug}`,
+      },
+    ]}
+  />
+
+  <main className="bg-black text-white">
 
       {/* Hero Section */}
 
@@ -78,7 +144,7 @@ export default async function ServiceDetailsPage({
 <div className="relative h-[280px] md:h-[420px] lg:h-[480px]">
   <Image
     src={service.featuredImage}
-    alt={service.title}
+    alt={`${service.title} Mobile Mechanic Melbourne`}
     fill
     priority
     className="object-cover object-center"
@@ -282,10 +348,10 @@ export default async function ServiceDetailsPage({
                 hover:shadow-[0_0_35px_rgba(37,99,235,0.4)]
               "
             >
-              Book This Service
-            </Link>
+Book {service.title}            </Link>
 
             <a
+            aria-label={`Call for ${service.title}`}
               href="tel:+61406396397"
               className="
                 rounded-2xl
@@ -654,8 +720,7 @@ export default async function ServiceDetailsPage({
 
                         <Image
                           src={image}
-                          alt={`${service.title} ${index + 1}`}
-                          fill
+alt={`${service.title} Mobile Mechanic Melbourne Image ${index + 1}`}                          fill
                           
                           className="
                             object-cover
@@ -918,10 +983,11 @@ export default async function ServiceDetailsPage({
                     hover:shadow-[0_0_40px_rgba(37,99,235,0.45)]
                   "
                 >
-                  Book This Service
+                  Book {service.title}
                 </Link>
 
                 <a
+                aria-label={`Call for ${service.title}`}
                   href="tel:+61406396397"
                   className="
                     rounded-2xl
@@ -967,5 +1033,6 @@ export default async function ServiceDetailsPage({
       </section>
 
     </main>
+    </>
   );
 }

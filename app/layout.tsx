@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import {
-  spaceGrotesk,
-  manrope,
-} from "./fonts";
+import { spaceGrotesk, manrope } from "./fonts";
+import OrganizationSchema from "@/components/seo/OrganizationSchema";
+import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
+import WebsiteSchema from "@/components/seo/WebsiteSchema";
+const siteUrl = "https://mechanicnearyou.com.au";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mechanicnearyou.com.au"),
+  metadataBase: new URL(siteUrl),
+  manifest: "/manifest.webmanifest",
 
   title: {
-    default: "Mechanic Near You",
+    default: "Mobile Mechanic Melbourne | Mechanic Near You",
     template: "%s | Mechanic Near You",
   },
 
@@ -40,47 +42,78 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Mechanic Near You",
+      url: siteUrl,
     },
   ],
 
   creator: "Mechanic Near You",
   publisher: "Mechanic Near You",
 
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
+  category: "Automotive",
+
+  alternates: {
+    canonical: siteUrl,
+    languages: {
+      "en-AU": siteUrl,
     },
   },
 
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+
+  referrer: "origin-when-cross-origin",
+
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      {
+        url: "/favicon.ico",
+      },
+    ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Mechanic Near You",
   },
 
   openGraph: {
     type: "website",
     locale: "en_AU",
-    url: "https://mechanicnearyou.com.au",
-
-    title: "Mechanic Near You",
-
-    description:
-      "Trusted mobile mechanic services across Melbourne, Wyndham Vale, Werribee, Tarneit, Point Cook and surrounding suburbs.",
+    url: siteUrl,
 
     siteName: "Mechanic Near You",
 
+    title: "Mobile Mechanic Melbourne | Mechanic Near You",
+
+    description:
+      "Professional mobile mechanic services across Melbourne and Wyndham region.",
+
     images: [
       {
-        url: "/favicon.ico",
-        width: 512,
-        height: 512,
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
         alt: "Mechanic Near You",
       },
     ],
@@ -89,27 +122,37 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Mechanic Near You",
+    title: "Mobile Mechanic Melbourne | Mechanic Near You",
 
     description:
       "Professional mobile mechanic services across Melbourne and Wyndham region.",
 
-    images: ["/favicon.ico"],
-  },
+  
 
-  category: "Automotive",
+    images: ["/og-image.jpg"],
+  },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#111827",
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <body
         className={`${spaceGrotesk.variable} ${manrope.variable}`}
       >
-        {children}
+<OrganizationSchema />
+  <LocalBusinessSchema />
+  <WebsiteSchema />        {children}
       </body>
     </html>
   );
