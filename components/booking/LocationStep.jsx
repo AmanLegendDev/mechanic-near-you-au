@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  getMelbourneToday,
+  getMelbourneTomorrow
 } from "@/app/lib/timezone";
 export default function LocationStep({
   formData,
@@ -179,7 +179,7 @@ return ( <div className="space-y-8">
       <input
         type="date"
         value={formData.preferredDate}
-      min={getMelbourneToday()}
+      min={getMelbourneTomorrow()}
         onChange={(e) =>
           setFormData({
             ...formData,

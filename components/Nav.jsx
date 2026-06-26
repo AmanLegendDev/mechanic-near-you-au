@@ -13,11 +13,11 @@ const navLinks = [
   },
   {
     name: "WHY US",
-    href: "#why-us",
+    href: "/#why-us",
   },
   {
     name: "HOW IT WORKS",
-    href: "#how-it-works",
+    href: "/#how-it-works",
   },
   {
     name: "BLOGS",
@@ -25,14 +25,13 @@ const navLinks = [
   },
   {
     name: "FAQ",
-    href: "#faq",
+    href: "/#faq",
   },
   {
     name: "CONTACT",
-    href: "#contact",
+    href: "/#contact",
   },
 ];
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 

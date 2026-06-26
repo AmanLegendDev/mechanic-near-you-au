@@ -10,6 +10,17 @@ export function getMelbourneToday() {
   ).format(new Date());
 }
 
+
+export function getMelbourneTomorrow() {
+  const tomorrow = new Date();
+
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: MELBOURNE_TIMEZONE,
+  }).format(tomorrow);
+}
+
 export function formatMelbourneDate(
   date
 ) {

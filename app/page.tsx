@@ -14,7 +14,7 @@ import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import LatestBlogs from "@/components/LatestBlogs";
-
+import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 export default async function Home() {
 
   await connectDB();
@@ -62,6 +62,7 @@ const latestBlogs =
   )
  )}
 />
+<GoogleReviewsSection />
       <ServiceAreas/>
       <EmergencyAssistance/>
       <FAQSection/>
