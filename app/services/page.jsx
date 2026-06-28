@@ -1,6 +1,5 @@
 export const dynamic = "force-dynamic";
 
-<meta name="google-site-verification" content="vWHymL6ltWGzORm_u2zjUqyXUCp8P8NdQVLFElgFDoM" />
 
 export const metadata = {
   title: "Mobile Mechanic Services Melbourne | Mechanic Near You",

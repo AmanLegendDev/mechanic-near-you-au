@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     default: "Mobile Mechanic Melbourne | Mechanic Near You",
     template: "%s | Mechanic Near You",
   },
+ 
+  verification: {
+    google: 'vWHymL6ltWGzORm_u2zjUqyXUCp8P8NdQVLFElgFDoM',
+ },
 
   description:
     "Professional mobile mechanic services across Melbourne and Wyndham region. Car servicing, diagnostics, battery replacement, brake repairs, roadside assistance, logbook servicing and vehicle inspections at your location.",
