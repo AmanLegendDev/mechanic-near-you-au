@@ -84,10 +84,10 @@ const handleVideo = async (e) => {
     setVideoError("Invalid video format.");
     return;
   }
-
- if (file.size > 20 * 1024 * 1024) {
+  const MAX_VIDEO_SIZE = 10 * 1024 * 1024; // 10MB
+if (file.size > MAX_VIDEO_SIZE) {
   setVideoError(
-    "Video is larger than 20MB. Please upload a smaller video."
+    "Video is larger than 10MB. Please upload a smaller video."
   );
 
   if (videoInputRef.current) {
@@ -274,7 +274,7 @@ className="absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs text
     </div>
 
     <p className="mt-2 text-sm text-slate-400">
-      Maximum 20MB
+      Maximum 10MB
     </p>
   </button>
 
