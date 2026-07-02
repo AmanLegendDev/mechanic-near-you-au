@@ -5,6 +5,7 @@ import Counter from "@/models/Counter";
 import Booking from "@/models/Booking";
 import Service from "@/models/Service";
 import BlockedDate from "@/models/BlockedDate";
+import { sendBookingEmails } from "@/app/lib/sendBookingEmails";
 export async function POST(req) {
   try {
     await connectDB();
@@ -134,6 +135,12 @@ locationOnCall:
       body.state,
   });
 
+  try {
+  await sendBookingEmails(booking);
+} catch (error) {
+  console.error("Failed to send booking emails:", error);
+}
+
 
     return NextResponse.json({
       success: true,
@@ -141,6 +148,8 @@ locationOnCall:
     });
   } catch (error) {
     console.log(error);
+
+    
 
     return NextResponse.json(
       {
