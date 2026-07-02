@@ -84,10 +84,10 @@ const handleVideo = async (e) => {
     setVideoError("Invalid video format.");
     return;
   }
-  const MAX_VIDEO_SIZE = 10 * 1024 * 1024; // 10MB
+const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100MB
 if (file.size > MAX_VIDEO_SIZE) {
   setVideoError(
-    "Video is larger than 10MB. Please upload a smaller video."
+    "Video is larger than 100MB. Please upload a smaller video."
   );
 
   if (videoInputRef.current) {
@@ -136,27 +136,32 @@ const removeVideo = () => {
 
 const uploadFile = async (file) => {
   const data = new FormData();
+
   data.append("file", file);
 
-  const response = await fetch("/api/upload", {
-    method: "POST",
-    body: data,
-  });
+  data.append(
+    "upload_preset",
+    process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
+  );
 
-  if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || "Upload failed");
-  }
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/auto/upload`,
+    {
+      method: "POST",
+      body: data,
+    }
+  );
 
   const result = await response.json();
 
-  if (!result.success) {
-    throw new Error(result.message);
+  if (!response.ok) {
+    throw new Error(
+      result.error?.message || "Upload failed"
+    );
   }
 
-  return result.url;
+  return result.secure_url;
 };
-
 
  return (
 <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
@@ -274,7 +279,9 @@ className="absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs text
     </div>
 
     <p className="mt-2 text-sm text-slate-400">
-      Maximum 10MB
+   Supported: MP4, MOV, WEBM
+
+Maximum Size: 100MB
     </p>
   </button>
 
