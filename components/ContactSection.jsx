@@ -254,7 +254,7 @@ lg:px-8
                 break-all
               "
             >
-              ankitbedi176@gmail.com
+              infomechanicnearyou@gmail.com
 
               <ArrowRight
                 size={18}
