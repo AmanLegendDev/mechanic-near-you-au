@@ -49,13 +49,9 @@ const [uploadingVideo, setUploadingVideo] =
   try {
     setUploadingImages(true);
 
-    const uploadedUrls = [];
-
-    for (const file of files) {
-      const url = await uploadFile(file);
-      uploadedUrls.push(url);
-    }
-
+  const uploadedUrls = await Promise.all(
+  files.map(uploadFile)
+);
     setFormData({
       ...formData,
       images: [
@@ -89,10 +85,17 @@ const handleVideo = async (e) => {
     return;
   }
 
-  if (file.size > 20 * 1024 * 1024) {
-    setVideoError("Maximum video size is 20MB.");
-    return;
+ if (file.size > 20 * 1024 * 1024) {
+  setVideoError(
+    "Video is larger than 20MB. Please upload a smaller video."
+  );
+
+  if (videoInputRef.current) {
+    videoInputRef.current.value = "";
   }
+
+  return;
+}
 
   try {
     setUploadingVideo(true);
@@ -133,7 +136,6 @@ const removeVideo = () => {
 
 const uploadFile = async (file) => {
   const data = new FormData();
-
   data.append("file", file);
 
   const response = await fetch("/api/upload", {
@@ -141,15 +143,19 @@ const uploadFile = async (file) => {
     body: data,
   });
 
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(message || "Upload failed");
+  }
+
   const result = await response.json();
 
   if (!result.success) {
-    throw new Error("Upload failed");
+    throw new Error(result.message);
   }
 
   return result.url;
 };
-
 
 
  return (
@@ -258,9 +264,10 @@ className="absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs text
   />
 
   <button
+  disabled={uploadingVideo}
     type="button"
     onClick={() => videoInputRef.current.click()}
-    className="w-full rounded-2xl border border-dashed border-blue-500 bg-blue-500/10 p-6 transition hover:bg-blue-500/20"
+    className=" w-full rounded-2xl border border-dashed border-blue-500 bg-blue-500/10 p-6 transition hover:bg-blue-500/20"
   >
     <div className="text-lg font-semibold">
       🎥 Select Video
