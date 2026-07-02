@@ -139,13 +139,10 @@ const uploadFile = async (file) => {
 
   data.append("file", file);
 
-  data.append(
-    "upload_preset",
-    process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
-  );
+  data.append("upload_preset", "mechanic-bookings");
 
   const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/auto/upload`,
+    "https://api.cloudinary.com/v1_1/du8kmbwz1/auto/upload",
     {
       method: "POST",
       body: data,
@@ -155,9 +152,7 @@ const uploadFile = async (file) => {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(
-      result.error?.message || "Upload failed"
-    );
+    throw new Error(result.error?.message || "Upload failed");
   }
 
   return result.secure_url;
