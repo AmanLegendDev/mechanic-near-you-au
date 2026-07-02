@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 import { spaceGrotesk, manrope } from "./fonts";
+
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
@@ -156,7 +157,11 @@ export default function RootLayout({
       >
 <OrganizationSchema />
   <LocalBusinessSchema />
-  <WebsiteSchema />        {children}
+  <WebsiteSchema />    
+    
+{children}
+
+
       </body>
     </html>
   );

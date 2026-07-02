@@ -113,6 +113,12 @@ if (blockedDate) {
     issueDescription:
       body.issueDescription,
 
+      images:
+  body.images || [],
+
+video:
+  body.video || "",
+
     preferredDate:
       body.preferredDate,
 

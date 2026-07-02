@@ -63,6 +63,10 @@ serviceName: "",
   state: "",
 
   issueDescription: "",
+
+  images: [],
+
+video: "",
   
 });
 

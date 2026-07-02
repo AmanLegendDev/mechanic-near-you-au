@@ -1,3 +1,4 @@
+import MediaUpload from "./MediaUpload";
 
 
 
@@ -148,6 +149,11 @@ pr-12
           }
           className={`${inputStyles} resize-none`}
         />
+
+        <MediaUpload
+  formData={formData}
+  setFormData={setFormData}
+/>
 
       </div>
 

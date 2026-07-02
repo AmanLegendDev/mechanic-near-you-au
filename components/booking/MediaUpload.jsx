@@ -20,22 +20,15 @@ const [uploadingImages, setUploadingImages] =
 const [uploadingVideo, setUploadingVideo] =
   useState(false);
 
-  const handleImages = (e) => {
+ const handleImages = async (e) => {
   const files = Array.from(e.target.files);
-
-  setImageError("");
 
   if (files.length === 0) return;
 
-  if (
-    (formData.images?.length || 0) +
-      files.length >
-    5
-  ) {
-    setImageError(
-      "Maximum 5 images allowed."
-    );
+  setImageError("");
 
+  if ((formData.images?.length || 0) + files.length > 5) {
+    setImageError("Maximum 5 images allowed.");
     return;
   }
 
@@ -48,26 +41,37 @@ const [uploadingVideo, setUploadingVideo] =
 
   for (const file of files) {
     if (!allowed.includes(file.type)) {
-      setImageError(
-        "Only JPG, PNG and WEBP allowed."
-      );
-
+      setImageError("Only JPG, PNG and WEBP allowed.");
       return;
     }
   }
 
-  setFormData({
-    ...formData,
+  try {
+    setUploadingImages(true);
 
-    images: [
-      ...(formData.images || []),
+    const uploadedUrls = [];
 
-      ...files,
-    ],
-  });
+    for (const file of files) {
+      const url = await uploadFile(file);
+      uploadedUrls.push(url);
+    }
+
+    setFormData({
+      ...formData,
+      images: [
+        ...(formData.images || []),
+        ...uploadedUrls,
+      ],
+    });
+  } catch (error) {
+    console.error(error);
+
+    setImageError("Image upload failed.");
+  } finally {
+    setUploadingImages(false);
+  }
 };
-
-const handleVideo = (e) => {
+const handleVideo = async (e) => {
   const file = e.target.files[0];
 
   if (!file) return;
@@ -81,31 +85,32 @@ const handleVideo = (e) => {
   ];
 
   if (!allowed.includes(file.type)) {
-    setVideoError(
-      "Invalid video format."
-    );
-
+    setVideoError("Invalid video format.");
     return;
   }
 
-  if (
-    file.size >
-    20 * 1024 * 1024
-  ) {
-    setVideoError(
-      "Maximum video size is 20MB."
-    );
-
+  if (file.size > 20 * 1024 * 1024) {
+    setVideoError("Maximum video size is 20MB.");
     return;
   }
 
-  setFormData({
-    ...formData,
+  try {
+    setUploadingVideo(true);
 
-    video: file,
-  });
+    const url = await uploadFile(file);
+
+    setFormData({
+      ...formData,
+      video: url,
+    });
+  } catch (error) {
+    console.error(error);
+
+    setVideoError("Video upload failed.");
+  } finally {
+    setUploadingVideo(false);
+  }
 };
-
 const removeImage = (index) => {
  const updated = [...(formData.images || [])];
 
@@ -126,6 +131,25 @@ const removeVideo = () => {
   });
 };
 
+const uploadFile = async (file) => {
+  const data = new FormData();
+
+  data.append("file", file);
+
+  const response = await fetch("/api/upload", {
+    method: "POST",
+    body: data,
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error("Upload failed");
+  }
+
+  return result.url;
+};
+
 
 
  return (
@@ -144,7 +168,7 @@ Upload photos or a short video to help our mechanic understand the issue before 
 <div className="mt-8">
 
 <h4 className="mb-3 font-medium text-white">
-Upload Images
+{uploadingImages ? "Uploading..." : "📷 Select Images"}
 </h4>
 
 <input
@@ -195,7 +219,7 @@ className="relative overflow-hidden rounded-2xl border border-white/10"
 >
 
 <img
-src={URL.createObjectURL(image)}
+src={image}
 alt=""
 className="h-36 w-full object-cover"
 />
@@ -222,7 +246,7 @@ className="absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs text
 <div className="mt-10">
 
   <h4 className="mb-3 font-medium text-white">
-    Upload Video
+    {uploadingVideo ? "Uploading..." : "🎥 Select Video"}
   </h4>
 
   <input
@@ -265,12 +289,9 @@ controls
 preload="metadata"
 className="w-full rounded-2xl"
 >
-
 <source
-src={URL.createObjectURL(formData.video)}
-type={formData.video.type}
+src={formData.video}
 />
-
 </video>
 
 <button

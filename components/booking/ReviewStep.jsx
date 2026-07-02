@@ -221,6 +221,8 @@ export default function ReviewStep({
 
         </div>
 
+        
+
         {/* Schedule */}
 
         <div className="text-center">
@@ -475,7 +477,141 @@ export default function ReviewStep({
 
     </div>
 
+    {/* Vehicle Media */}
+
+{(formData.images?.length > 0 || formData.video) && (
+
+<div
+  className="
+    mt-10
+    rounded-[36px]
+    border
+    border-white/10
+    bg-white/[0.03]
+    p-7
+    backdrop-blur-xl
+  "
+>
+
+<div className="flex items-center gap-3">
+
+<div
+className="
+flex
+h-12
+w-12
+items-center
+justify-center
+rounded-2xl
+bg-blue-500/10
+"
+>
+
+📷
+
+</div>
+
+<div>
+
+<h3 className="text-xl font-semibold text-white">
+
+Vehicle Photos & Video
+
+</h3>
+
+<p className="text-sm text-slate-500">
+
+Uploaded by customer
+
+</p>
+
+</div>
+
+</div>
+
+{/* Images */}
+
+{formData.images?.length > 0 && (
+
+<div className="mt-8">
+
+<h4 className="mb-4 text-lg font-medium text-white">
+
+Images
+
+</h4>
+
+<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+
+{formData.images.map((image,index)=>(
+
+<img
+key={index}
+src={image}
+alt={`Vehicle ${index+1}`}
+loading="lazy"
+className="
+aspect-square
+w-full
+rounded-2xl
+border
+border-white/10
+object-cover
+transition
+hover:scale-105
+cursor-pointer
+"
+/>
+
+))}
+
+</div>
+
+</div>
+
+)}
+
+{/* Video */}
+
+{formData.video && (
+
+<div className="mt-8">
+
+<h4 className="mb-4 text-lg font-medium text-white">
+
+Video
+
+</h4>
+
+<video
+controls
+preload="metadata"
+className="
+w-full
+overflow-hidden
+rounded-2xl
+border
+border-white/10
+"
+>
+
+<source
+src={formData.video}
+/>
+
+</video>
+
+</div>
+
+)}
+
+</div>
+
+)}
+
   </div>
+
+  
 
   {/* Appointment Card */}
 

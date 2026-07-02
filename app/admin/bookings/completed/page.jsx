@@ -622,6 +622,122 @@ export default function CompletedBookingsPage() {
               </p>
             </div>
 
+            {/* Vehicle Media */}
+
+{(selectedBooking.images?.length > 0 ||
+selectedBooking.video) && (
+
+<div
+className="
+mt-6
+rounded-3xl
+border
+border-white/10
+bg-[#0b0b0b]
+p-6
+"
+>
+
+<h3
+className="
+text-2xl
+font-bold
+text-white
+"
+>
+
+Vehicle Photos & Video
+
+</h3>
+
+{/* Images */}
+
+{selectedBooking.images?.length > 0 && (
+
+<div className="mt-6">
+
+<h4 className="mb-4 text-white">
+
+Images
+
+</h4>
+
+<div className="grid gap-4 grid-cols-2 md:grid-cols-3">
+
+{selectedBooking.images.map((image,index)=>(
+
+<a
+key={index}
+href={image}
+target="_blank"
+rel="noreferrer"
+>
+
+<img
+src={image}
+alt=""
+loading="lazy"
+className="
+aspect-square
+w-full
+rounded-2xl
+border
+border-white/10
+object-cover
+transition
+duration-300
+hover:scale-105
+cursor-pointer
+"
+/>
+
+</a>
+
+))}
+
+</div>
+
+</div>
+
+)}
+
+{/* Video */}
+
+{selectedBooking.video && (
+
+<div className="mt-8">
+
+<h4 className="mb-4 text-white">
+
+Video
+
+</h4>
+
+<video
+controls
+preload="metadata"
+className="
+w-full
+rounded-2xl
+border
+border-white/10
+"
+>
+
+<source
+src={selectedBooking.video}
+/>
+
+</video>
+
+</div>
+
+)}
+
+</div>
+
+)}
+
             {/* Location */}
 
             <div

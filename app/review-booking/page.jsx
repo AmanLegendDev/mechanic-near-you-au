@@ -54,6 +54,7 @@ const [loading, setLoading] = useState(false);
         `/booking-success?id=${data.booking.bookingId}`
       );
     }
+    console.log(formData);
   } catch (error) {
     console.log(error);
   } finally {

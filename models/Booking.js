@@ -46,6 +46,16 @@ const bookingSchema = new mongoose.Schema(
 
     issueDescription: String,
 
+    images: {
+  type: [String],
+  default: [],
+},
+
+video: {
+  type: String,
+  default: "",
+},
+
     preferredDate: String,
     preferredTime: String,
 

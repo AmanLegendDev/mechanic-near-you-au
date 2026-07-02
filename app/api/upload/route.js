@@ -21,11 +21,11 @@ export async function POST(req) {
 
     const uploadResult = await new Promise(
       (resolve, reject) => {
-        cloudinary.uploader
-          .upload_stream(
-            {
-              folder: "mechanic-services",
-            },
+      cloudinary.uploader.upload_stream(
+  {
+    folder: "mechanic-bookings",
+    resource_type: "auto",
+  },
             (error, result) => {
               if (error) {
                 reject(error);
