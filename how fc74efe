@@ -1,0 +1,8 @@
+[33mcommit fc74efe6aeeaf83bcd503abc806b986014695559[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Aman Ansari <amanansaricodes@gmail.com>
+Date:   Thu Jul 2 23:53:07 2026 +0530
+
+    Update email address in Footer component
+
+ components/Footer.jsx | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)

@@ -227,6 +227,7 @@ object-contain
     </div>
 
     {/* TRUST BADGES */}
+    {/* TRUST BADGES */}
 
     <div
       className="
