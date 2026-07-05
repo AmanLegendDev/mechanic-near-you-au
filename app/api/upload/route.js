@@ -1,7 +1,6 @@
 import cloudinary from "../../lib/cloudinary";
 export async function POST(req) {
   try {
-    console.time("Cloudinary Upload");
     const data = await req.formData();
 
     const file = data.get("file");
@@ -25,12 +24,8 @@ export async function POST(req) {
       cloudinary.uploader.upload_stream(
   {
     folder: "mechanic-bookings",
-    resource_type:
-  file.type.startsWith("video")
-    ? "video"
-    : "image",
+    resource_type: "auto",
   },
-  
             (error, result) => {
               if (error) {
                 reject(error);
@@ -42,9 +37,6 @@ export async function POST(req) {
           .end(buffer);
       }
     );
-    console.timeEnd("Cloudinary Upload");
-    console.log(file.type);
-console.log(file.size);
 
     return Response.json({
       success: true,

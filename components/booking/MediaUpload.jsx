@@ -141,18 +141,25 @@ const uploadFile = async (file) => {
 
   data.append("upload_preset", "mechanic-bookings");
   
-const response = await fetch("/api/upload", {
-  method: "POST",
-  body: data,
-});
 
-const result = await response.json();
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/du8kmbwz1/video/upload",
+    {
+      method: "POST",
+      body: data,
+    }
+  );
 
-if (!result.success) {
-  throw new Error(result.message);
-}
 
-return result.url;
+
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Upload failed");
+  }
+
+  return result.secure_url;
 };
 
  return (
