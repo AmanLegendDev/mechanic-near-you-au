@@ -11,7 +11,7 @@ const siteUrl = "https://mechanicnearyou.com.au";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   manifest: "/manifest.webmanifest",
-
+  
   title: {
     default: "Mobile Mechanic Melbourne | Mechanic Near You",
     template: "%s | Mechanic Near You",
@@ -63,6 +63,7 @@ export const metadata: Metadata = {
     },
   },
 
+
   robots: {
     index: true,
     follow: true,
@@ -78,7 +79,9 @@ export const metadata: Metadata = {
     },
   },
 
+
   referrer: "origin-when-cross-origin",
+
 
   formatDetection: {
     email: false,
@@ -102,18 +105,15 @@ export const metadata: Metadata = {
     title: "Mechanic Near You",
   },
 
+
   openGraph: {
     type: "website",
     locale: "en_AU",
     url: siteUrl,
-
     siteName: "Mechanic Near You",
-
     title: "Mobile Mechanic Melbourne | Mechanic Near You",
-
     description:
       "Professional mobile mechanic services across Melbourne and Wyndham region.",
-
     images: [
       {
         url: "/og-image.jpg",
@@ -126,14 +126,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-
     title: "Mobile Mechanic Melbourne | Mechanic Near You",
-
     description:
       "Professional mobile mechanic services across Melbourne and Wyndham region.",
-
-  
-
     images: ["/og-image.jpg"],
   },
 };
@@ -155,13 +150,10 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${manrope.variable}`}
       >
-<OrganizationSchema />
+  <OrganizationSchema />
   <LocalBusinessSchema />
-  <WebsiteSchema />    
-    
+  <WebsiteSchema />
 {children}
-
-
       </body>
     </html>
   );
