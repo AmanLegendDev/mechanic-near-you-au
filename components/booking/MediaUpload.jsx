@@ -50,7 +50,8 @@ const [uploadingVideo, setUploadingVideo] =
     setUploadingImages(true);
 
   const uploadedUrls = await Promise.all(
-  files.map(uploadFile)
+files.map(file => uploadFile(file, "image"))
+
 );
     setFormData({
       ...formData,
@@ -100,7 +101,7 @@ if (file.size > MAX_VIDEO_SIZE) {
   try {
     setUploadingVideo(true);
 
-    const url = await uploadFile(file);
+    const url = await uploadFile(file, "video");
 
     setFormData({
       ...formData,
@@ -134,7 +135,7 @@ const removeVideo = () => {
   });
 };
 
-const uploadFile = async (file) => {
+const uploadFile = async (file, type) => {
   const data = new FormData();
 
   data.append("file", file);
@@ -143,7 +144,7 @@ const uploadFile = async (file) => {
   
 
   const response = await fetch(
-    "https://api.cloudinary.com/v1_1/du8kmbwz1/video/upload",
+`https://api.cloudinary.com/v1_1/du8kmbwz1/${type}/upload`,
     {
       method: "POST",
       body: data,
