@@ -10,7 +10,6 @@ export default function SuccessScreen({
   const bookingId =
     searchParams.get("id");
 
-  console.log("Booking ID:", bookingId);
 
 
   return (

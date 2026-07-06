@@ -31,7 +31,36 @@ const [services, setServices] = useState([]);
 const [errors, setErrors] = useState({});
 
 
-const reviewBooking = () => { sessionStorage.setItem( "bookingData", JSON.stringify(formData) ); router.push("/review-booking"); }; 
+useEffect(() => {
+  const savedData =
+    sessionStorage.getItem("bookingData");
+
+  const savedStep =
+    sessionStorage.getItem("bookingStep");
+
+  if (savedData) {
+    setFormData(JSON.parse(savedData));
+  }
+
+  if (savedStep) {
+    setStep(Number(savedStep));
+  }
+}, []);
+
+
+const reviewBooking = () => {
+  sessionStorage.setItem(
+    "bookingData",
+    JSON.stringify(formData)
+  );
+
+  sessionStorage.setItem(
+    "bookingStep",
+    "4"
+  );
+
+  router.push("/review-booking");
+};
 const [formData, setFormData] =
 useState({
 

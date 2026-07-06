@@ -49,6 +49,7 @@ const [loading, setLoading] = useState(false);
 
     if (data.success) {
       sessionStorage.removeItem("bookingData");
+      sessionStorage.removeItem("bookingStep");
 
       router.replace(
         `/booking-success?id=${data.booking.bookingId}`
@@ -77,9 +78,7 @@ const [loading, setLoading] = useState(false);
     
     <ReviewStep
       formData={formData}
-      prevStep={() =>
-        window.history.back()
-      }
+      prevStep={() => router.push("/book-service")}
      submitBooking={submitBooking}
       loading={loading}
     />
