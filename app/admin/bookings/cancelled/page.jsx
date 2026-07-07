@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  formatBookingDate,
+} from "@/app/lib/formatBookingDate";
 
 import {
   CalendarDays,
@@ -310,9 +313,9 @@ export default function CancelledBookingsPage() {
                       />
 
                       <span className="text-zinc-300">
-                        {
-                          booking.preferredDate
-                        }
+                       {formatBookingDate(
+  booking.preferredDate
+)}
                       </span>
                     </div>
                   </div>
@@ -610,7 +613,9 @@ export default function CancelledBookingsPage() {
                 </p>
 
                 <p className="text-zinc-300">
-                  {selectedBooking.preferredDate}
+                  {formatBookingDate(
+  selectedBooking.preferredDate
+)}
                 </p>
 
                 <p className="text-zinc-300">

@@ -220,7 +220,7 @@ object-contain
 
           <div className="flex gap-3 text-zinc-400">
             <MapPin size={18} />
-            Melbourne, Victoria, Australia
+            19 Wollahra Rise, Wyndham Vale VIC 3024, Australia
           </div>
         </div>
       </div>

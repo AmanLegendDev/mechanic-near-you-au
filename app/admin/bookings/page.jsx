@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {
+  formatBookingDate,
+  formatBookingDateTime,
+} from "@/app/lib/formatBookingDate";
 
+import EditBookingModal from "@/app/admin/EditBookingModal";
 import {
   ClipboardList,
   Clock3,
@@ -14,6 +19,10 @@ import {
 } from "@/app/lib/timezone";
 
 export default function AllBookingsPage() {
+
+  const [editBooking, setEditBooking] = useState(null);
+
+
   const [bookings, setBookings] =
     useState([]);
 
@@ -691,9 +700,9 @@ export default function AllBookingsPage() {
                           text-white
                         "
                       >
-                        {
-                          booking.preferredDate
-                        }
+                       {formatBookingDate(
+  booking.preferredDate
+)}
                       </p>
                     </div>
 
@@ -715,13 +724,56 @@ export default function AllBookingsPage() {
                           text-white
                         "
                       >
-                        {formatMelbourneDateTime(
- booking.createdAt
+    {formatBookingDateTime(
+  booking.createdAt
 )}
                       </p>
                     </div>
 
                   </div>
+
+                  <button
+  onClick={() => setEditBooking(booking)}
+  className="
+    mt-3
+    flex
+    w-full
+    items-center
+    justify-center
+    gap-2
+    rounded-2xl
+    border
+    border-emerald-500/20
+    bg-emerald-600
+    py-3
+    font-semibold
+    text-white
+    transition-all
+    duration-300
+    hover:bg-emerald-500
+    hover:shadow-lg
+    hover:shadow-emerald-500/20
+    active:scale-[0.98]
+  "
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M16.862 3.487a2.25 2.25 0 113.182 3.182L8.25 18.463 3 20l1.537-5.25L16.862 3.487z"
+    />
+  </svg>
+
+  Edit Booking
+</button>
 
                   <button
                     onClick={() =>
@@ -847,6 +899,8 @@ export default function AllBookingsPage() {
                   selectedBooking.bookingId
                 }
               </p>
+
+              
             </div>
 
             {/* Contact */}
@@ -989,7 +1043,9 @@ export default function AllBookingsPage() {
                 </p>
 
                 <p className="text-zinc-300">
-                  {selectedBooking.preferredDate}
+                {formatBookingDate(
+  selectedBooking.preferredDate
+)}
                 </p>
 
                 <p className="text-zinc-300">
@@ -1252,9 +1308,20 @@ src={selectedBooking.video}
 
           </div>
         </div>
+            )}
+
+      {editBooking && (
+        <EditBookingModal
+          booking={editBooking}
+          onClose={() => setEditBooking(null)}
+          onSuccess={() => {
+            setEditBooking(null);
+            fetchBookings();
+          }}
+        />
       )}
-      
 
     </div>
   );
 }
+
