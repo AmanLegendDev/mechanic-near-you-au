@@ -13,6 +13,96 @@ import {
   useParams,
 } from "next/navigation";
 
+const modules = {
+  toolbar: [
+    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+
+    [{ font: [] }],
+
+    [{ size: ["small", false, "large", "huge"] }],
+
+    [
+      "bold",
+      "italic",
+      "underline",
+      "strike",
+    ],
+
+    [
+      { color: [] },
+      { background: [] },
+    ],
+
+    [
+      { script: "super" },
+      { script: "sub" },
+    ],
+
+    [
+      { list: "ordered" },
+      { list: "bullet" },
+    ],
+
+    [
+      { indent: "-1" },
+      { indent: "+1" },
+    ],
+
+    [
+      { align: [] },
+    ],
+
+    [
+      "blockquote",
+      "code-block",
+    ],
+
+    [
+      "link",
+      "image",
+      "video",
+    ],
+
+    [
+      "clean",
+    ],
+  ],
+};
+
+const formats = [
+  "header",
+
+  "font",
+
+  "size",
+
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+
+  "color",
+  "background",
+
+  "script",
+
+  "list",
+
+  "indent",
+
+  "align",
+
+  "blockquote",
+
+  "code-block",
+
+  "link",
+
+  "image",
+
+  "video",
+];
+
 const ReactQuill =
   dynamic(
     () =>
@@ -548,23 +638,19 @@ export default function EditBlogPage() {
         </h2>
 
         <div className="mt-6">
-
-          <ReactQuill
-            theme="snow"
-            value={
-              formData.content
-            }
-            onChange={(
-              value
-            ) =>
-              setFormData({
-                ...formData,
-
-                content:
-                  value,
-              })
-            }
-          />
+<ReactQuill
+  theme="snow"
+  modules={modules}
+  formats={formats}
+  placeholder="Start writing your article here..."
+  value={formData.content}
+  onChange={(value) =>
+    setFormData({
+      ...formData,
+      content: value,
+    })
+  }
+/>
 
         </div>
 
