@@ -10,6 +10,8 @@ import {
   formatMelbourneDate,
   formatMelbourneDateTime,
 } from "@/app/lib/timezone";
+import Nav from "@/components/Nav";
+
 
 import { useRouter } from "next/navigation";
 
@@ -169,6 +171,8 @@ export default function BlogDetailsPage({ blog }) {
   }
 
   return (
+    <>
+    <Nav></Nav>
 
     <div
       className="
@@ -196,8 +200,8 @@ export default function BlogDetailsPage({ blog }) {
           }
           className="
             fixed
-            right-6
-            top-6
+            right-3
+            top-19
             z-50
             flex
             h-14
@@ -767,6 +771,7 @@ md:[&_h1]:text-5xl
       </section>
 
     </div>
+    </>
 
   );
 

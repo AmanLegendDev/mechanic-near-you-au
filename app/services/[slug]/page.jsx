@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { X } from "lucide-react";
+import Nav from "@/components/Nav";
+
 import Footer from "@/components/Footer";
 
 import WebPageSchema from "@/components/seo/WebPageSchema";
@@ -119,6 +121,7 @@ export default async function ServiceDetailsPage({
       },
     ]}
   />
+  <Nav></Nav>
 
   <main className="bg-black text-white">
 
@@ -165,8 +168,8 @@ export default async function ServiceDetailsPage({
     href="/services"
     className="
       absolute
-      top-5
-      right-5
+      top-18
+      right-4
       z-30
       flex
       h-12
