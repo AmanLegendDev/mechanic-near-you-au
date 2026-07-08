@@ -522,21 +522,29 @@ export default function EditBookingModal({
         onChange={handleChange}
         className="w-full rounded-2xl border border-white/10 bg-black px-5 py-4 text-white outline-none focus:border-blue-500"
       >
-        <option value="">
-          Select Time
-        </option>
+       <option value="">
+  Select Time Slot
+</option>
 
-        <option value="8AM - 12PM">
-          Morning (8AM - 12PM)
-        </option>
+<option value="8:00 AM - 10:00 AM">
+  8:00 AM - 10:00 AM
+</option>
 
-        <option value="12PM - 5PM">
-          Afternoon (12PM - 5PM)
-        </option>
+<option value="10:00 AM - 12:00 PM">
+  10:00 AM - 12:00 PM
+</option>
 
-        <option value="5PM - 8PM">
-          Evening (5PM - 8PM)
-        </option>
+<option value="12:00 PM - 2:00 PM">
+  12:00 PM - 2:00 PM
+</option>
+
+<option value="2:00 PM - 4:00 PM">
+  2:00 PM - 4:00 PM
+</option>
+
+<option value="4:00 PM - 6:00 PM">
+  4:00 PM - 6:00 PM
+</option>
       </select>
     </div>
 

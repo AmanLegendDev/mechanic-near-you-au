@@ -122,8 +122,12 @@ body {
   color: white;
 }
 
+.ql-picker-label {
+  color: #ffffff !important;
+}
+
 .ql-picker {
-  color: blue !important;
+  color: #ffffff !important;
 }
 
 .ql-stroke {
@@ -132,4 +136,76 @@ body {
 
 .ql-fill {
   fill: white !important;
+}
+
+
+/* =========================
+   React Quill Premium UI
+========================= */
+
+.ql-toolbar.ql-snow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px 16px 0 0;
+}
+
+.ql-toolbar .ql-formats {
+  margin-right: 10px !important;
+  margin-bottom: 8px;
+}
+
+.ql-container.ql-snow {
+  border-radius: 0 0 16px 16px;
+}
+
+.ql-editor {
+  min-height: 420px;
+  padding: 24px;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.ql-editor.ql-blank::before {
+  color: #6b7280;
+  font-style: normal;
+}
+
+.ql-picker-options {
+  background: #111827 !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+}
+
+.ql-picker-item:hover {
+  background: rgba(37,99,235,.15);
+}
+
+.ql-toolbar button:hover {
+  background: rgba(37,99,235,.15);
+  border-radius: 6px;
+}
+
+.ql-toolbar button.ql-active {
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.ql-toolbar .ql-picker-label:hover {
+  color: #60a5fa !important;
+}
+
+@media (max-width:768px){
+
+.ql-toolbar.ql-snow{
+padding:10px;
+gap:6px;
+}
+
+.ql-editor{
+padding:18px;
+min-height:300px;
+font-size:16px;
+}
+
 }

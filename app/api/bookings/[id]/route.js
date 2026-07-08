@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/db";
 import Booking from "@/models/Booking";
 
+import {
+  sendBookingCompletedEmail,
+  sendBookingCancelledEmail,
+} from "@/app/lib/sendBookingEmails";
+
 export async function PATCH(req, context) {
   try {
     await connectDB();
@@ -54,6 +59,20 @@ export async function PATCH(req, context) {
         null;
     }
 
+    const existingBooking =
+  await Booking.findById(id);
+
+if (!existingBooking) {
+  return NextResponse.json(
+    {
+      error: "Booking not found",
+    },
+    {
+      status: 404,
+    }
+  );
+}
+
     const booking =
       await Booking.findByIdAndUpdate(
         id,
@@ -63,6 +82,20 @@ export async function PATCH(req, context) {
           runValidators: true,
         }
       );
+
+      if (
+  existingBooking.status !== "completed" &&
+  booking.status === "completed"
+) {
+  await sendBookingCompletedEmail(booking);
+}
+
+if (
+  existingBooking.status !== "cancelled" &&
+  booking.status === "cancelled"
+) {
+  await sendBookingCancelledEmail(booking);
+}
 
     if (!booking) {
       return NextResponse.json(

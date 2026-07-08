@@ -77,6 +77,27 @@ if (blockedDate) {
     }
   );
 }
+const existingBooking =
+  await Booking.findOne({
+    preferredDate: body.preferredDate,
+    preferredTime: body.preferredTime,
+    status: {
+      $ne: "cancelled",
+    },
+  });
+
+if (existingBooking) {
+  return NextResponse.json(
+    {
+      error:
+        "This time slot is already booked. Please choose another available time.",
+    },
+    {
+      status: 400,
+    }
+  );
+}
+
 
     const booking =
   await Booking.create({

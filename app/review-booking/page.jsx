@@ -46,6 +46,8 @@ const [loading, setLoading] = useState(false);
     );
 
     const data = await response.json();
+    console.log("Status:", response.status);
+console.log("Response:", data);
 
     if (data.success) {
       sessionStorage.removeItem("bookingData");
@@ -55,7 +57,7 @@ const [loading, setLoading] = useState(false);
         `/booking-success?id=${data.booking.bookingId}`
       );
     }
-    console.log(formData);
+    
   } catch (error) {
     console.log(error);
   } finally {

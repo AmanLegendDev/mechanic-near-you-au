@@ -433,8 +433,8 @@ md:[&_h1]:text-5xl
     [&_a]:text-blue-400
   "
   dangerouslySetInnerHTML={{
-    __html: blog.content,
-  }}
+  __html: (blog.content || "").replace(/&nbsp;/g, " "),
+}}
 />
 
           </div>

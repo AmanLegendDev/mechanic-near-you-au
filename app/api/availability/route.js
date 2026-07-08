@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-
+import Booking from "@/models/Booking";
 import { connectDB } from "@/app/lib/db";
 
 import BlockedDate from "@/models/BlockedDate";
@@ -9,15 +9,29 @@ export async function GET() {
 
     await connectDB();
 
-    const dates =
-      await BlockedDate.find()
-        .sort({
-          date: 1,
-        });
+   const blockedDates =
+  await BlockedDate.find().sort({
+    date: 1,
+  });
 
-    return NextResponse.json(
-      dates
-    );
+const bookedSlots =
+  await Booking.find(
+    {
+      status: {
+        $ne: "cancelled",
+      },
+    },
+    {
+      preferredDate: 1,
+      preferredTime: 1,
+      _id: 0,
+    }
+  );
+
+return NextResponse.json({
+  blockedDates,
+  bookedSlots,
+});
 
   } catch (error) {
 

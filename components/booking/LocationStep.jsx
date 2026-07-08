@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import {
   getMelbourneTomorrow
 } from "@/app/lib/timezone";
@@ -12,6 +12,7 @@ export default function LocationStep({
   reviewBooking,
   errors,
   blockedDates,
+  bookedSlots,
 }) {
 const [discussOnCall, setDiscussOnCall] =
 useState(
@@ -25,6 +26,38 @@ const isBlockedDate =
       item.date.split("T")[0] ===
       formData.preferredDate
   );
+
+  const isBookedSlot =
+  bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime === formData.preferredTime
+  );
+
+
+  useEffect(() => {
+  if (!formData.preferredDate || !formData.preferredTime) {
+    return;
+  }
+
+  const slotBooked = bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime === formData.preferredTime
+  );
+
+  if (slotBooked) {
+    setFormData((prev) => ({
+      ...prev,
+      preferredTime: "",
+    }));
+  }
+}, [
+  formData.preferredDate,
+  formData.preferredTime,
+  bookedSlots,
+]);
+
 
 return ( <div className="space-y-8">
 
@@ -240,25 +273,126 @@ return ( <div className="space-y-8">
       : "border-white/10 focus:border-blue-500"
   }`}
       >
-        <option value="">
-          Select Time Window
-        </option>
+       <option value="">
+  Select Time Slot
+</option>
 
-        <option value="8AM - 12PM">
-          Morning (8AM - 12PM)
-        </option>
 
-        <option value="12PM - 5PM">
-          Afternoon (12PM - 5PM)
-        </option>
 
-        <option value="5PM - 8PM">
-          Evening (5PM - 8PM)
-        </option>
+
+<option
+  value="8:00 AM - 10:00 AM"
+  disabled={bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "8:00 AM - 10:00 AM"
+  )}
+>
+  8:00 AM - 10:00 AM
+  {bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "8:00 AM - 10:00 AM"
+  )
+    ? " (Booked)"
+    : ""}
+</option>
+
+
+
+<option
+  value="10:00 AM - 12:00 PM"
+  disabled={bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "10:00 AM - 12:00 PM"
+  )}
+>
+  10:00 AM - 12:00 PM
+  {bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "10:00 AM - 12:00 PM"
+  )
+    ? " (Booked)"
+    : ""}
+</option>
+
+
+
+<option
+  value="12:00 PM - 2:00 PM"
+  disabled={bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "12:00 PM - 2:00 PM"
+  )}
+>
+  12:00 PM - 2:00 PM
+  {bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "12:00 PM - 2:00 PM"
+  )
+    ? " (Booked)"
+    : ""}
+</option>
+
+<option
+  value="2:00 PM - 4:00 PM"
+  disabled={bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "2:00 PM - 4:00 PM"
+  )}
+>
+  2:00 PM - 4:00 PM
+  {bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "2:00 PM - 4:00 PM"
+  )
+    ? " (Booked)"
+    : ""}
+</option>
+
+<option
+  value="4:00 PM - 6:00 PM"
+  disabled={bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "4:00 PM - 6:00 PM"
+  )}
+>
+4:00 PM - 6:00 PM
+  {bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime ===
+        "4:00 PM - 6:00 PM"
+  )
+    ? " (Booked)"
+    : ""}
+</option>
       </select>
       {errors?.preferredTime && (
   <p className="mt-2 text-sm font-medium text-red-400">
     {errors.preferredTime}
+  </p>
+)}
+
+{isBookedSlot && (
+  <p className="mt-2 text-sm font-medium text-red-400">
+    This time slot is already booked. Please choose another available time.
   </p>
 )}
     </div>
@@ -281,7 +415,10 @@ return ( <div className="space-y-8">
   
 <button
   onClick={nextStep}
-  disabled={isBlockedDate}
+  disabled={
+  isBlockedDate ||
+  isBookedSlot
+}
   className={`
     rounded-2xl
     px-8
@@ -290,23 +427,25 @@ return ( <div className="space-y-8">
     text-white
     transition-all
 
-    ${
-      isBlockedDate
-        ? `
-          cursor-not-allowed
-          bg-zinc-700
-          opacity-50
-        `
-        : `
-          bg-blue-600
-          hover:bg-blue-500
-        `
-    }
+${
+  isBlockedDate || isBookedSlot
+    ? `
+      cursor-not-allowed
+      bg-zinc-700
+      opacity-50
+    `
+    : `
+      bg-blue-600
+      hover:bg-blue-500
+    `
+}
   `}
 >
   {isBlockedDate
-    ? "Date Unavailable"
-    : "Review Booking"}
+  ? "Date Unavailable"
+  : isBookedSlot
+  ? "Time Slot Unavailable"
+  : "Review Booking"}
 </button>
 
 

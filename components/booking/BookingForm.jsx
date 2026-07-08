@@ -102,6 +102,9 @@ video: "",
 const [blockedDates, setBlockedDates] =
   useState([]);
 
+  const [bookedSlots, setBookedSlots] =
+  useState([]);
+
 
 const handleNextStep = () => {
   setStep((prev) => prev + 1);
@@ -198,9 +201,10 @@ useEffect(() => {
 
       const data = await res.json();
 
-      if (mounted) {
-        setBlockedDates(data);
-      }
+     if (mounted) {
+  setBlockedDates(data.blockedDates);
+  setBookedSlots(data.bookedSlots);
+}
     } catch (error) {
       console.error(error);
     }
@@ -384,6 +388,7 @@ return ( <div>
   setFormData={setFormData}
   errors={errors}
   blockedDates={blockedDates}
+  bookedSlots={bookedSlots}
   prevStep={() => setStep(3)}
   nextStep={handleLocationNext}
 />
