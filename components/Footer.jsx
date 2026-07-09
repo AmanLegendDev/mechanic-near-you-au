@@ -148,6 +148,10 @@ object-contain
             Services
           </Link>
 
+           <Link href="/locations" className="text-zinc-400 hover:text-blue-400">
+            Locations
+          </Link>
+
           <Link href="/blogs" className="text-zinc-400 hover:text-blue-400">
             Blogs
           </Link>
