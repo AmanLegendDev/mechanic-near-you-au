@@ -1,5 +1,5 @@
 
-
+import Link from "next/link";
 import {
   MapPin,
   CheckCircle2,
@@ -184,79 +184,101 @@ export default function ServiceAreas() {
             {/* Right */}
 
             <div
-              className="
-                grid
-                gap-4
-                sm:grid-cols-2
-              "
-            >
-              {serviceAreas.map((area) => (
+  className="
+    grid
+    gap-4
+    sm:grid-cols-2
+  "
+>
+  {serviceAreas.map((area) => (
+    <Link
+      key={area.slug}
+      href={`/locations/${area.slug}`}
+      className="
+        group
+        flex
+        items-center
+        gap-3
+        rounded-2xl
+        border
+        border-white/10
+        bg-black/30
+        p-4
+        transition-all
+        duration-300
+        hover:border-blue-500/30
+        hover:bg-blue-500/5
+        hover:-translate-y-1
+      "
+    >
+      <div
+        className="
+          flex
+          h-10
+          w-10
+          items-center
+          justify-center
+          rounded-full
+          bg-blue-500/10
+          text-blue-400
+        "
+      >
+        <MapPin size={18} />
+      </div>
 
-                <div
-            key={area.slug}
-                  className="
-                    group
-                    flex
-                    items-center
-                    gap-3
-                    rounded-2xl
-                    border
-                    border-white/10
-                    bg-black/30
-                    p-4
-                    transition-all
-                    duration-300
-                    hover:border-blue-500/30
-                    hover:bg-blue-500/5
-                  "
-                >
-                  <div
-                    className="
-                      flex
-                      h-10
-                      w-10
-                      items-center
-                      justify-center
-                      rounded-full
-                      bg-blue-500/10
-                      text-blue-400
-                    "
-                  >
-                    <MapPin size={18} />
-                  </div>
+      <div>
+        <h4 className="font-medium text-white">
+          {area.name}
+        </h4>
 
-                  <div>
+        <p className="text-xs text-zinc-500">
+          View Location →
+        </p>
+      </div>
+    </Link>
+  ))}
 
-                    <h4
-                      className="
-                        font-medium
-                        text-white
-                      "
-                    >
-                      {area.name}
-                    </h4>
+                 
+</div>
 
-                    <p
-                      className="
-                        text-xs
-                        text-zinc-500
-                      "
-                    >
-                      Mobile Service
-                      Available
-                    </p>
+             <div className="mt-12 text-center">
+  <p className="mb-5 text-sm text-zinc-400">
+    Explore every suburb where our mobile mechanics provide professional
+    on-site repairs and servicing across Melbourne West.
+  </p>
 
-                  </div>
+  <Link
+    href="/locations"
+    className="
+      inline-flex
+      items-center
+      justify-center
+      rounded-xl
+      bg-blue-600
+      px-8
+      py-4
+      font-semibold
+      text-white
+      transition-all
+      duration-300
+      hover:bg-blue-700
+      hover:scale-105
+    "
+  >
+    View All Service Locations
+  </Link>
+</div>
 
-                </div>
-
-              ))}
-            </div>
-
+            
           </div>
         </div>
 
+
+        
+
       </div>
+
+  
     </section>
   );
 }
