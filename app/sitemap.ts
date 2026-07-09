@@ -64,13 +64,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-  ];
-{
+
+        {
   url: `${siteUrl}/locations`,
   lastModified: new Date(),
   changeFrequency: "weekly",
   priority: 0.9,
 },
+  ];
+
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${siteUrl}/services/${service.slug}`,
     lastModified: service.updatedAt,
