@@ -1,9 +1,13 @@
+
+import { serviceAreas } from "@/data/serviceAreas";
+
 interface ServiceSchemaProps {
   title: string;
   description: string;
   image: string;
   slug: string;
 }
+
 
 export default function ServiceSchema({
   title,
@@ -33,38 +37,55 @@ export default function ServiceSchema({
       "@id": "https://mechanicnearyou.com.au/#organization",
     },
 
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Melbourne",
-      },
-      {
-        "@type": "City",
-        name: "Wyndham Vale",
-      },
-      {
-        "@type": "City",
-        name: "Werribee",
-      },
-      {
-        "@type": "City",
-        name: "Tarneit",
-      },
-      {
-        "@type": "City",
-        name: "Point Cook",
-      },
-      {
-        "@type": "City",
-        name: "Hoppers Crossing",
-      },
-      {
-        "@type": "City",
-        name: "Eynesbury",
-      },
-    ],
+    areaServed: serviceAreas.map((area) => ({
+  "@type": "City",
+  name: area.name,
+})),
 
     providerMobility: "dynamic",
+
+
+    hasOfferCatalog: {
+  "@type": "OfferCatalog",
+  name: "Mobile Mechanic Services",
+  itemListElement: [
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Emergency Roadside Assistance",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Battery Replacement",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Car Diagnostics",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Fuel Delivery",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Brake Repairs",
+      },
+    },
+  ],
+},
 
     availableChannel: {
       "@type": "ServiceChannel",

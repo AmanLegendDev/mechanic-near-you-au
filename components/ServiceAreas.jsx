@@ -5,14 +5,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-  const areas = [
-    "Wyndham Vale",
-    "Werribee",
-    "Hoppers Crossing",
-    "Tarneit",
-    "Point Cook",
-    "Eynesbury",
-  ];
+import { serviceAreas } from "@/data/serviceAreas";
 
 export default function ServiceAreas() {
 
@@ -197,10 +190,10 @@ export default function ServiceAreas() {
                 sm:grid-cols-2
               "
             >
-              {areas.map((area) => (
+              {serviceAreas.map((area) => (
 
                 <div
-                  key={area}
+            key={area.slug}
                   className="
                     group
                     flex
@@ -240,7 +233,7 @@ export default function ServiceAreas() {
                         text-white
                       "
                     >
-                      {area}
+                      {area.name}
                     </h4>
 
                     <p

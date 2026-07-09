@@ -1,3 +1,5 @@
+
+import { serviceAreas } from "@/data/serviceAreas";
 export default function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
@@ -15,7 +17,7 @@ export default function LocalBusinessSchema() {
 
     telephone: "+61406396397",
 
-    email: "mailto:ankitbedi176@gmail.com",
+    email: "mailto:infomechanicnearyou@gmail.com",
 
     description:
       "Professional mobile mechanic services across Melbourne and the Wyndham region. Car servicing, diagnostics, brake repairs, battery replacement, roadside assistance, logbook servicing and vehicle inspections.",
@@ -30,56 +32,23 @@ export default function LocalBusinessSchema() {
       addressCountry: "AU",
     },
 
+
+    geo: {
+  "@type": "GeoCoordinates",
+  latitude: -37.8136,
+  longitude: 144.9631,
+},
+
     areaServed: [
-      {
-        "@type": "City",
-        name: "Melbourne",
-      },
-      {
-        "@type": "City",
-        name: "Wyndham Vale",
-      },
-      {
-        "@type": "City",
-        name: "Werribee",
-      },
-      {
-        "@type": "City",
-        name: "Tarneit",
-      },
-      {
-        "@type": "City",
-        name: "Point Cook",
-      },
-      {
-        "@type": "City",
-        name: "Hoppers Crossing",
-      },
-      {
-        "@type": "City",
-        name: "Eynesbury",
-      },
-    ],
-
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-
-        opens: "07:00",
-
-        closes: "20:00",
-      },
-    ],
+  {
+    "@type": "City",
+    name: "Melbourne",
+  },
+  ...serviceAreas.map((area) => ({
+    "@type": "City",
+    name: area.name,
+  })),
+],
 
     hasMap:
       "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
@@ -99,7 +68,59 @@ export default function LocalBusinessSchema() {
 
       availableLanguage: "English",
     },
+
+    hasOfferCatalog: {
+  "@type": "OfferCatalog",
+  name: "Mechanic Near You Services",
+  itemListElement: [
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Emergency Roadside Assistance",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Battery Replacement",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Brake Repairs",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Logbook Servicing",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Pre Purchase Vehicle Inspection",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Car Diagnostics",
+      },
+    },
+  ],
+},
   };
+
+
+  
 
   return (
     <script

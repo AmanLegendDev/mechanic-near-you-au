@@ -6,6 +6,8 @@ import Nav from "@/components/Nav";
 
 import Footer from "@/components/Footer";
 
+import { serviceAreas } from "@/data/serviceAreas";
+
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
@@ -33,10 +35,16 @@ export async function generateMetadata({
     };
   }
 
-  return {
-  title: `${service.title} Melbourne | Mechanic Near You`,
 
-  description: service.shortDescription,
+  const serviceAreaNames = serviceAreas
+  .map((area) => area.name)
+  .join(", ");
+
+  return {
+title: `${service.title} | Mobile Mechanic Melbourne`,
+
+
+description: `${service.shortDescription} Available across ${serviceAreaNames}. Book trusted mobile mechanic services with Mechanic Near You.`,
 
   alternates: {
     canonical: `https://mechanicnearyou.com.au/services/${service.slug}`,
@@ -45,8 +53,7 @@ export async function generateMetadata({
   openGraph: {
     title: `${service.title} Melbourne | Mechanic Near You`,
 
-    description: service.shortDescription,
-
+description: `${service.shortDescription} Available across ${serviceAreaNames}.`,
     url: `https://mechanicnearyou.com.au/services/${service.slug}`,
 
     images: [
@@ -64,8 +71,7 @@ export async function generateMetadata({
 
     title: `${service.title} Melbourne`,
 
-    description: service.shortDescription,
-
+description: `${service.shortDescription} Available across ${serviceAreaNames}.`,
     images: [service.featuredImage],
   },
 };

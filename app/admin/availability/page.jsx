@@ -52,11 +52,11 @@ export default function AvailabilityPage() {
           );
 
         const data =
-          await res.json();
+  await res.json();
 
-        setBlockedDates(
-          data
-        );
+setBlockedDates(
+  data.blockedDates
+);
 
       } catch (error) {
 
