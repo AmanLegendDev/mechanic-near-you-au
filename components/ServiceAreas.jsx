@@ -241,7 +241,20 @@ export default function ServiceAreas() {
                  
 </div>
 
-             <div className="mt-12 text-center">
+             
+
+            
+          </div>
+        </div>
+
+
+        
+
+      </div>
+
+      
+
+  <div className="mt-12 text-center">
   <p className="mb-5 text-sm text-zinc-400">
     Explore every suburb where our mobile mechanics provide professional
     on-site repairs and servicing across Melbourne West.
@@ -268,19 +281,6 @@ export default function ServiceAreas() {
     View All Service Locations
   </Link>
 </div>
-
-            
-          </div>
-        </div>
-
-
-        
-
-      </div>
-
-      <Link href="/locations">TEST</Link>
-
-  
     </section>
   );
 }
