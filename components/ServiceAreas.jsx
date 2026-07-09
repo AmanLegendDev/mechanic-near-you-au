@@ -278,6 +278,8 @@ export default function ServiceAreas() {
 
       </div>
 
+      <Link href="/locations">TEST</Link>
+
   
     </section>
   );
