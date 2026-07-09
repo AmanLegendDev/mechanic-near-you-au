@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { serviceAreas } from "@/data/serviceAreas";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 import Blog from "@/models/Blog";
@@ -64,7 +65,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
   ];
-
+{
+  url: `${siteUrl}/locations`,
+  lastModified: new Date(),
+  changeFrequency: "weekly",
+  priority: 0.9,
+},
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${siteUrl}/services/${service.slug}`,
     lastModified: service.updatedAt,
@@ -79,9 +85,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [
-    ...staticPages,
-    ...servicePages,
-    ...blogPages,
-  ];
+        const locationPages: MetadataRoute.Sitemap =
+  serviceAreas.map((area) => ({
+    url: `${siteUrl}/locations/${area.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+return [
+  ...staticPages,
+  ...servicePages,
+  ...blogPages,
+  ...locationPages,
+];
 }
