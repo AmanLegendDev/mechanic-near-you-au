@@ -15,6 +15,7 @@ const navLinks = [
     name: "WHY US",
     href: "/#why-us",
   },
+  
   {
     name: "HOW IT WORKS",
     href: "/#how-it-works",
@@ -22,6 +23,10 @@ const navLinks = [
   {
     name: "BLOGS",
     href: "/blogs",
+  },
+    {
+    name: "Locations",
+    href: "/locations",
   },
   {
     name: "FAQ",
