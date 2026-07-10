@@ -8,7 +8,7 @@ import FAQSchema from "@/components/seo/FAQSchema";
 
 
 export const metadata = {
-  title: "Book Mobile Mechanic Melbourne | Mechanic Near You",
+  title: "Book Mobile Mechanic Melbourne",
 
   description:
     "Book a trusted mobile mechanic across Melbourne and the Wyndham region. Schedule car servicing, diagnostics, brake repairs, battery replacement and roadside assistance at your location.",
