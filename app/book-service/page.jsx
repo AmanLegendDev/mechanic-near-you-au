@@ -2,10 +2,101 @@ import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import BookingForm from "@/components/booking/BookingForm";
 import Footer from "@/components/Footer";
+import WebPageSchema from "@/components/seo/WebPageSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import FAQSchema from "@/components/seo/FAQSchema";
+
+
+export const metadata = {
+  title: "Book Mobile Mechanic Melbourne | Mechanic Near You",
+
+  description:
+    "Book a trusted mobile mechanic across Melbourne and the Wyndham region. Schedule car servicing, diagnostics, brake repairs, battery replacement and roadside assistance at your location.",
+
+  alternates: {
+    canonical: "https://mechanicnearyou.com.au/book-service",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  openGraph: {
+    type: "website",
+
+    url: "https://mechanicnearyou.com.au/book-service",
+
+    title: "Book Mobile Mechanic Melbourne | Mechanic Near You",
+
+    description:
+      "Book a trusted mobile mechanic online for fast and professional vehicle repairs across Melbourne.",
+
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Book Mobile Mechanic",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Book Mobile Mechanic Melbourne",
+
+    description:
+      "Schedule your mobile mechanic appointment online.",
+
+    images: ["/og-image.jpg"],
+  },
+};
+
+const bookingFaqs = [
+  {
+    question: "How do I book a mobile mechanic?",
+    answer:
+      "Complete the online booking form with your vehicle details, preferred date and service. We'll contact you to confirm your booking.",
+  },
+  {
+    question: "Do you provide same-day bookings?",
+    answer:
+      "Same-day appointments are available depending on availability and your location.",
+  },
+  {
+    question: "Which areas do you cover?",
+    answer:
+      "We provide mobile mechanic services across Melbourne and surrounding suburbs including Wyndham Vale, Tarneit, Werribee, Point Cook and Hoppers Crossing.",
+  },
+];
+
 
 export default function BookServicePage() {
   return (
     <>
+     <WebPageSchema
+    title="Book Mobile Mechanic Melbourne | Mechanic Near You"
+    description="Book a trusted mobile mechanic online across Melbourne and the Wyndham region."
+    url="https://mechanicnearyou.com.au/book-service"
+  />
+
+  <BreadcrumbSchema
+    items={[
+      {
+        name: "Home",
+        url: "https://mechanicnearyou.com.au",
+      },
+      {
+        name: "Book Service",
+        url: "https://mechanicnearyou.com.au/book-service",
+      },
+    ]}
+  />
+
+  <FAQSchema faqs={bookingFaqs} />
+
       <Nav />
       
   

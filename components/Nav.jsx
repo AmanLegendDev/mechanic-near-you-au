@@ -25,7 +25,7 @@ const navLinks = [
     href: "/blogs",
   },
     {
-    name: "Locations",
+    name: "LOCATIONS",
     href: "/locations",
   },
   {

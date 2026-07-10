@@ -1,12 +1,34 @@
-"use client";
+import WebPageSchema from "@/components/seo/WebPageSchema";
 
-import { Suspense } from "react";
-import BookingSuccessContent from "./BookingSuccessContent";
+import BookingSuccessPage from "./BookingSuccessPage";
 
-export default function BookingSuccessPage() {
+export const metadata = {
+  title: "Booking Submitted | Mechanic Near You",
+
+  description:
+    "Your booking request has been successfully submitted.",
+
+  alternates: {
+    canonical:
+      "https://mechanicnearyou.com.au/booking-success",
+  },
+
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function Page() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <BookingSuccessContent />
-    </Suspense>
+    <>
+      <WebPageSchema
+        title="Booking Submitted | Mechanic Near You"
+        description="Your booking request has been successfully submitted."
+        url="https://mechanicnearyou.com.au/booking-success"
+      />
+
+      <BookingSuccessPage />
+    </>
   );
 }

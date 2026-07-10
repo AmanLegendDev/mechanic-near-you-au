@@ -1,91 +1,52 @@
+import WebPageSchema from "@/components/seo/WebPageSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-"use client";
-import { useRouter } from "next/navigation";
+import ReviewPage from "./ReviewPage";
 
-import { useEffect, useState } from "react";
-import ReviewStep from "@/components/booking/ReviewStep";
+export const metadata = {
+  title: "Review Booking | Mechanic Near You",
 
+  description:
+    "Review your booking details before submitting your mobile mechanic booking request.",
 
-export default function ReviewBookingPage() {
-  const [formData, setFormData] = useState(null);
-const router = useRouter();
-const [loading, setLoading] = useState(false);
+  alternates: {
+    canonical:
+      "https://mechanicnearyou.com.au/review-booking",
+  },
 
-
-  useEffect(() => {
-    try {
-  const data =
-    sessionStorage.getItem("bookingData");
-
-  if (data) {
-    setFormData(JSON.parse(data));
-  }
-} catch (error) {
-  console.error(error);
-}
-  }, []);
-
-
-  
-
- const submitBooking = async () => {
-  if (loading) return;
-
-  try {
-    setLoading(true);
-
-    const response = await fetch(
-      "/api/bookings/create",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      }
-    );
-
-    const data = await response.json();
-    console.log("Status:", response.status);
-console.log("Response:", data);
-
-    if (data.success) {
-      sessionStorage.removeItem("bookingData");
-      sessionStorage.removeItem("bookingStep");
-
-      router.replace(
-        `/booking-success?id=${data.booking.bookingId}`
-      );
-    }
-    
-  } catch (error) {
-    console.log(error);
-  } finally {
-    setLoading(false);
-  }
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
-
-  if (!formData) {
-    return (
-      <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center">
-        Loading...
-      </div>
-    );
-  }
-
+export default function Page() {
   return (
     <>
-   
-    
-    <ReviewStep
-      formData={formData}
-      prevStep={() => router.push("/book-service")}
-     submitBooking={submitBooking}
-      loading={loading}
-    />
-   
+      <WebPageSchema
+        title="Review Booking | Mechanic Near You"
+        description="Review your booking details before submitting your booking request."
+        url="https://mechanicnearyou.com.au/review-booking"
+      />
+
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Home",
+            url: "https://mechanicnearyou.com.au",
+          },
+          {
+            name: "Book Service",
+            url: "https://mechanicnearyou.com.au/book-service",
+          },
+          {
+            name: "Review Booking",
+            url: "https://mechanicnearyou.com.au/review-booking",
+          },
+        ]}
+      />
+
+      <ReviewPage />
     </>
   );
 }
-

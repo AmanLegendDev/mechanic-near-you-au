@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 export default function SuccessScreen({
   
 }) {
@@ -489,7 +490,7 @@ export default function SuccessScreen({
             "
           >
 
-            <a
+            <Link
               href="/"
               className="
                 rounded-2xl
@@ -506,9 +507,9 @@ export default function SuccessScreen({
               "
             >
               Back To Home
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="/book-service"
               className="
                 rounded-2xl
@@ -523,7 +524,7 @@ export default function SuccessScreen({
               "
             >
               Book Another Service
-            </a>
+            </Link>
 
           </div>
 
