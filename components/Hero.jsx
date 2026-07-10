@@ -99,10 +99,8 @@ alt="Mobile Mechanic Service"
                 lg:text-lg
               "
             >
-              Melbourne's trusted mobile mechanic  we come to your home, workplace, or roadside location across 
-              Wyndham Vale, Werribee, Hoppers Crossing, Tarneit, Point Cook, and Eynesbury. Same-day bookings, 
-              upfront pricing, and fully qualified mechanics for 
-              car servicing, repairs, and roadside breakdowns  no towing, no workshop wait times.
+              Melbourne's trusted mobile mechanic we come to your home, workplace, or roadside location across 
+              Wyndham Vale, Werribee, Hoppers Crossing, Tarneit, Point Cook, and Eynesbury.
             </p>
 
             {/* Buttons */}
