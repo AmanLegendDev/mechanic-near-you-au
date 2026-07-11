@@ -331,9 +331,7 @@ lg:hidden
     text-center
   "
 >
-  <p className="text-xs text-zinc-400">
-    24/7 Emergency Support
-  </p>
+  
 
   <p className="mt-1 text-lg font-bold text-white">
     +61 406 396 397
