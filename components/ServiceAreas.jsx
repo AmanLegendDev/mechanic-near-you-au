@@ -190,8 +190,7 @@ export default function ServiceAreas() {
     sm:grid-cols-2
   "
 >
-  {serviceAreas.map((area) => (
-    <Link
+{serviceAreas.slice(0, 10).map((area) => (    <Link
       key={area.slug}
       href={`/locations/${area.slug}`}
       className="

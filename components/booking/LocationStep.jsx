@@ -1,5 +1,5 @@
 "use client";
-
+import { serviceAreas } from "@/data/serviceAreas";
 import { useState,useEffect } from "react";
 import {
   getMelbourneTomorrow
@@ -58,6 +58,17 @@ const isBlockedDate =
   bookedSlots,
 ]);
 
+
+
+const timeSlots = [
+  "7:00 AM - 9:00 AM",
+  "9:00 AM - 11:00 AM",
+  "11:00 AM - 1:00 PM",
+  "1:00 PM - 3:00 PM",
+  "3:00 PM - 5:00 PM",
+  "5:00 PM - 7:00 PM",
+  "7:00 PM - 9:00 PM",
+];
 
 return ( <div className="space-y-8">
 
@@ -161,32 +172,19 @@ return ( <div className="space-y-8">
         className="bg-black w-full rounded-2xl border border-white/10 px-4 py-4 outline-none focus:border-blue-500"
       >
        <option value="">
-  Select State / Territory
+  Select Service Area
 </option>
 
-<option value="WYNDHAM_VALE">
-  Wyndham Vale
-</option>
+{serviceAreas.map((area) => (
+  <option
+    key={area.slug}
+    value={area.value}
+  >
+    {area.name}
+  </option>
+))} 
 
-<option value="WERRIBEE">
-  Werribee
-</option>
 
-<option value="HOPPERS_CROSSING">
-  Hoppers Crossing
-</option>
-
-<option value="TARNEIT">
-  Tarneit
-</option>
-
-<option value="POINT_COOK">
-  Point Cook
-</option>
-
-<option value="EYNESBURY">
-  Eynesbury
-</option>
       </select>
     </>
   )}
@@ -277,112 +275,26 @@ return ( <div className="space-y-8">
   Select Time Slot
 </option>
 
-
-
-
-<option
-  value="8:00 AM - 10:00 AM"
-  disabled={bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "8:00 AM - 10:00 AM"
-  )}
->
-  8:00 AM - 10:00 AM
-  {bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "8:00 AM - 10:00 AM"
-  )
-    ? " (Booked)"
-    : ""}
-</option>
-
-
-
-<option
-  value="10:00 AM - 12:00 PM"
-  disabled={bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "10:00 AM - 12:00 PM"
-  )}
->
-  10:00 AM - 12:00 PM
-  {bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "10:00 AM - 12:00 PM"
-  )
-    ? " (Booked)"
-    : ""}
-</option>
-
-
-
-<option
-  value="12:00 PM - 2:00 PM"
-  disabled={bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "12:00 PM - 2:00 PM"
-  )}
->
-  12:00 PM - 2:00 PM
-  {bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "12:00 PM - 2:00 PM"
-  )
-    ? " (Booked)"
-    : ""}
-</option>
-
-<option
-  value="2:00 PM - 4:00 PM"
-  disabled={bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "2:00 PM - 4:00 PM"
-  )}
->
-  2:00 PM - 4:00 PM
-  {bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "2:00 PM - 4:00 PM"
-  )
-    ? " (Booked)"
-    : ""}
-</option>
-
-<option
-  value="4:00 PM - 6:00 PM"
-  disabled={bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "4:00 PM - 6:00 PM"
-  )}
->
-4:00 PM - 6:00 PM
-  {bookedSlots.some(
-    (booking) =>
-      booking.preferredDate === formData.preferredDate &&
-      booking.preferredTime ===
-        "4:00 PM - 6:00 PM"
-  )
-    ? " (Booked)"
-    : ""}
-</option>
+{timeSlots.map((slot) => (
+  <option
+    key={slot}
+    value={slot}
+    disabled={bookedSlots.some(
+      (booking) =>
+        booking.preferredDate === formData.preferredDate &&
+        booking.preferredTime === slot
+    )}
+  >
+    {slot}
+    {bookedSlots.some(
+      (booking) =>
+        booking.preferredDate === formData.preferredDate &&
+        booking.preferredTime === slot
+    )
+      ? " (Booked)"
+      : ""}
+  </option>
+))}
       </select>
       {errors?.preferredTime && (
   <p className="mt-2 text-sm font-medium text-red-400">
