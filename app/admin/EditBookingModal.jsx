@@ -1,4 +1,5 @@
 "use client";
+import { serviceAreas } from "@/data/serviceAreas";
 
 import { useEffect, useState } from "react";
 import { formatBookingDateTime } from "@/app/lib/formatBookingDate";
@@ -131,6 +132,16 @@ export default function EditBookingModal({
     setSaving(false);
   }
 };
+
+const timeSlots = [
+  "7:00 AM - 9:00 AM",
+  "9:00 AM - 11:00 AM",
+  "11:00 AM - 1:00 PM",
+  "1:00 PM - 3:00 PM",
+  "3:00 PM - 5:00 PM",
+  "5:00 PM - 7:00 PM",
+  "7:00 PM - 9:00 PM",
+];
 
   return (
     <div
@@ -522,29 +533,18 @@ export default function EditBookingModal({
         onChange={handleChange}
         className="w-full rounded-2xl border border-white/10 bg-black px-5 py-4 text-white outline-none focus:border-blue-500"
       >
-       <option value="">
+   <option value="">
   Select Time Slot
 </option>
 
-<option value="8:00 AM - 10:00 AM">
-  8:00 AM - 10:00 AM
-</option>
-
-<option value="10:00 AM - 12:00 PM">
-  10:00 AM - 12:00 PM
-</option>
-
-<option value="12:00 PM - 2:00 PM">
-  12:00 PM - 2:00 PM
-</option>
-
-<option value="2:00 PM - 4:00 PM">
-  2:00 PM - 4:00 PM
-</option>
-
-<option value="4:00 PM - 6:00 PM">
-  4:00 PM - 6:00 PM
-</option>
+{timeSlots.map((slot) => (
+  <option
+    key={slot}
+    value={slot}
+  >
+    {slot}
+  </option>
+))}
       </select>
     </div>
 
@@ -630,13 +630,18 @@ export default function EditBookingModal({
         onChange={handleChange}
         className="w-full rounded-2xl border border-white/10 bg-black px-5 py-4 text-white outline-none focus:border-blue-500"
       >
-        <option value="">Select State</option>
-        <option value="WYNDHAM_VALE">Wyndham Vale</option>
-        <option value="WERRIBEE">Werribee</option>
-        <option value="HOPPERS_CROSSING">Hoppers Crossing</option>
-        <option value="TARNEIT">Tarneit</option>
-        <option value="POINT_COOK">Point Cook</option>
-        <option value="EYNESBURY">Eynesbury</option>
+        <option value="">
+  Select Service Area
+</option>
+
+{serviceAreas.map((area) => (
+  <option
+    key={area.slug}
+    value={area.value}
+  >
+    {area.name}
+  </option>
+))}
       </select>
     </div>
 
