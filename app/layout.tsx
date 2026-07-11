@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
+import FloatingCallButton from "@/components/FloatingCallButton";
 import { spaceGrotesk, manrope } from "./fonts";
 
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
@@ -154,6 +154,7 @@ export default function RootLayout({
   <LocalBusinessSchema />
   <WebsiteSchema />
 {children}
+  <FloatingCallButton />
       </body>
     </html>
   );
