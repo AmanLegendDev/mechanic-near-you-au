@@ -9,6 +9,8 @@ MapPin,
 
 } from "lucide-react";
 
+import Link from "next/link";
+
 export default function Footer() {
 return ( <footer
    className="
@@ -187,11 +189,29 @@ object-contain
             gap-4
           "
         >
-          <p className="text-zinc-400">Engine Diagnostics</p>
-          <p className="text-zinc-400">Battery Replacement</p>
-          <p className="text-zinc-400">Brake Repairs</p>
-          <p className="text-zinc-400">Oil Change Service</p>
-          <p className="text-zinc-400">Fuel Pump Replacement</p>
+<Link href="/services/engine-battery-replacement">
+  <p className="text-zinc-400 hover:text-blue-400 transition-colors">
+    Battery Replacement
+  </p>
+</Link>
+
+<Link href="/services/brake-rotor-replacement">
+  <p className="text-zinc-400 hover:text-blue-400 transition-colors">
+    Brake Repairs
+  </p>
+</Link>
+
+<Link href="/services/oil-change">
+  <p className="text-zinc-400 hover:text-blue-400 transition-colors">
+    Oil Change Service
+  </p>
+</Link>
+
+<Link href="/services/fuel-pump-replacement">
+  <p className="text-zinc-400 hover:text-blue-400 transition-colors">
+    Fuel Pump Replacement
+  </p>
+</Link>
         </div>
       </div>
 
@@ -209,28 +229,42 @@ object-contain
         </h3>
 
         <div
-          className="
-            mt-6
-            flex
-            flex-col
-            gap-5
-          "
-        >
-          <div className="flex gap-3 text-zinc-400">
-            <Phone size={18} />
-            +61 406 396 397
-          </div>
+  className="
+    mt-6
+    flex
+    flex-col
+    gap-5
+  "
+>
+  {/* Phone */}
+  <a
+    href="tel:+61406396397"
+    className="flex gap-3 text-zinc-400 hover:text-primary transition cursor-pointer"
+  >
+    <Phone size={18} />
+    +61 406 396 397
+  </a>
 
-          <div className="flex gap-3 text-zinc-400">
-            <Mail size={18} />
-            infomechanicnearyou@gmail.com
-          </div>
+  {/* Email */}
+  <a
+    href="mailto:infomechanicnearyou@gmail.com"
+    className="flex gap-3 text-zinc-400 hover:text-primary transition cursor-pointer"
+  >
+    <Mail size={18} />
+    infomechanicnearyou@gmail.com
+  </a>
 
-          <div className="flex gap-3 text-zinc-400">
-            <MapPin size={18} />
-            19 Wollahra Rise, Wyndham Vale VIC 3024, Australia
-          </div>
-        </div>
+  {/* Google Maps */}
+  <a
+    href="https://maps.google.com/?q=19+Wollahra+Rise,+Wyndham+Vale+VIC+3024,+Australia"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex gap-3 text-zinc-400 hover:text-primary transition cursor-pointer"
+  >
+    <MapPin size={18} />
+    19 Wollahra Rise, Wyndham Vale VIC 3024, Australia
+  </a>
+</div>
       </div>
     </div>
 
