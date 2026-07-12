@@ -68,6 +68,7 @@ const featuredServices = await Service.find({
   status: "active",
 })
 .sort({ displayOrder: 1 })
+
 .lean();
 
  
@@ -78,7 +79,7 @@ const latestBlogs =
  .sort({
    createdAt:-1
  })
- .limit(2)
+ .limit(10)
  .lean();
 
 

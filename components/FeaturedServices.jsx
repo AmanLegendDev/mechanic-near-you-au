@@ -1,5 +1,5 @@
 "use client";
-
+import FeaturedServicesCarousel from "@/components/FeaturedServicesCarousel";
 
 
 import Image from "next/image";
@@ -70,155 +70,11 @@ export default function FeaturedServices({
 
         {/* Loading */}
 
-       <div
- className="
- mt-10
- grid
- gap-6
- md:mt-12
- md:grid-cols-2
- xl:grid-cols-3
-"
->
-            {services.map((service, index) => (
-           <div
-  key={service._id}
-  className="
-    group
-    relative
-    flex
-    h-[400px]
-    flex-col
-    overflow-hidden
-    rounded-3xl
-    border
-    border-white/10
-    bg-white/[0.03]
-    
-    transition-all
-    duration-500
-    hover:-translate-y-2
-    hover:border-blue-500/40
-    hover:shadow-[0_25px_60px_rgba(37,99,235,0.25)]
-  "
->
-                {/* Hover Glow */}
-
-                <div
-                  className="
-                  pointer-events-none
-                  absolute
-                  inset-0
-                  rounded-3xl
-                  bg-gradient-to-b
-                  from-blue-500/10
-                  to-transparent
-                  opacity-0
-                  transition-opacity
-                  duration-500
-                  group-hover:opacity-100
-                "
-                />
-
-                {/* Image */}
-
-                <div className="relative h-[210px] overflow-hidden">
-                  <div
-                    className="
-                    absolute
-                    left-4
-                    top-4
-                    z-20
-                    rounded-full
-                    border
-                    border-blue-400/30
-                    bg-blue-500/15
-                    px-4
-                    py-1.5
-                    text-[10px]
-                    font-bold
-                    tracking-[0.25em]
-                    text-blue-300
-                    
-                  "
-                  >
-                    FEATURED
-                  </div>
-
-                 <Image
-  src={service.featuredImage}
-  alt={service.title}
-  fill
-  sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 33vw"
-  className="
-    object-cover
-    transition-transform
-    duration-700
-    group-hover:scale-110
-  "
-/>
-
-
-                  <div
-                    className="
-                    absolute
-                    inset-0
-                    bg-gradient-to-t
-                    from-black
-                    via-black/10
-                    to-transparent
-                  "
-                  />
-                </div>
-
-                {/* Content */}
-
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-xl font-bold text-white">
-                    {service.title}
-                  </h3>
-
-                  <p
-                    className="
-                    mt-3
-                    line-clamp-2
-                    text-sm
-                    leading-relaxed
-                    text-zinc-400
-                  "
-                  >
-                    {service.shortDescription}
-                  </p>
-
-                  <Link
-  href={`/services/${service.slug}`}
-  className="
-    mt-auto
-    flex
-    items-center
-    gap-2
-    pt-5
-    font-medium
-    text-blue-400
-  "
->
-  Learn More
-
-  <ArrowRight
-    size={18}
-    className="
-      transition-transform
-      duration-300
-      group-hover:translate-x-2
-    "
+       <div className="mt-12">
+  <FeaturedServicesCarousel
+    services={services}
   />
-</Link>
-                </div>
-              </div>
-            ))}
-          </div>
-    
-
+</div>
         {/* CTA */}
 
         <div className="mt-14 text-center">

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Phone, ArrowRight } from "lucide-react";
+import FeaturedServicesCarousel from "@/components/FeaturedServicesCarousel";
+import LatestBlogsCarousel from "@/components/LatestBlogsCarousel";
+
 
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
@@ -14,7 +17,7 @@ import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 import { serviceAreas } from "@/data/serviceAreas";
-
+import Blog from "@/models/Blog";
 interface PageProps {
   params: Promise<{
     slug: string;
@@ -98,6 +101,16 @@ export default async function LocationPage({
   const pageUrl = `https://mechanicnearyou.com.au/locations/${area.slug}`;
 
   await connectDB();
+
+
+  const latestBlogs = await Blog.find({
+  status: "published",
+})
+  .sort({
+    createdAt: -1,
+  })
+  .limit(6)
+  .lean();
 
 const services = await Service.find({
   status: "active",
@@ -551,138 +564,11 @@ const services = await Service.find({
             </p>
 
           </div>
-                    <div
-            className="
-              mt-16
-              grid
-              gap-6
-              md:grid-cols-2
-              xl:grid-cols-3
-            "
-          >
-                 
-
-              
-              {services.map((service: any) => (
-
-  <Link
-    key={service.slug}
-    href={`/services/${service.slug}`}
-    className="
-      group
-      overflow-hidden
-      rounded-[32px]
-      border
-      border-white/10
-      bg-zinc-900/50
-      transition-all
-      duration-300
-      hover:-translate-y-2
-      hover:border-blue-500/30
-    "
-  >
-
-    <div className="relative h-60 overflow-hidden">
-
-      <Image
-  src={service.featuredImage || "/placeholder.jpg"}
-        alt={service.title}
-        fill
-        className="
-          object-cover
-          transition-transform
-          duration-500
-          group-hover:scale-110
-        "
-      />
-
-    </div>
-
-    <div className="p-7">
-
-      <h3
-        className="
-          text-2xl
-          font-bold
-          text-white
-        "
-      >
-        {service.title}
-      </h3>
-
-      <p
-        className="
-          mt-4
-          line-clamp-3
-          text-zinc-400
-        "
-      >
-        {service.shortDescription}
-      </p>
-            <div
-        className="
-          mt-8
-          flex
-          items-center
-          justify-between
-        "
-      >
-
-        <div>
-
-          <p
-            className="
-              text-sm
-              text-zinc-500
-            "
-          >
-            Starting From
-          </p>
-
-          <p
-            className="
-              mt-1
-              text-xl
-              font-bold
-              text-blue-400
-            "
-          >
-            ${service.startingPrice}
-          </p>
-
-        </div>
-
-        <div
-          className="
-            flex
-            items-center
-            gap-2
-            font-semibold
-            text-blue-400
-          "
-        >
-
-          View Service
-
-          <ArrowRight
-            size={18}
-            className="
-              transition-transform
-              duration-300
-              group-hover:translate-x-2
-            "
-          />
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </Link>
-
-))}
-          </div>
+                    <div className="mt-16">
+  <FeaturedServicesCarousel
+    services={JSON.parse(JSON.stringify(services))}
+  />
+</div>
 
           <div className="mt-16 text-center">
 
@@ -714,6 +600,116 @@ const services = await Service.find({
         </div>
 
       </section>
+
+      <section
+  className="
+    border-t
+    border-white/10
+    py-24
+  "
+>
+  <div
+    className="
+      mx-auto
+      max-w-7xl
+      px-6
+      lg:px-8
+    "
+  >
+
+    <div className="text-center">
+
+      <span
+        className="
+          inline-flex
+          rounded-full
+          border
+          border-blue-500/20
+          bg-blue-500/10
+          px-5
+          py-2
+          text-sm
+          font-medium
+          text-blue-300
+        "
+      >
+        LATEST ARTICLES
+      </span>
+
+      <h2
+        className="
+          mt-6
+          text-4xl
+          font-bold
+          md:text-6xl
+        "
+      >
+        Helpful Car Care Guides
+      </h2>
+
+      <p
+        className="
+          mx-auto
+          mt-6
+          max-w-3xl
+          text-zinc-400
+        "
+      >
+        Learn expert maintenance tips,
+        repair advice and helpful
+        guides from our experienced
+        mobile mechanics.
+      </p>
+
+    </div>
+
+    {/* BLOG SLIDER HERE */}
+
+
+
+
+
+
+
+
+    <div className="mt-16">
+  <LatestBlogsCarousel
+    blogs={JSON.parse(
+      JSON.stringify(latestBlogs)
+    )}
+  />
+</div>
+<div className="mt-16 text-center">
+
+  <Link
+    href="/blogs"
+    className="
+      inline-flex
+      items-center
+      gap-3
+      rounded-2xl
+      bg-blue-600
+      px-8
+      py-4
+      font-semibold
+      text-white
+      transition-all
+      duration-300
+      hover:bg-blue-500
+    "
+  >
+    View All Articles
+
+    <ArrowRight size={18} />
+
+  </Link>
+
+</div>
+    
+
+  </div>
+</section>
+
             {/* Local CTA */}
 
       <section

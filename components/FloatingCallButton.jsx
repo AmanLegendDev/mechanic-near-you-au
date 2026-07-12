@@ -5,6 +5,20 @@ import { Phone } from "lucide-react"
 export default function FloatingCallButton() {
   const pathname = usePathname();
 
+  const hiddenRoutes = [
+  "/admin",
+  "/review-booking",
+  "/booking-success",
+];
+
+if (
+  hiddenRoutes.some((route) =>
+    pathname.startsWith(route)
+  )
+) {
+  return null;
+}
+
     if (pathname.startsWith("/admin")) {
     return null;
   }

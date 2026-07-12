@@ -4,6 +4,7 @@ import {
   formatMelbourneDate,
   formatMelbourneDateTime,
 } from "@/app/lib/timezone";
+import LatestBlogsCarousel from "@/components/LatestBlogsCarousel";
 
 export default function LatestBlogs({
  blogs,
@@ -91,108 +92,11 @@ export default function LatestBlogs({
 
         {/* Cards */}
 
-        <div
-          className="
-            mt-16
-            grid
-            gap-8
-            lg:grid-cols-2
-          "
-        >
-
-          {blogs.map(
-            (blog) => (
-
-              <Link
-                key={blog._id}
-                href={`/blogs/${blog.slug}`}
-                className="
-                  group
-                  overflow-hidden
-                  rounded-[32px]
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  transition-all
-                  duration-300
-                  hover:border-blue-500/30
-                  hover:-translate-y-1
-                "
-              >
-
-                <div className="overflow-hidden relative h-72">
-  <Image
-    src={blog.featuredImage}
-    alt={blog.title}
-    fill
-    sizes="(max-width:768px) 100vw, 50vw"
-    className="
-      object-cover
-      transition-all
-      duration-500
-      group-hover:scale-105
-    "
+       <div className="mt-16">
+  <LatestBlogsCarousel
+    blogs={blogs}
   />
 </div>
-                <div
-                  className="
-                    p-8
-                  "
-                >
-
-                  <p
-                    className="
-                      text-sm
-                      text-blue-400
-                    "
-                  >
-                    {formatMelbourneDate(blog.createdAt)}
-                  </p>
-
-                  <h3
-                    className="
-                      mt-4
-                      line-clamp-2
-                      text-2xl
-                      font-bold
-                      text-white
-                    "
-                  >
-                    {blog.title}
-                  </h3>
-
-                  <p
-                    className="
-                      mt-4
-                      line-clamp-3
-                      leading-7
-                      text-zinc-400
-                    "
-                  >
-                    {
-                      blog.shortDescription
-                    }
-                  </p>
-
-                  <div
-                    className="
-                      mt-6
-                      text-sm
-                      font-semibold
-                      text-blue-400
-                    "
-                  >
-                    Continue Reading →
-                  </div>
-
-                </div>
-
-              </Link>
-
-            )
-          )}
-
-        </div>
 
         {/* CTA */}
 
