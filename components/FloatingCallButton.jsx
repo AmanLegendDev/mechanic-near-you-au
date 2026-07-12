@@ -1,6 +1,13 @@
-import { Phone } from "lucide-react";
+"use client";
+import { usePathname } from "next/navigation";
+import { Phone } from "lucide-react"
 
 export default function FloatingCallButton() {
+  const pathname = usePathname();
+
+    if (pathname.startsWith("/admin")) {
+    return null;
+  }
   return (
     <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end">
 
