@@ -255,7 +255,7 @@ object-contain
 
   {/* Google Maps */}
   <a
-    href="https://maps.google.com/?q=19+Wollahra+Rise,+Wyndham+Vale+VIC+3024,+Australia"
+    href="https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw"
     target="_blank"
     rel="noopener noreferrer"
     className="flex gap-3 text-zinc-400 hover:text-primary transition cursor-pointer"
