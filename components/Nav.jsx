@@ -105,7 +105,7 @@ export default function Navbar() {
               
               {/* Desktop CTA */}
               <Link
-                href="tel:+61406396397"
+                href="/book-service"
                 className="
                   hidden
                   lg:flex
@@ -127,7 +127,7 @@ export default function Navbar() {
                 "
               >
                 <Phone size={18} />
-                CALL NOW
+                Book Now
               </Link>
 
               {/* Mobile CTA */}
