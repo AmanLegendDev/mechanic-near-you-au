@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   
   title: {
-    default: "Mobile Mechanic Melbourne | Mechanic Near You",
+    default: "Mobile Mechanic Wyndham Vale VIC 3024 | Same-Day Car Service & Repairs",
     template: "%s | Mechanic Near You",
   },
  
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  },
 
   description:
-    "Professional mobile mechanic services across Melbourne and Wyndham region. Car servicing, diagnostics, battery replacement, brake repairs, roadside assistance, logbook servicing and vehicle inspections at your location.",
+    "Need a mobile mechanic in Wyndham Vale? We come to your home, work or roadside for servicing, brakes, batteries and diagnostics. Same-day bookings, upfront pricing. Call 0406 396 397.",
 
   keywords: [
     "mobile mechanic Melbourne",
@@ -79,9 +79,7 @@ export const metadata: Metadata = {
     },
   },
 
-
   referrer: "origin-when-cross-origin",
-
 
   formatDetection: {
     email: false,
@@ -104,7 +102,6 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Mechanic Near You",
   },
-
 
   openGraph: {
     type: "website",

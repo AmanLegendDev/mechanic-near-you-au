@@ -91,7 +91,7 @@ export default function Navbar() {
                     text-white/80
                     transition-all
                     duration-300
-                    hover:text-white
+                    hover:text-blue-400
                   "
                 >
                   {item.name}
