@@ -8,10 +8,10 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export async function generateMetadata() {
   return {
-    title: "Automotive Blog Melbourne | Mechanic Near You",
+    title: "ACar Maintenance Tips & Guides | Mechanic Near You",
 
     description:
-      "Read expert automotive guides, car maintenance tips, repair advice and mobile mechanic insights across Melbourne and the Wyndham region.",
+      "Expert car maintenance tips, servicing guides and repair advice from Melbourne's mobile mechanics. Learn what to check before you book.",
 
     alternates: {
       canonical: "https://mechanicnearyou.com.au/blogs",

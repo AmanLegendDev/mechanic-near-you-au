@@ -3,7 +3,7 @@
 import { useState,useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X ,CalendarPlus } from "lucide-react";
 
 
 const navLinks = [
@@ -126,7 +126,7 @@ export default function Navbar() {
                   hover:shadow-[0_0_40px_rgba(37,99,235,0.5)]
                 "
               >
-                <Phone size={18} />
+                <CalendarPlus size={18} />
                 Book Now
               </Link>
 

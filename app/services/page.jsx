@@ -2,10 +2,10 @@ export const dynamic = "force-dynamic";
 
 
 export const metadata = {
-  title: "Mobile Mechanic Services Melbourne | Mechanic Near You",
+  title: "Mobile Car Repairs & Servicing Melbourne | Full Price List",
 
   description:
-    "Explore professional mobile mechanic services across Melbourne including car servicing, diagnostics, brake repairs, battery replacement, roadside assistance and more.",
+    " Browse mobile car repairs Melbourne wide — logbook service, brake repairs, battery replacement, diagnostics & more. Upfront pricing, mechanic comes to you.",
 
   alternates: {
     canonical: "https://mechanicnearyou.com.au/services",

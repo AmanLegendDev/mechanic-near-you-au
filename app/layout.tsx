@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import FloatingCallButton from "@/components/FloatingCallButton";
 import { spaceGrotesk, manrope } from "./fonts";
@@ -152,6 +153,7 @@ export default function RootLayout({
   <WebsiteSchema />
 {children}
   <FloatingCallButton />
+  <GoogleAnalytics gaId="G-S9RW7M6Z3K" />
       </body>
     </html>
   );

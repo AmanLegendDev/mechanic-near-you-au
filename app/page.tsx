@@ -3,10 +3,10 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mobile Mechanic Melbourne | Mechanic Near You",
+  title: "Mobile Mechanic Melbourne | Same-Day Car Repairs",
 
   description:
-    "Professional mobile mechanic services across Melbourne and the Wyndham region. Book trusted mobile mechanics for car servicing, diagnostics, battery replacement, brake repairs, roadside assistance and more.",
+    "Need a mobile mechanic near you in Melbourne? We come to your home or workplace across Wyndham Vale, Werribee, Tarneit & Point Cook. Same-day service.",
 
   alternates: {
     canonical: "https://mechanicnearyou.com.au",
