@@ -226,9 +226,9 @@ export default function ServiceAreas() {
       </div>
 
       <div>
-        <h4 className="font-medium text-white">
+        <h3 className="font-medium text-white">
           {area.name}
-        </h4>
+        </h3>
 
         <p className="text-xs text-zinc-500">
           View Location →
