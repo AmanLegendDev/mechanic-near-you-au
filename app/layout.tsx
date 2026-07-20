@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   
   title: {
     default: "Mobile Mechanic Wyndham Vale VIC 3024 | Same-Day Car Service & Repairs",
-    template: "%s | Mechanic Near You",
+    template: "%s",
   },
  
   verification: {
