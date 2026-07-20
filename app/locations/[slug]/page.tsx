@@ -46,18 +46,26 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${area.title} | Mechanic Near You`,
+    title:
+  area.seo?.metaTitle ??
+  `${area.title} | Mechanic Near You`,
 
-    description: area.description,
+description:
+  area.seo?.metaDescription ??
+  area.description,
 
     alternates: {
       canonical: `https://mechanicnearyou.com.au/locations/${area.slug}`,
     },
 
     openGraph: {
-      title: area.title,
+      title:
+  area.seo?.metaTitle ??
+  area.title,
 
-      description: area.description,
+description:
+  area.seo?.metaDescription ??
+  area.description,
 
       url: `https://mechanicnearyou.com.au/locations/${area.slug}`,
 
@@ -74,9 +82,13 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
 
-      title: area.title,
+      title:
+  area.seo?.metaTitle ??
+  area.title,
 
-      description: area.description,
+description:
+  area.seo?.metaDescription ??
+  area.description,
 
       images: [
         "https://mechanicnearyou.com.au/og-image.jpg",
@@ -126,11 +138,11 @@ const services = await Service.find({
 
   return (
     <>
-      <WebPageSchema
-        title={area.title}
-        description={area.description}
-        url={pageUrl}
-      />
+   <WebPageSchema
+  title={area.seo?.metaTitle || area.title || ""}
+  description={area.seo?.metaDescription || area.description || ""}
+  url={pageUrl}
+/>
 
       <BreadcrumbSchema
         items={[
@@ -230,7 +242,7 @@ const services = await Service.find({
                   md:text-7xl
                 "
               >
-                {area.title}
+                {area.hero?.title ?? area.title}
               </h1>
 
               <p
@@ -242,8 +254,11 @@ const services = await Service.find({
                   text-zinc-400
                 "
               >
-                {area.description}
+                {area.hero?.description ?? area.description}
               </p>
+
+
+              
 
               <div
                 className="
@@ -291,7 +306,9 @@ const services = await Service.find({
                 </a>
               </div>
             </div>
+            
           </div>
+          
         </section>
               {/* About Location */}
 
@@ -361,46 +378,31 @@ const services = await Service.find({
                   md:text-5xl
                 "
               >
-                Trusted Mobile Mechanic
-                Services in {area.name}
+                {area.whyChooseWorkshop?.heading ??
+  `Trusted Mobile Mechanic Services in ${area.name}`}
               </h2>
 
-              <p
-                className="
-                  mt-8
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Whether you're at home,
-                at work or stranded on
-                the roadside, our mobile
-                mechanics deliver
-                professional automotive
-                repairs directly to your
-                location throughout
-                {` ${area.name}`}.
-              </p>
-                            <p
-                className="
-                  mt-6
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                From routine servicing
-                and diagnostics to
-                emergency roadside
-                assistance and battery
-                replacement, our team
-                provides reliable
-                solutions designed to
-                get you safely back on
-                the road.
-              </p>
+             <div className="mt-8 space-y-6">
+  {area.introduction?.map((paragraph, index) => (
+    <p
+      key={index}
+      className="text-lg leading-relaxed text-zinc-400"
+    >
+      {paragraph}
+    </p>
+  ))}
+</div>
 
+<div className="mt-6 space-y-6">
+  {area.whyChooseWorkshop?.paragraphs?.map((paragraph, index) => (
+    <p
+      key={index}
+      className="text-lg leading-relaxed text-zinc-400"
+    >
+      {paragraph}
+    </p>
+  ))}
+</div>
             </div>
                         <div
               className="
@@ -501,6 +503,110 @@ const services = await Service.find({
         </div>
         </div>
       </section>
+
+
+      {/* Common Problems */}
+<section
+  className="
+    border-t
+    border-white/10
+    py-24
+  "
+>
+  <div
+    className="
+      mx-auto
+      max-w-7xl
+      px-6
+      lg:px-8
+    "
+  >
+    <div className="max-w-4xl">
+
+      <span
+        className="
+          inline-flex
+          rounded-full
+          border
+          border-blue-500/20
+          bg-blue-500/10
+          px-5
+          py-2
+          text-sm
+          font-medium
+          text-blue-300
+        "
+      >
+        COMMON PROBLEMS
+      </span>
+
+      <h2
+        className="
+          mt-6
+          text-4xl
+          font-bold
+          md:text-5xl
+        "
+      >
+        {area.commonProblems?.heading}
+      </h2>
+
+      <p
+        className="
+          mt-6
+          text-lg
+          leading-relaxed
+          text-zinc-400
+        "
+      >
+        {area.commonProblems?.intro}
+      </p>
+
+
+      <div className="mt-10 space-y-4">
+
+  {area.commonProblems?.items?.map((problem, index) => (
+    <div
+      key={index}
+      className="
+        flex
+        items-start
+        gap-4
+        rounded-2xl
+        border
+        border-white/10
+        bg-white/[0.03]
+        p-5
+      "
+    >
+      <div className="mt-1 h-2 w-2 rounded-full bg-blue-500" />
+
+      <p className="leading-relaxed text-zinc-300">
+        {problem}
+      </p>
+
+    </div>
+  ))}
+
+</div>
+
+<p
+  className="
+    mt-10
+    text-lg
+    leading-relaxed
+    text-zinc-400
+  "
+>
+  {area.commonProblems?.footer}
+</p>
+
+    </div>
+
+  </div>
+</section>
+
+
             {/* Services Available */}
 
       <section
@@ -537,37 +643,76 @@ const services = await Service.find({
               OUR SERVICES
             </span>
 
-            <h2
-              className="
-                mt-6
-                text-4xl
-                font-bold
-                md:text-6xl
-              "
-            >
-              Services Available
-              in {area.name}
-            </h2>
+           <h2
+  className="
+    mt-6
+    text-4xl
+    font-bold
+    md:text-6xl
+  "
+>
+  {area.services?.heading}
+</h2>
 
-            <p
-              className="
-                mx-auto
-                mt-6
-                max-w-3xl
-                text-zinc-400
-              "
-            >
-              Our experienced mobile mechanics
-              provide a complete range of
-              automotive services throughout
-              {` ${area.name}`} and nearby areas.
-            </p>
+           <p
+  className="
+    mx-auto
+    mt-6
+    max-w-3xl
+    text-zinc-400
+  "
+>
+  {area.services?.intro}
+</p>
 
           </div>
                     <div className="mt-16">
   <FeaturedServicesCarousel
     services={JSON.parse(JSON.stringify(services))}
   />
+</div>
+
+<div className="mt-16">
+
+  <div className="grid gap-4 md:grid-cols-2">
+
+    {area.services?.items?.map((service, index) => (
+      <div
+        key={index}
+        className="
+          flex
+          items-center
+          gap-3
+          rounded-2xl
+          border
+          border-white/10
+          bg-white/[0.03]
+          p-5
+        "
+      >
+        <div className="h-2 w-2 rounded-full bg-blue-500" />
+
+        <span className="text-zinc-300">
+          {service}
+        </span>
+
+      </div>
+    ))}
+
+  </div>
+
+  <p
+    className="
+      mx-auto
+      mt-10
+      max-w-3xl
+      text-center
+      text-zinc-400
+    "
+  >
+    {area.services?.footer}
+  </p>
+
 </div>
 
           <div className="mt-16 text-center">
@@ -600,6 +745,104 @@ const services = await Service.find({
         </div>
 
       </section>
+
+      {/* Nearby Areas */}
+
+<section
+  className="
+    border-t
+    border-white/10
+    py-24
+  "
+>
+  <div
+    className="
+      mx-auto
+      max-w-7xl
+      px-6
+      lg:px-8
+    "
+  >
+
+    <div className="text-center">
+
+      <span
+        className="
+          inline-flex
+          rounded-full
+          border
+          border-blue-500/20
+          bg-blue-500/10
+          px-5
+          py-2
+          text-sm
+          font-medium
+          text-blue-300
+        "
+      >
+        NEARBY AREAS
+      </span>
+
+      <h2
+        className="
+          mt-6
+          text-4xl
+          font-bold
+          md:text-5xl
+        "
+      >
+        {area.nearbyAreas?.heading}
+      </h2>
+
+      <p
+        className="
+          mx-auto
+          mt-6
+          max-w-3xl
+          text-zinc-400
+        "
+      >
+        {area.nearbyAreas?.intro}
+      </p>
+
+    </div>
+
+    <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+      {area.nearbyAreas?.areas?.map((location, index) => (
+        <div
+          key={index}
+          className="
+            rounded-2xl
+            border
+            border-white/10
+            bg-white/[0.03]
+            p-5
+            text-center
+            font-medium
+            text-white
+          "
+        >
+          {location}
+        </div>
+      ))}
+
+    </div>
+
+    <p
+      className="
+        mx-auto
+        mt-10
+        max-w-3xl
+        text-center
+        text-zinc-400
+      "
+    >
+      {area.nearbyAreas?.footer}
+    </p>
+
+  </div>
+</section>
 
       <section
   className="
@@ -710,6 +953,85 @@ const services = await Service.find({
   </div>
 </section>
 
+{/* FAQ */}
+
+<section
+  className="
+    border-t
+    border-white/10
+    py-24
+  "
+>
+  <div
+    className="
+      mx-auto
+      max-w-5xl
+      px-6
+      lg:px-8
+    "
+  >
+
+    <div className="text-center">
+
+      <span
+        className="
+          inline-flex
+          rounded-full
+          border
+          border-blue-500/20
+          bg-blue-500/10
+          px-5
+          py-2
+          text-sm
+          font-medium
+          text-blue-300
+        "
+      >
+        FAQ
+      </span>
+
+      <h2
+        className="
+          mt-6
+          text-4xl
+          font-bold
+          md:text-5xl
+        "
+      >
+        Frequently Asked Questions - {area.name}
+      </h2>
+
+    </div>
+
+    <div className="mt-16 space-y-6">
+
+     {area.faq?.map((item, index) => (
+        <div
+          key={index}
+          className="
+            rounded-2xl
+            border
+            border-white/10
+            bg-white/[0.03]
+            p-6
+          "
+        >
+          <h3 className="text-xl font-semibold text-white">
+            Q. {item.question}
+          </h3>
+
+          <p className="mt-4 leading-relaxed text-zinc-400">
+            {item.answer}
+          </p>
+
+        </div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
             {/* Local CTA */}
 
       <section
@@ -759,37 +1081,28 @@ const services = await Service.find({
                 BOOK TODAY
               </span>
 
-              <h2
-                className="
-                  mt-6
-                  text-4xl
-                  font-bold
-                  md:text-6xl
-                "
-              >
-                Need a Mobile Mechanic
-                in {area.name}?
-              </h2>
+            <h2
+  className="
+    mt-6
+    text-4xl
+    font-bold
+    md:text-6xl
+  "
+>
+  {area.cta?.heading}
+</h2>
 
-              <p
-                className="
-                  mt-8
-                  max-w-2xl
-                  text-lg
-                  leading-relaxed
-                  text-zinc-300
-                "
-              >
-                Whether your vehicle
-                needs servicing,
-                diagnostics,
-                roadside assistance
-                or emergency repairs,
-                our experienced
-                mechanics are ready
-                to help across
-                {` ${area.name}`}.
-              </p>
+             <p
+  className="
+    mt-8
+    max-w-2xl
+    text-lg
+    leading-relaxed
+    text-zinc-300
+  "
+>
+  {area.cta?.description}
+</p>
 
               <div
                 className="
