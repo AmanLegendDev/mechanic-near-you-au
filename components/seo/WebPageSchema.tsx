@@ -42,9 +42,7 @@ export default function WebPageSchema({
       url: "https://mechanicnearyou.com.au/og-image.jpg",
     },
 
-    breadcrumb: {
-      "@id": `${url}#breadcrumb`,
-    },
+   
 
     dateModified: new Date().toISOString(),
   };
