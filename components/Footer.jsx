@@ -73,6 +73,7 @@ return ( <footer
           alt="Mechanic Near You"
           width={240}
           height={240}
+          loading="lazy"
           className="
 h-24
 w-auto
@@ -157,9 +158,7 @@ object-contain
             Blogs
           </Link>
 
-           <Link href="/locations" className="text-zinc-400 hover:text-blue-400">
-            Locations
-          </Link>
+          
 
           <Link href="/book-service" className="text-zinc-400 hover:text-blue-400">
             Book Service

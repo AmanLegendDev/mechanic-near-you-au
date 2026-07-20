@@ -65,7 +65,7 @@ export default function Navbar() {
                 alt="Mechanic Near You"
                 width={240}
                 height={240}
-                priority
+                
               className="
   h-24
   w-auto
@@ -105,8 +105,10 @@ export default function Navbar() {
               
               {/* Desktop CTA */}
               <Link
+              aria-label="Book Mobile Mechanic"
                 href="/book-service"
                 className="
+                 
                   hidden
                   lg:flex
                   items-center
@@ -132,11 +134,13 @@ export default function Navbar() {
 
               {/* Mobile CTA */}
              <Link
+             aria-label="Call Mechanic Near You"
  href="tel:+61406396397"
   className="
     flex
     lg:hidden
     items-center
+    
     justify-center
     rounded-full
     bg-blue-600
@@ -277,6 +281,7 @@ lg:hidden
                 {/* CTA Buttons */}
 <div className="mt-8 flex flex-col gap-4">
   <Link
+  aria-label="Book Mobile Mechanic"
     href="/book-service"
     onClick={() => setIsOpen(false)}
     className="
@@ -298,6 +303,7 @@ lg:hidden
   </Link>
 
   <Link
+  aria-label="Call Mechanic Near You"
     href="tel:+61406396397"
     className="
       flex

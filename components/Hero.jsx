@@ -13,15 +13,16 @@ export default function Hero() {
     <>
       <Nav />
 
-      <section id="home" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
+      <section id="home" fetchPriority="high" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
         {/* Background */}
-        <Image
+ <Image
   src="/hero-bg.jpg"
-alt="Mobile Mechanic Service"
+  alt="Mobile Mechanic Melbourne"
   fill
   priority
-  quality={75}
+  quality={70}
   sizes="100vw"
+  fetchPriority="high"
   className="object-cover"
 />
 
@@ -111,6 +112,7 @@ alt="Mobile Mechanic Service"
               className="mt-5 flex flex-col gap-3 sm:flex-row"
             >
               <Link
+              aria-label="Book Mobile Mechanic"
                 href="/book-service"
                 className="
                   inline-flex
@@ -134,6 +136,7 @@ alt="Mobile Mechanic Service"
               </Link>
 
               <Link
+              aria-label="Call Mechanic Near You"
                 href="tel:+61406396397"
                 className="
                   inline-flex
