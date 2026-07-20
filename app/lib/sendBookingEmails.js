@@ -1,6 +1,7 @@
 import { getTransporter } from "./nodemailer";
 
 import {
+   bookingAcceptedTemplate,
   adminBookingTemplate,
   bookingCompletedTemplate,
   bookingCancelledTemplate,
@@ -58,6 +59,27 @@ export async function sendBookingCancelledEmail(booking) {
   } catch (error) {
     console.error(
       "Cancelled Email Error:",
+      error
+    );
+  }
+}
+
+export async function sendBookingAcceptedEmail(booking) {
+  try {
+    if (!booking.email) return;
+
+    const transporter = getTransporter();
+
+    await transporter.sendMail({
+      from: `"Mechanic Near You" <${process.env.SMTP_USER}>`,
+      to: booking.email,
+      subject: "🎉 Your Booking Has Been Accepted",
+      html: bookingAcceptedTemplate(booking),
+    });
+
+  } catch (error) {
+    console.error(
+      "Accepted Email Error:",
       error
     );
   }

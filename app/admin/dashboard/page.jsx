@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
     CalendarX2,
     BookOpen,
   PenSquare,
+  BadgeCheck,
   } from "lucide-react";
 
   export default function DashboardPage() {
@@ -26,6 +27,7 @@ import { useEffect, useState } from "react";
     totalServices: 0,
      totalBlogs: 0,
     blockedDates: 0,
+    bookedBookings: 0,
   });
 
   useEffect(() => {
@@ -115,6 +117,56 @@ const fetchStats =
               </p>
             </div>
           </Link>
+
+
+
+          <Link
+  href="/admin/bookings/booked"
+  className="
+    relative overflow-hidden
+    rounded-3xl
+    border border-white/10
+    bg-[#0b0b0b]
+    p-6
+    transition-all
+    duration-300
+    hover:border-blue-500/30
+    hover:-translate-y-1
+  "
+>
+  <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-blue-500/10 blur-[80px]" />
+
+  <div className="relative">
+
+    <div className="flex items-center justify-between">
+
+      <div className="rounded-2xl bg-blue-500/10 p-3">
+        <BadgeCheck
+          size={28}
+          className="text-blue-400"
+        />
+      </div>
+
+      <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-300">
+        Booked
+      </span>
+
+    </div>
+
+    <h2 className="mt-6 text-lg font-medium text-zinc-400">
+      Booked Bookings
+    </h2>
+
+    <p className="mt-2 text-5xl font-bold text-white">
+      {stats.bookedBookings}
+    </p>
+
+    <p className="mt-2 text-sm text-zinc-500">
+      Confirmed customer bookings
+    </p>
+
+  </div>
+</Link>
 
           {/* Completed */}
           <Link

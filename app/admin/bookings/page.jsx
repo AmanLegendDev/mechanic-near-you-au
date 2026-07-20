@@ -98,6 +98,12 @@ export default function AllBookingsPage() {
         "pending"
     ).length;
 
+    const bookedBookings =
+  bookings.filter(
+    (booking) =>
+      booking.status === "booked"
+  ).length;
+
   const completedBookings =
     bookings.filter(
       (booking) =>
@@ -229,7 +235,7 @@ export default function AllBookingsPage() {
           grid
           gap-6
           md:grid-cols-2
-          xl:grid-cols-4
+          xl:grid-cols-5
         "
       >
 
@@ -306,6 +312,29 @@ export default function AllBookingsPage() {
             {pendingBookings}
           </h2>
         </div>
+
+        <div
+  className="
+    rounded-3xl
+    border
+    border-blue-500/20
+    bg-[#0b0b0b]
+    p-6
+  "
+>
+  <ClipboardList
+    className="text-blue-400"
+    size={30}
+  />
+
+  <p className="mt-4 text-zinc-400">
+    Booked
+  </p>
+
+  <h2 className="mt-2 text-4xl font-bold text-white">
+    {bookedBookings}
+  </h2>
+</div>
 
         <div
           className="
@@ -413,11 +442,12 @@ export default function AllBookingsPage() {
             "
           >
             {[
-              "all",
-              "pending",
-              "completed",
-              "cancelled",
-            ].map(
+  "all",
+  "pending",
+  "booked",
+  "completed",
+  "cancelled",
+].map(
               (filter) => (
                 <button
                   key={filter}
@@ -607,13 +637,13 @@ export default function AllBookingsPage() {
                         text-xs
                         font-medium
                         ${
-                          booking.status ===
-                          "pending"
-                            ? "bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"
-                            : booking.status ===
-                              "completed"
-                            ? "bg-green-500/10 text-green-300 border border-green-500/20"
-                            : "bg-red-500/10 text-red-300 border border-red-500/20"
+                         booking.status === "pending"
+  ? "bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"
+  : booking.status === "booked"
+  ? "bg-blue-500/10 text-blue-300 border border-blue-500/20"
+  : booking.status === "completed"
+  ? "bg-green-500/10 text-green-300 border border-green-500/20"
+  : "bg-red-500/10 text-red-300 border border-red-500/20"
                         }
                       `}
                     >
@@ -861,13 +891,13 @@ export default function AllBookingsPage() {
                   text-sm
                   font-medium
                   ${
-                    selectedBooking.status ===
-                    "pending"
-                      ? "bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"
-                      : selectedBooking.status ===
-                        "completed"
-                      ? "bg-green-500/10 text-green-300 border border-green-500/20"
-                      : "bg-red-500/10 text-red-300 border border-red-500/20"
+                    selectedBooking.status === "pending"
+  ? "bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"
+  : selectedBooking.status === "booked"
+  ? "bg-blue-500/10 text-blue-300 border border-blue-500/20"
+  : selectedBooking.status === "completed"
+  ? "bg-green-500/10 text-green-300 border border-green-500/20"
+  : "bg-red-500/10 text-red-300 border border-red-500/20"
                   }
                 `}
               >

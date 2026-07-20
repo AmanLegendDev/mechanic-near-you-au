@@ -364,50 +364,29 @@ export default function PendingBookingsPage() {
                       View
                     </button>
 
-                    <button
-  onClick={() =>
-    setActionModal({
-      bookingId:
-        booking._id,
-      status:
-        "completed",
-      title:
-        "Complete Booking?",
-      description:
-        "This booking will be moved to completed bookings.",
-    })
-  }
-  className="
-    rounded-2xl
-    bg-green-600
-    px-4
-    text-white
-  "
->
-  ✓
-</button>
+           
 
-                   <button
+                <button
   onClick={() =>
     setActionModal({
-      bookingId:
-        booking._id,
-      status:
-        "cancelled",
-      title:
-        "Cancel Booking?",
+      bookingId: booking._id,
+      status: "booked",
+      title: "Accept Booking?",
       description:
-        "This booking will be moved to cancelled bookings.",
+        "This booking will be moved to booked bookings.",
     })
   }
   className="
     rounded-2xl
-    bg-red-600
-    px-4
+    bg-blue-600
+    px-5
     text-white
+    font-medium
+    hover:bg-blue-700
+    transition-all
   "
 >
-  ✕
+  Accept
 </button>
                   </div>
                 </div>
@@ -1087,10 +1066,11 @@ src={selectedBooking.video}
             transition-all
 
             ${
-              actionModal.status ===
-              "completed"
-                ? "bg-green-600 hover:bg-green-700"
-                : "bg-red-600 hover:bg-red-700"
+             actionModal.status === "booked"
+  ? "bg-blue-600 hover:bg-blue-700"
+  : actionModal.status === "completed"
+  ? "bg-green-600 hover:bg-green-700"
+  : "bg-red-600 hover:bg-red-700"
             }
           `}
         >

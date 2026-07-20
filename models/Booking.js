@@ -64,15 +64,16 @@ video: {
     postcode: String,
     state: String,
 
-    status: {
-      type: String,
-      enum: [
-        "pending",
-        "completed",
-        "cancelled",
-      ],
-      default: "pending",
-    },
+ status: {
+  type: String,
+  enum: [
+    "pending",
+    "booked",
+    "completed",
+    "cancelled",
+  ],
+  default: "pending",
+},
 
     locationOnCall: {
   type: Boolean,

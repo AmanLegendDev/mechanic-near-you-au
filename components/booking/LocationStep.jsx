@@ -83,40 +83,13 @@ return ( <div className="space-y-8">
 
   {/* Discuss On Call */}
 
-  <button
-    type="button"
-   onClick={() => {
-  const newValue = !discussOnCall;
 
-  setDiscussOnCall(newValue);
-
-  setFormData({
-    ...formData,
-    locationOnCall: newValue,
-  });
-}}
-    className={`w-full rounded-2xl border p-4 text-left transition
-    ${
-      discussOnCall
-        ? "border-blue-500 bg-blue-500/10"
-        : "border-white/10 bg-white/5"
-    }`}
-  >
-    <div className="font-medium">
-      Discuss Location On Call
-    </div>
-
-    <p className="mt-1 text-sm text-slate-400">
-      Our team will contact you after
-      booking confirmation.
-    </p>
-  </button>
 
   {!discussOnCall && (
     <>
       <input
         type="text"
-        placeholder="Address (Optional)"
+        placeholder="Address"
         value={formData.address}
         onChange={(e) =>
           setFormData({
@@ -126,37 +99,71 @@ return ( <div className="space-y-8">
               e.target.value,
           })
         }
-        className="w-full rounded-2xl border border-white/10 bg-[#111827] px-4 py-4 outline-none focus:border-blue-500"
-      />
+className={`w-full rounded-2xl border bg-[#111827] px-4 py-4 outline-none
+${
+  errors?.address
+    ? "border-red-500"
+    : "border-white/10 focus:border-blue-500"
+}`}      />
+
+      {errors?.address && (
+  <p className="mt-2 text-sm font-medium text-red-400">
+    {errors.address}
+  </p>
+)}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <input
-          type="text"
-          placeholder="Suburb"
-          value={formData.suburb}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              suburb:
-                e.target.value,
-            })
-          }
-          className="rounded-2xl border border-white/10 bg-[#111827] px-4 py-4 outline-none focus:border-blue-500"
-        />
+  <div>
+  <input
+    type="text"
+    placeholder="Suburb"
+    value={formData.suburb}
+    onChange={(e) =>
+      setFormData({
+        ...formData,
+        suburb: e.target.value,
+      })
+    }
+    className={`w-full rounded-2xl border bg-[#111827] px-4 py-4 outline-none
+${
+  errors?.suburb
+    ? "border-red-500"
+    : "border-white/10 focus:border-blue-500"
+}`}
+  />
 
-        <input
-          type="text"
-          placeholder="Postcode"
-          value={formData.postcode}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              postcode:
-                e.target.value,
-            })
-          }
-          className="rounded-2xl border border-white/10 bg-[#111827] px-4 py-4 outline-none focus:border-blue-500"
-        />
+  {errors?.suburb && (
+    <p className="mt-2 text-sm font-medium text-red-400">
+      {errors.suburb}
+    </p>
+  )}
+</div>
+
+<div>
+  <input
+    type="text"
+    placeholder="Postcode"
+    value={formData.postcode}
+    onChange={(e) =>
+      setFormData({
+        ...formData,
+        postcode: e.target.value,
+      })
+    }
+    className={`w-full rounded-2xl border bg-[#111827] px-4 py-4 outline-none
+${
+  errors?.postcode
+    ? "border-red-500"
+    : "border-white/10 focus:border-blue-500"
+}`}
+  />
+
+  {errors?.postcode && (
+    <p className="mt-2 text-sm font-medium text-red-400">
+      {errors.postcode}
+    </p>
+  )}
+</div>
       </div>
 
       <select
@@ -168,8 +175,12 @@ return ( <div className="space-y-8">
               e.target.value,
           })
         }
-        className="bg-black w-full rounded-2xl border border-white/10 px-4 py-4 outline-none focus:border-blue-500"
-      >
+className={`bg-black w-full rounded-2xl border px-4 py-4 outline-none
+${
+  errors?.state
+    ? "border-red-500"
+    : "border-white/10 focus:border-blue-500"
+}`}      >
        <option value="">
   Select Service Area
 </option>
@@ -185,6 +196,11 @@ return ( <div className="space-y-8">
 
 
       </select>
+      {errors?.state && (
+  <p className="mt-2 text-sm font-medium text-red-400">
+    {errors.state}
+  </p>
+)}
     </>
   )}
 

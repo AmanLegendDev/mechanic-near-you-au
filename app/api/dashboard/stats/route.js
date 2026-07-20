@@ -23,6 +23,11 @@ export async function GET() {
         status: "completed",
       });
 
+      const bookedBookings =
+  await Booking.countDocuments({
+    status: "booked",
+  });
+
     const cancelledBookings =
       await Booking.countDocuments({
         status: "cancelled",
@@ -44,7 +49,8 @@ export async function GET() {
       totalBookings,
       totalServices,
       totalBlogs,
-      blockedDates
+      blockedDates,
+        bookedBookings,
     });
 
   } catch (error) {

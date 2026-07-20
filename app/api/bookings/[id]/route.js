@@ -5,6 +5,7 @@ import Booking from "@/models/Booking";
 import {
   sendBookingCompletedEmail,
   sendBookingCancelledEmail,
+  sendBookingAcceptedEmail
 } from "@/app/lib/sendBookingEmails";
 
 export async function PATCH(req, context) {
@@ -74,16 +75,34 @@ if (!existingBooking) {
 }
 
     const booking =
-      await Booking.findByIdAndUpdate(
-        id,
-        updateData,
-        {
-          new: true,
-          runValidators: true,
-        }
-      );
+  await Booking.findByIdAndUpdate(
+    id,
+    updateData,
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
 
-      if (
+if (!booking) {
+  return NextResponse.json(
+    {
+      error: "Booking not found",
+    },
+    {
+      status: 404,
+    }
+  );
+}
+
+if (
+  existingBooking.status !== "booked" &&
+  booking.status === "booked"
+) {
+  await sendBookingAcceptedEmail(booking);
+}
+
+if (
   existingBooking.status !== "completed" &&
   booking.status === "completed"
 ) {
@@ -97,17 +116,6 @@ if (
   await sendBookingCancelledEmail(booking);
 }
 
-    if (!booking) {
-      return NextResponse.json(
-        {
-          error:
-            "Booking not found",
-        },
-        {
-          status: 404,
-        }
-      );
-    }
 
     return NextResponse.json({
       success: true,

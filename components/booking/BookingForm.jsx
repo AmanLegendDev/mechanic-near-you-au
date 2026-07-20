@@ -291,6 +291,27 @@ const validateLocationStep = () => {
 
   const newErrors = {};
 
+
+  if (!formData.address.trim()) {
+  newErrors.address =
+    "Address is required";
+}
+
+if (!formData.suburb.trim()) {
+  newErrors.suburb =
+    "Suburb is required";
+}
+
+if (!formData.postcode.trim()) {
+  newErrors.postcode =
+    "Postcode is required";
+}
+
+if (!formData.state) {
+  newErrors.state =
+    "Please select a service area";
+}
+
   if (!formData.preferredDate) {
     newErrors.preferredDate =
       "Please select a date";
