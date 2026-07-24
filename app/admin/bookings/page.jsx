@@ -827,6 +827,41 @@ export default function AllBookingsPage() {
                   </button>
 
                 </div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+  <a
+    href={`tel:${booking.phone}`}
+    onClick={(e) => e.stopPropagation()}
+    className="
+      flex items-center justify-center
+      rounded-2xl
+      bg-green-600
+      py-3
+      font-medium
+      text-white
+      hover:bg-green-700
+      transition-all
+    "
+  >
+    📞 Call
+  </a>
+
+  <a
+    href={`sms:${booking.phone}`}
+    onClick={(e) => e.stopPropagation()}
+    className="
+      flex items-center justify-center
+      rounded-2xl
+      bg-blue-600
+      py-3
+      font-medium
+      text-white
+      hover:bg-blue-700
+      transition-all
+    "
+  >
+    💬 Message
+  </a>
+</div>
               </div>
             )
           )}
