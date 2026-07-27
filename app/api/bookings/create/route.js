@@ -1,16 +1,47 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/db";
 import Counter from "@/models/Counter";
+import { getMelbourneTomorrow } from "@/app/lib/timezone";
 
 import Booking from "@/models/Booking";
 import Service from "@/models/Service";
 import BlockedDate from "@/models/BlockedDate";
+import BlockedTimeSlot from "@/models/BlockedTimeSlot";
 import { sendBookingEmails } from "@/app/lib/sendBookingEmails";
 export async function POST(req) {
   try {
     await connectDB();
 
     const body = await req.json();
+
+    
+const tomorrow = getMelbourneTomorrow();
+
+if (
+  !body.preferredDate ||
+  body.preferredDate < tomorrow
+) {
+  return NextResponse.json(
+    {
+      error:
+        "Please select tomorrow or a future date.",
+    },
+    {
+      status: 400,
+    }
+  );
+}
+
+if (!body.preferredTime) {
+  return NextResponse.json(
+    {
+      error: "Please select a preferred time.",
+    },
+    {
+      status: 400,
+    }
+  );
+}
 
       if (!body.serviceId) {
   return NextResponse.json(
@@ -77,13 +108,31 @@ if (blockedDate) {
     }
   );
 }
+
+const blockedSlot =
+  await BlockedTimeSlot.findOne({
+    date: body.preferredDate,
+    slot: body.preferredTime,
+  });
+
+if (blockedSlot) {
+  return NextResponse.json(
+    {
+      error:
+        "This time slot has been blocked by the administrator.",
+    },
+    {
+      status: 400,
+    }
+  );
+}
 const existingBooking =
   await Booking.findOne({
     preferredDate: body.preferredDate,
     preferredTime: body.preferredTime,
     status: {
-      $ne: "cancelled",
-    },
+  $nin: ["cancelled"],
+},
   });
 
 if (existingBooking) {

@@ -1,17 +1,20 @@
 "use client";
+import { DayPicker } from "react-day-picker";
+import { format } from "date-fns";
 import { serviceAreas } from "@/data/serviceAreas";
 import { useState,useEffect } from "react";
 import {
   getMelbourneTomorrow
 } from "@/app/lib/timezone";
 export default function LocationStep({
-  formData,
+   formData,
   setFormData,
   nextStep,
   prevStep,
   reviewBooking,
   errors,
   blockedDates,
+  blockedTimeSlots,
   bookedSlots,
 }) {
 const [discussOnCall, setDiscussOnCall] =
@@ -19,6 +22,20 @@ useState(
   formData.locationOnCall || false
 );
 
+
+const tomorrow = new Date(getMelbourneTomorrow());
+
+const blockedDays = blockedDates.map((item) => {
+  const [year, month, day] = item.date
+    .split("T")[0]
+    .split("-");
+
+  return new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
+});
 
 const isBlockedDate =
   blockedDates.some(
@@ -34,28 +51,41 @@ const isBlockedDate =
       booking.preferredTime === formData.preferredTime
   );
 
+  const isAdminBlockedSlot =
+  blockedTimeSlots.some(
+    (item) =>
+      item.date === formData.preferredDate &&
+      item.slot === formData.preferredTime
+  );
+
 
   useEffect(() => {
   if (!formData.preferredDate || !formData.preferredTime) {
     return;
   }
-
-  const slotBooked = bookedSlots.some(
+const slotUnavailable =
+  bookedSlots.some(
     (booking) =>
       booking.preferredDate === formData.preferredDate &&
       booking.preferredTime === formData.preferredTime
+  ) ||
+  blockedTimeSlots.some(
+    (item) =>
+      item.date === formData.preferredDate &&
+      item.slot === formData.preferredTime
   );
 
-  if (slotBooked) {
-    setFormData((prev) => ({
-      ...prev,
-      preferredTime: "",
-    }));
-  }
+if (slotUnavailable) {
+  setFormData((prev) => ({
+    ...prev,
+    preferredTime: "",
+  }));
+}
 }, [
   formData.preferredDate,
   formData.preferredTime,
   bookedSlots,
+  blockedTimeSlots,
 ]);
 
 
@@ -221,25 +251,36 @@ ${
       <label className="mb-3 block text-sm font-medium text-slate-300">
         Preferred Date
       </label>
+<div className="rounded-2xl border border-white/10 bg-[#111827] p-4">
+  <DayPicker
+  mode="single"
+  selected={
+    formData.preferredDate
+      ? new Date(`${formData.preferredDate}T00:00:00`)
+      : undefined
+  }
+  onSelect={(date) => {
+    if (!date) return;
 
-      <input
-        type="date"
-        value={formData.preferredDate}
-      min={getMelbourneTomorrow()}
-        onChange={(e) =>
-          setFormData({
-            ...formData,
-            preferredDate:
-              e.target.value,
-          })
-        }
-         className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white outline-none
-  ${
-    errors?.preferredDate
-      ? "border-red-500"
-      : "border-white/10 focus:border-blue-500"
-  }`}
-      />
+    setFormData({
+      ...formData,
+      preferredDate: format(date, "yyyy-MM-dd"),
+    });
+  }}
+  disabled={[
+    {
+      before: tomorrow,
+    },
+    ...blockedDays,
+  ]}
+  modifiers={{
+    blocked: blockedDays,
+  }}
+  modifiersClassNames={{
+    blocked: "blocked-day",
+  }}
+/>
+</div>
 
       {
   isBlockedDate && (
@@ -294,23 +335,51 @@ ${
   <option
     key={slot}
     value={slot}
-    disabled={bookedSlots.some(
-      (booking) =>
-        booking.preferredDate === formData.preferredDate &&
-        booking.preferredTime === slot
-    )}
+   disabled={
+  bookedSlots.some(
+    (booking) =>
+      booking.preferredDate === formData.preferredDate &&
+      booking.preferredTime === slot
+  ) ||
+  blockedTimeSlots.some(
+    (item) =>
+      item.date === formData.preferredDate &&
+      item.slot === slot
+  )
+}
   >
-    {slot}
-    {bookedSlots.some(
-      (booking) =>
-        booking.preferredDate === formData.preferredDate &&
-        booking.preferredTime === slot
-    )
-      ? " (Booked)"
-      : ""}
+  {slot}
+{
+  blockedTimeSlots.some(
+    (item) =>
+      item.date === formData.preferredDate &&
+      item.slot === slot
+  )
+    ? " (Blocked by Admin)"
+    : bookedSlots.some(
+        (booking) =>
+          booking.preferredDate === formData.preferredDate &&
+          booking.preferredTime === slot
+      )
+    ? " (Booked)"
+    : ""
+}
   </option>
 ))}
       </select>
+      {formData.preferredDate &&
+  blockedTimeSlots
+    .filter(
+      (item) => item.date === formData.preferredDate
+    )
+    .map((item) => (
+      <p
+        key={item._id}
+        className="mt-2 text-sm text-yellow-400"
+      >
+        • {item.slot} — Blocked by Admin
+      </p>
+    ))}
       {errors?.preferredTime && (
   <p className="mt-2 text-sm font-medium text-red-400">
     {errors.preferredTime}
@@ -320,6 +389,13 @@ ${
 {isBookedSlot && (
   <p className="mt-2 text-sm font-medium text-red-400">
     This time slot is already booked. Please choose another available time.
+  </p>
+)}
+
+{isAdminBlockedSlot && (
+  <p className="mt-2 text-sm font-medium text-yellow-400">
+    This time slot has been blocked by the administrator.
+    Please choose another available time.
   </p>
 )}
     </div>
@@ -342,9 +418,10 @@ ${
   
 <button
   onClick={nextStep}
-  disabled={
+ disabled={
   isBlockedDate ||
-  isBookedSlot
+  isBookedSlot ||
+  isAdminBlockedSlot
 }
   className={`
     rounded-2xl
@@ -355,7 +432,9 @@ ${
     transition-all
 
 ${
-  isBlockedDate || isBookedSlot
+  isBlockedDate ||
+isBookedSlot ||
+isAdminBlockedSlot
     ? `
       cursor-not-allowed
       bg-zinc-700
@@ -370,6 +449,8 @@ ${
 >
   {isBlockedDate
   ? "Date Unavailable"
+  : isAdminBlockedSlot
+  ? "Blocked by Admin"
   : isBookedSlot
   ? "Time Slot Unavailable"
   : "Review Booking"}

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "react-quill-new/dist/quill.snow.css";
 @plugin "@tailwindcss/typography";
+@import "react-day-picker/dist/style.css";
 
 :root {
   --background: #070b14;
@@ -32,6 +33,74 @@ body {
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
+}
+
+
+
+
+.rdp {
+  --rdp-cell-size: 42px;
+  --rdp-accent-color: #2563eb;
+  --rdp-background-color: transparent;
+
+  color: white;
+}
+
+.rdp-month {
+  width: 100%;
+}
+
+.rdp-caption_label {
+  color: white;
+  font-weight: 600;
+}
+
+.rdp-head_cell {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.rdp-day {
+  border-radius: 12px;
+  transition: all .2s ease;
+}
+
+.rdp-day:hover:not(.rdp-day_disabled) {
+  background: #2563eb;
+  color: white;
+}
+
+.rdp-day_selected {
+  background: #2563eb !important;
+  color: white !important;
+}
+
+.rdp-day_today {
+  border: 1px solid #2563eb;
+}
+
+.past-day {
+  background: #dc2626 !important;
+  color: white !important;
+  border-radius: 10px;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+.blocked-day {
+  background: #eab308 !important;
+  color: black !important;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+
+.blocked-day {
+  background: #eab308 !important;
+  color: black !important;
+  font-weight: 700;
+  opacity: 1 !important;
+  border-radius: 10px;
 }
 
 .blue-glow {

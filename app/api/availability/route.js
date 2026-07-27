@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Booking from "@/models/Booking";
 import { connectDB } from "@/app/lib/db";
+import BlockedTimeSlot from "@/models/BlockedTimeSlot";
 
 import BlockedDate from "@/models/BlockedDate";
 
@@ -28,8 +29,19 @@ const bookedSlots =
     }
   );
 
+  const blockedTimeSlots =
+await BlockedTimeSlot.find(
+  {},
+  {
+    date:1,
+    slot:1,
+    _id:1,
+  }
+);
+
 return NextResponse.json({
   blockedDates,
+  blockedTimeSlots,
   bookedSlots,
 });
 
@@ -59,29 +71,60 @@ export async function POST(
     const body =
       await req.json();
 
-    const exists =
-      await BlockedDate.findOne({
-        date:
-          body.date,
-      });
+      const { date, slots } = body;
 
-    if (exists) {
-      return NextResponse.json(
-        {
-          error:
-            "Date already blocked",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
+    
 
-    const blockedDate =
-      await BlockedDate.create({
-        date:
-          body.date,
-      });
+let blockedDate = null;
+
+if (!slots || slots.length === 0) {
+
+  const exists =
+    await BlockedDate.findOne({ date });
+
+  if (exists) {
+    return NextResponse.json(
+      {
+        error: "Date already blocked",
+      },
+      {
+        status: 400,
+      }
+    );
+  }
+
+  blockedDate =
+    await BlockedDate.create({
+      date,
+    });
+
+} else {
+
+  const existingSlots =
+    await BlockedTimeSlot.find({
+      date,
+      slot: { $in: slots },
+    });
+
+  if (existingSlots.length > 0) {
+    return NextResponse.json(
+      {
+        error: "One or more selected slots are already blocked.",
+      },
+      {
+        status: 400,
+      }
+    );
+  }
+
+  await BlockedTimeSlot.insertMany(
+    slots.map((slot) => ({
+      date,
+      slot,
+    }))
+  );
+
+}
 
     return NextResponse.json({
       success: true,

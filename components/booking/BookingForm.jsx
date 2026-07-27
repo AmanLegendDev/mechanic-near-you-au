@@ -105,6 +105,9 @@ const [blockedDates, setBlockedDates] =
   const [bookedSlots, setBookedSlots] =
   useState([]);
 
+  const [blockedTimeSlots, setBlockedTimeSlots] =
+  useState([]);
+
 
 const handleNextStep = () => {
   setStep((prev) => prev + 1);
@@ -201,8 +204,9 @@ useEffect(() => {
 
       const data = await res.json();
 
-     if (mounted) {
+ if (mounted) {
   setBlockedDates(data.blockedDates);
+  setBlockedTimeSlots(data.blockedTimeSlots);
   setBookedSlots(data.bookedSlots);
 }
     } catch (error) {
@@ -334,6 +338,18 @@ if (!formData.state) {
       "This date is unavailable";
   }
 
+  const isBlockedSlot =
+  blockedTimeSlots.some(
+    (item) =>
+      item.date === formData.preferredDate &&
+      item.slot === formData.preferredTime
+  );
+
+if (isBlockedSlot) {
+  newErrors.preferredTime =
+    "This time slot has been blocked.";
+}
+
   setErrors(newErrors);
 
   return Object.keys(newErrors)
@@ -409,6 +425,7 @@ return ( <div>
   setFormData={setFormData}
   errors={errors}
   blockedDates={blockedDates}
+  blockedTimeSlots={blockedTimeSlots}
   bookedSlots={bookedSlots}
   prevStep={() => setStep(3)}
   nextStep={handleLocationNext}

@@ -6,6 +6,7 @@ import {
   CalendarDays,
   CalendarX2,
   Trash2,
+   Clock3,
 } from "lucide-react";
 import {
   getMelbourneToday,
@@ -37,6 +38,20 @@ export default function AvailabilityPage() {
     setSaving] =
     useState(false);
 
+    const [blockedTimeSlots, setBlockedTimeSlots] =
+  useState([]);
+
+const [selectedSlots, setSelectedSlots] =
+  useState([]);
+
+  const timeSlots = [
+  "8:00 AM - 10:00 AM",
+  "10:00 AM - 12:00 PM",
+  "12:00 PM - 2:00 PM",
+  "2:00 PM - 4:00 PM",
+  "4:00 PM - 6:00 PM",
+];
+
   useEffect(() => {
     fetchBlockedDates();
   }, []);
@@ -57,6 +72,9 @@ export default function AvailabilityPage() {
 setBlockedDates(
   data.blockedDates
 );
+setBlockedTimeSlots(
+  data.blockedTimeSlots
+);
 
       } catch (error) {
 
@@ -68,6 +86,14 @@ setBlockedDates(
 
       }
     };
+
+    const toggleSlot = (slot) => {
+  setSelectedSlots((prev) =>
+    prev.includes(slot)
+      ? prev.filter((s) => s !== slot)
+      : [...prev, slot]
+  );
+};
 
   const blockDate =
     async () => {
@@ -96,11 +122,10 @@ setBlockedDates(
                   "application/json",
               },
 
-              body:
-                JSON.stringify({
-                  date:
-                    selectedDate,
-                }),
+             body: JSON.stringify({
+  date: selectedDate,
+  slots: selectedSlots,
+}),
             }
           );
 
@@ -116,14 +141,10 @@ setBlockedDates(
           return;
         }
 
-        setBlockedDates(
-          (prev) => [
-            ...prev,
-            data.blockedDate,
-          ]
-        );
+       setSelectedDate("");
+setSelectedSlots([]);
 
-        setSelectedDate("");
+await fetchBlockedDates();
 
         
 
@@ -174,6 +195,38 @@ setBlockedDates(
       );
 
     }
+  };
+
+  const removeBlockedSlot =
+  async (id) => {
+
+    try {
+
+      await fetch(
+        `/api/blocked-time-slots/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      setBlockedTimeSlots(
+        (prev) =>
+          prev.filter(
+            (item) =>
+              item._id !== id
+          )
+      );
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert(
+        "Failed To Remove Time Slot"
+      );
+
+    }
+
   };
 
   return (
@@ -292,10 +345,10 @@ setBlockedDates(
             "
           >
             {
-              blockedDates.filter(
+   blockedDates.filter(
   (item) =>
-    item.date >=
-    getMelbourneToday()
+    item &&
+    item.date >= getMelbourneToday()
 ).length
             }
           </h2>
@@ -407,6 +460,47 @@ setBlockedDates(
               outline-none
             "
           />
+
+          <div className="mt-6">
+
+  <h3 className="mb-4 font-semibold text-white">
+    Block Time Slots
+  </h3>
+
+  <div className="grid gap-3">
+
+    {timeSlots.map((slot) => (
+
+      <label
+        key={slot}
+        className="
+          flex
+          items-center
+          gap-3
+          rounded-xl
+          border
+          border-white/10
+          bg-black/30
+          p-4
+          cursor-pointer
+        "
+      >
+
+        <input
+          type="checkbox"
+          checked={selectedSlots.includes(slot)}
+          onChange={() => toggleSlot(slot)}
+        />
+
+        <span>{slot}</span>
+
+      </label>
+
+    ))}
+
+  </div>
+
+</div>
 
           <button
             onClick={
@@ -562,8 +656,9 @@ setBlockedDates(
             "
           >
 
-            {blockedDates.map(
-              (item) => (
+            {blockedDates
+  .filter(Boolean)
+  .map((item) => (
 
                 <div
                   key={item._id}
@@ -629,6 +724,8 @@ setBlockedDates(
                       />
                     </button>
 
+                    
+
                   </div>
 
                 </div>
@@ -640,6 +737,190 @@ setBlockedDates(
 
         )}          
         </div>  {/* Information Card */}
+
+
+{/* Blocked Time Slots */}
+
+<div
+  className="
+    mt-8
+    rounded-3xl
+    border
+    border-white/10
+    bg-[#0b0b0b]
+    p-8
+  "
+>
+
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+    "
+  >
+
+    <div>
+
+      <h2
+        className="
+          text-2xl
+          font-bold
+          text-white
+        "
+      >
+        Blocked Time Slots
+      </h2>
+
+      <p
+        className="
+          mt-2
+          text-zinc-400
+        "
+      >
+        Individual slots unavailable
+        for customer bookings.
+      </p>
+
+    </div>
+
+  </div>
+
+  {blockedTimeSlots.length === 0 ? (
+
+    <div className="py-20 text-center">
+
+      <Clock3
+        size={60}
+        className="
+          mx-auto
+          text-zinc-600
+        "
+      />
+
+      <h3
+        className="
+          mt-6
+          text-xl
+          font-semibold
+          text-white
+        "
+      >
+        No Blocked Time Slots
+      </h3>
+
+      <p
+        className="
+          mt-2
+          text-zinc-500
+        "
+      >
+        All appointment slots are
+        currently available.
+      </p>
+
+    </div>
+
+  ) : (
+
+    <div
+      className="
+        mt-8
+        grid
+        gap-5
+        md:grid-cols-2
+        xl:grid-cols-3
+      "
+    >
+
+      {blockedTimeSlots.map((item) => (
+
+        <div
+          key={item._id}
+          className="
+            rounded-3xl
+            border
+            border-yellow-500/20
+            bg-yellow-500/5
+            p-6
+          "
+        >
+
+          <div
+            className="
+              flex
+              items-start
+              justify-between
+            "
+          >
+
+            <div>
+
+              <p
+                className="
+                  text-sm
+                  text-zinc-400
+                "
+              >
+                Blocked Slot
+              </p>
+
+              <h3
+                className="
+                  mt-2
+                  text-xl
+                  font-bold
+                  text-white
+                "
+              >
+                {formatMelbourneDate(item.date)}
+              </h3>
+
+              <p
+                className="
+                  mt-3
+                  rounded-lg
+                  bg-yellow-500/20
+                  px-3
+                  py-2
+                  text-sm
+                  font-medium
+                  text-yellow-300
+                "
+              >
+                {item.slot}
+              </p>
+
+            </div>
+
+           <button
+  onClick={() =>
+    removeBlockedSlot(item._id)
+  }
+  className="
+    rounded-xl
+    bg-red-600
+    p-3
+    text-white
+    transition-all
+    hover:bg-red-700
+  "
+>
+  <Trash2 size={18} />
+</button>
+
+          </div>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  )}
+
+</div>
+        
 
       <div
         className="
