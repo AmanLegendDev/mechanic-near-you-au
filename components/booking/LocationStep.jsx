@@ -243,19 +243,19 @@ ${
     Preferred Appointment Time
   </h3>
 
-  <div className="grid gap-5 md:grid-cols-2">
+<div className="grid grid-cols-1 gap-5 md:grid-cols-2 min-w-0">
 
     {/* Date */}
 
-    <div>
+    <div className="min-w-0">
       <label className="mb-3 block text-sm font-medium text-slate-300">
         Preferred Date
       </label>
 <div className="rounded-2xl border border-white/10 bg-[#111827] p-2">
   
   <DayPicker
-   className="w-full"
-  mode="single"
+      mode="single"
+  className="booking-calendar"
   selected={
     formData.preferredDate
       ? new Date(`${formData.preferredDate}T00:00:00`)

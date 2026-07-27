@@ -278,3 +278,71 @@ font-size:16px;
 }
 
 }
+/* ==========================================
+   Booking Calendar (React Day Picker v10)
+========================================== */
+
+.booking-calendar{
+  width:100%;
+}
+
+.booking-calendar .rdp-root{
+  width:100%;
+}
+
+.booking-calendar .rdp-month{
+  width:100%;
+}
+
+.booking-calendar table{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+
+.booking-calendar th,
+.booking-calendar td{
+  width:14.285%;
+  text-align:center;
+  padding:6px 0;
+}
+
+.booking-calendar button{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  margin:auto;
+}
+
+.booking-calendar button:hover{
+  background:#2563eb;
+  color:#fff;
+}
+
+.booking-calendar .rdp-selected button{
+  background:#2563eb;
+  color:#fff;
+}
+
+.booking-calendar .blocked-day button{
+  background:#eab308;
+  color:#000;
+}
+
+@media(max-width:640px){
+
+.booking-calendar button{
+  width:32px;
+  height:32px;
+  font-size:13px;
+}
+
+.booking-calendar th{
+  font-size:12px;
+}
+
+.booking-calendar .rdp-caption_label{
+  font-size:18px;
+}
+
+}
