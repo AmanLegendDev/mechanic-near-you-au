@@ -251,7 +251,8 @@ ${
       <label className="mb-3 block text-sm font-medium text-slate-300">
         Preferred Date
       </label>
-<div className="rounded-2xl border border-white/10 bg-[#111827] p-4">
+<div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#111827] p-3">
+  <div className="min-w-[320px]">
   <DayPicker
   mode="single"
   selected={
@@ -280,6 +281,7 @@ ${
     blocked: "blocked-day",
   }}
 />
+</div>
 </div>
 
       {
