@@ -515,7 +515,7 @@ Book {service.title}            </Link>
     __html: (service.description || "").replace(/&nbsp;/g, " "),
   }}
 >
-              {service.description}
+             
             </div>
 
           </div>
