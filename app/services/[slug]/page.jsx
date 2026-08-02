@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   await connectDB();
 
-  const service =
+  const service = 
     await Service.findOne({
       slug,
       status: "active",
@@ -457,16 +457,64 @@ Book {service.title}            </Link>
               "
             />
 
-            <div
-              className="
-                mt-10
-                max-w-none
-                whitespace-pre-line
-                text-lg
-                leading-relaxed
-                text-zinc-400
-              "
-            >
+      <div
+  className="
+    mt-10
+    w-full
+    max-w-full
+    overflow-hidden
+    break-normal
+
+    [&_*]:max-w-full
+    [&_*]:break-words
+
+    [&_img]:max-w-full
+    [&_img]:h-auto
+    [&_img]:rounded-2xl
+
+    [&_pre]:overflow-x-auto
+    [&_pre]:rounded-2xl
+    [&_pre]:bg-black/40
+    [&_pre]:p-4
+
+    [&_code]:break-words
+
+    text-zinc-300
+
+    [&_h1]:text-3xl
+    md:[&_h1]:text-5xl
+    [&_h1]:font-black
+    [&_h1]:text-white
+    [&_h1]:mb-8
+
+    [&_h2]:mt-10
+    [&_h2]:mb-5
+    [&_h2]:text-2xl
+    md:[&_h2]:text-3xl
+    [&_h2]:font-bold
+    [&_h2]:text-white
+
+    [&_h3]:mt-8
+    [&_h3]:mb-4
+    [&_h3]:text-2xl
+    [&_h3]:font-semibold
+    [&_h3]:text-white
+
+    [&_p]:mb-5
+    [&_p]:leading-8
+
+    [&_ul]:my-6
+    [&_ol]:my-6
+
+    [&_li]:mb-2
+
+    [&_strong]:text-white
+    [&_a]:text-blue-400
+  "
+  dangerouslySetInnerHTML={{
+    __html: (service.description || "").replace(/&nbsp;/g, " "),
+  }}
+>
               {service.description}
             </div>
 
