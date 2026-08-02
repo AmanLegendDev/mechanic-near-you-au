@@ -204,14 +204,7 @@ export default function GoogleReviewsSection() {
           >
             View All Google Reviews
           </a>
-          <a
-            href={GOOGLE_MAPS_URL_SECONDARY}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto text-center bg-transparent text-slate-300 font-semibold px-6 py-3.5 rounded text-sm sm:text-base tracking-wide border border-slate-800 transition-all duration-300 hover:text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-[#0A0F18]"
-          >
-            Eynesbury Google Profile
-          </a>
+         
         </div>
 
         {/* BOTTOM TRUST STRIP */}

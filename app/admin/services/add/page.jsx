@@ -2,8 +2,63 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
+import "react-quill-new/dist/quill.snow.css";
 
+const modules = {
+  toolbar: [
+    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+    [{ font: [] }],
+    [{ size: ["small", false, "large", "huge"] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ color: [] }, { background: [] }],
+    [{ script: "super" }, { script: "sub" }],
+    [{ list: "ordered" }, { list: "bullet" }],
+    [{ indent: "-1" }, { indent: "+1" }],
+    [{ align: [] }],
+    ["blockquote", "code-block"],
+    ["link", "image", "video"],
+    ["clean"],
+  ],
+};
+
+const formats = [
+  "header",
+  "font",
+  "size",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "color",
+  "background",
+  "script",
+  "list",
+  "indent",
+  "align",
+  "blockquote",
+  "code-block",
+  "link",
+  "image",
+  "video",
+];
+
+
+
+const ReactQuill = dynamic(
+  () => import("react-quill-new"),
+  {
+    ssr: false,
+  }
+);
 export default function AddServicePage() {
+
+
+
+  
+
+
+
 const router = useRouter();
   const [formData, setFormData] =
     useState({
@@ -470,27 +525,19 @@ router.refresh();
               Full Description
             </label>
 
-            <textarea
-              rows={8}
-              name="description"
-              value={
-                formData.description
-              }
-              onChange={
-                handleChange
-              }
-              className="
-                w-full
-                rounded-2xl
-                border
-                border-white/10
-                bg-white/5
-                px-4
-                py-3
-                text-white
-                outline-none
-              "
-            />
+        <ReactQuill
+  theme="snow"
+  placeholder="Write full service description..."
+  modules={modules}
+  formats={formats}
+  value={formData.description}
+  onChange={(value) =>
+    setFormData((prev) => ({
+      ...prev,
+      description: value,
+    }))
+  }
+/>
 
           </div>
 

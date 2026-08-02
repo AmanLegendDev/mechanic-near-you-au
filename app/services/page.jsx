@@ -151,7 +151,7 @@ const services = await Service.find({
               OUR SERVICES
             </span>
 
-         <h2
+         <h1
  className="
  mt-6
  mx-auto
@@ -165,7 +165,7 @@ const services = await Service.find({
               Automotive Solutions
               <br />
               Built Around You
-            </h2>
+            </h1>
 
             <p
               className="
