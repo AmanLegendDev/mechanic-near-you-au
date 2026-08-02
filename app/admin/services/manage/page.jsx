@@ -1221,17 +1221,59 @@ const [actionModal,
           Full Description
         </h3>
 
-        <p
-          className="
-            mt-5
-            leading-8
-            text-zinc-300
-          "
-        >
-          {
-            selectedService.description
-          }
-        </p>
+       
+        <div
+  className="
+    mt-5
+    overflow-hidden
+    break-words
+
+    [&_*]:max-w-full
+    [&_*]:break-words
+
+    [&_img]:max-w-full
+    [&_img]:h-auto
+    [&_img]:rounded-2xl
+
+    [&_h1]:text-3xl
+    md:[&_h1]:text-4xl
+    [&_h1]:font-bold
+    [&_h1]:leading-tight
+    [&_h1]:mb-6
+    [&_h1]:text-white
+
+    [&_h2]:mt-8
+    [&_h2]:mb-4
+    [&_h2]:text-2xl
+    [&_h2]:font-bold
+    [&_h2]:text-white
+
+    [&_h3]:mt-6
+    [&_h3]:mb-3
+    [&_h3]:text-xl
+    [&_h3]:font-semibold
+    [&_h3]:text-white
+
+    [&_p]:mb-5
+    [&_p]:leading-8
+    [&_p]:text-zinc-300
+
+    [&_ul]:list-disc
+    [&_ul]:pl-6
+    [&_ul]:my-4
+
+    [&_ol]:list-decimal
+    [&_ol]:pl-6
+    [&_ol]:my-4
+
+    [&_li]:mb-2
+    [&_strong]:text-white
+    [&_a]:text-blue-400
+  "
+  dangerouslySetInnerHTML={{
+    __html: (selectedService.description || "").replace(/&nbsp;/g, " "),
+  }}
+/>
 
       </div>      {/* Included Services */}
 
