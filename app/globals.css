@@ -346,3 +346,11 @@ font-size:16px;
 }
 
 }
+
+/* Sticky ReactQuill toolbar */
+.ql-toolbar.ql-snow {
+  position: sticky;
+  top: 80px;
+  z-index: 50;
+  background: #0b0b0b;
+}

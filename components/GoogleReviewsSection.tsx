@@ -4,10 +4,9 @@ import React from 'react';
 // CONSTANTS & CONFIGURATION (Easily editable for future updates)
 // ============================================================================
 const GOOGLE_RATING = 4.7;
-const TOTAL_REVIEWS = 35;
+const TOTAL_REVIEWS = 56;
 
 const GOOGLE_MAPS_URL_PRIMARY = "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw";
-const GOOGLE_MAPS_URL_SECONDARY = "https://maps.app.goo.gl/CtCH2w3dUn9kQs4f6?g_st=iw";
 
 interface Review {
   id: string;

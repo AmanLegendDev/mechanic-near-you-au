@@ -311,27 +311,31 @@ router.refresh();
 
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-[#0b0b0b] p-8">
+    <div className="rounded-3xl border border-white/10 bg-[#0b0b0b] p-8">
 
-        <h2 className="text-xl font-semibold text-white">
-          Content
-        </h2>
+  <h2 className="text-xl font-semibold text-white">
+    Content
+  </h2>
 
-     <ReactQuill
+  <div className="mt-6">
+
+    <ReactQuill
       placeholder="Start writing your article here..."
-  theme="snow"
-  modules={modules}
-  formats={formats}
-  value={formData.content}
-  onChange={(value) =>
-    setFormData((prev) => ({
-      ...prev,
-      content: value,
-    }))
-  }
-/>
+      theme="snow"
+      modules={modules}
+      formats={formats}
+      value={formData.content}
+      onChange={(value) =>
+        setFormData((prev) => ({
+          ...prev,
+          content: value,
+        }))
+      }
+    />
 
-      </div>
+  </div>
+
+</div>
 
       <div className="rounded-3xl border border-white/10 bg-[#0b0b0b] p-8">
 
