@@ -264,7 +264,33 @@ object-contain
   </a>
 </div>
       </div>
+
+
+
+
     </div>
+
+    
+        <div className="mt-16 overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl">
+
+          <div className="aspect-[16/9] w-full">
+
+            <iframe
+              title="Mechanic Near You Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.390242336872!2d144.6175857!3d-37.8745555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad6851da650ded3%3A0xd65462cb862a772b!2sMechanic%20near%20you%20auto%20services!5e0!3m2!1sen!2sin!4v1786613023067!5m2!1sen!2sin"
+              className="h-full w-full border-0"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+
+
+
+          </div>
+
+        </div>
+
+
 
     {/* TRUST BADGES */}
     {/* TRUST BADGES */}
