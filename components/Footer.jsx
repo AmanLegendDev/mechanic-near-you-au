@@ -305,7 +305,7 @@ object-contain
 
     {/* Facebook */}
     <a
-      href="https://www.facebook.com/mechanicnearyou"
+      href="https://www.facebook.com/people/Mechanic-Near-You-Auto-Service/61569004341285/?mibextid=wwXIfr&rdid=U1qMb1LEpAjGDps1&share_url=https://www.facebook.com/share/19"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Mechanic Near You on Facebook"
