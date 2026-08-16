@@ -273,7 +273,7 @@ object-contain
   <div className="flex items-center gap-3">
     {/* Instagram */}
     <a
-      href="https://www.instagram.com/mechanicnearyou"
+      href="https://www.instagram.com/mechanic_near_auto_servie?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Mechanic Near You on Instagram"
