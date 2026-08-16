@@ -8,6 +8,7 @@ Mail,
 MapPin,
 
 } from "lucide-react";
+import { FaInstagram, FaFacebookF } from "react-icons/fa6";
 
 
 export default function Footer() {
@@ -262,6 +263,79 @@ object-contain
     <MapPin size={18} />
     19 Wollahra Rise, Wyndham Vale VIC 3024, Australia
   </a>
+
+  {/* Social Media */}
+<div className="mt-8">
+  <p className="mb-4 text-sm font-medium text-zinc-400">
+    Follow Us
+  </p>
+
+  <div className="flex items-center gap-3">
+    {/* Instagram */}
+    <a
+      href="https://www.instagram.com/mechanicnearyou"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Mechanic Near You on Instagram"
+      className="
+        group
+        flex
+        h-11
+        w-11
+        items-center
+        justify-center
+        rounded-full
+        border
+        border-white/10
+        bg-white/5
+        text-zinc-400
+        transition-all
+        duration-300
+        hover:-translate-y-1
+        hover:border-pink-500/40
+        hover:bg-pink-500/10
+        hover:text-pink-400
+      "
+    >
+      <FaInstagram
+        size={19}
+        className="transition-transform duration-300 group-hover:scale-110"
+      />
+    </a>
+
+    {/* Facebook */}
+    <a
+      href="https://www.facebook.com/mechanicnearyou"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Mechanic Near You on Facebook"
+      className="
+        group
+        flex
+        h-11
+        w-11
+        items-center
+        justify-center
+        rounded-full
+        border
+        border-white/10
+        bg-white/5
+        text-zinc-400
+        transition-all
+        duration-300
+        hover:-translate-y-1
+        hover:border-blue-500/40
+        hover:bg-blue-500/10
+        hover:text-blue-400
+      "
+    >
+      <FaFacebookF
+        size={17}
+        className="transition-transform duration-300 group-hover:scale-110"
+      />
+    </a>
+  </div>
+</div>
 </div>
       </div>
 

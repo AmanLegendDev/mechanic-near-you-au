@@ -389,6 +389,29 @@ export default function PendingBookingsPage() {
   Accept
 </button>
 
+<button
+  onClick={() =>
+    setActionModal({
+      bookingId: booking._id,
+      status: "cancelled",
+      title: "Cancel Booking?",
+      description:
+        "This booking will be moved to cancelled bookings and the customer will be notified by email.",
+    })
+  }
+  className="
+    rounded-2xl
+    bg-red-600
+    px-5
+    text-white
+    font-medium
+    hover:bg-red-700
+    transition-all
+  "
+>
+  Cancel
+</button>
+
 
 
 
