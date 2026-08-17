@@ -18,9 +18,12 @@ export const metadata: Metadata = {
     template: "%s",
   },
  
-  verification: {
-    google: 'vWHymL6ltWGzORm_u2zjUqyXUCp8P8NdQVLFElgFDoM',
- },
+ verification: {
+  google: "vWHymL6ltWGzORm_u2zjUqyXUCp8P8NdQVLFElgFDoM",
+  other: {
+    "msvalidate.01": "6C56034BC8A4093CC1774D376348B66E",
+  },
+},
 
   description:
     "Need a mobile mechanic in Wyndham Vale? We come to your home, work or roadside for servicing, brakes, batteries and diagnostics. Same-day bookings, upfront pricing. Call 0406 396 397.",
