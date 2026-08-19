@@ -21,7 +21,7 @@ export default function NotFound() {
         <p className="mt-6 text-lg leading-8 text-zinc-400 max-w-2xl mx-auto">
           Sorry, the page you are looking for doesn't exist, may have been
           moved or the URL is incorrect. You can continue browsing our
-          professional mobile mechanic services across Melbourne.
+          professional mobile mechanic services across Melbourne .
         </p>
 
         <div className="mt-12 flex flex-wrap justify-center gap-4">
