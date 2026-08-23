@@ -1,5 +1,3 @@
-export const dynamic = "force-dynamic";
-
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -59,82 +57,78 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import LatestBlogs from "@/components/LatestBlogs";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
-export default async function Home() {
 
+export default async function Home() {
   await connectDB();
 
-const featuredServices = await Service.find({
-  featured: true,
-  status: "active",
-})
-.sort({ displayOrder: 1 })
+  const [featuredServices, latestBlogs] = await Promise.all([
+    Service.find({
+      featured: true,
+      status: "active",
+    })
+      .sort({ displayOrder: 1 })
+      .lean(),
 
-.lean();
+    Blog.find({
+      status: "published",
+    })
+      .sort({ createdAt: -1 })
+      .limit(3)
+      .lean(),
+  ]);
 
- 
-const latestBlogs =
- await Blog.find({
-   status:"published"
- })
- .sort({
-   createdAt:-1
- })
- .limit(10)
- .lean();
-
-
-
- const homeFaqs = [
-  {
-    question: "Do you provide mobile mechanic services across Melbourne?",
-    answer:
-      "Yes. We provide professional mobile mechanic services across Melbourne and surrounding suburbs including Wyndham Vale, Werribee, Tarneit, Point Cook and Hoppers Crossing.",
-  },
-  {
-    question: "Can I book a mechanic online?",
-    answer:
-      "Yes. You can easily book a mobile mechanic online through our booking system.",
-  },
-  {
-    question: "Do you offer roadside assistance?",
-    answer:
-      "Yes. We provide roadside assistance, battery replacement, diagnostics and emergency repairs.",
-  },
-];
-
+  const homeFaqs = [
+    {
+      question: "Do you provide mobile mechanic services across Melbourne?",
+      answer:
+        "Yes. We provide professional mobile mechanic services across Melbourne and surrounding suburbs including Wyndham Vale, Werribee, Tarneit, Point Cook and Hoppers Crossing.",
+    },
+    {
+      question: "Can I book a mechanic online?",
+      answer:
+        "Yes. You can easily book a mobile mechanic online through our booking system.",
+    },
+    {
+      question: "Do you offer roadside assistance?",
+      answer:
+        "Yes. We provide roadside assistance, battery replacement, diagnostics and emergency repairs.",
+    },
+  ];
 
   return (
     <>
-    <WebPageSchema
-  title="Mobile Mechanic Melbourne | Mechanic Near You"
-  description="Professional mobile mechanic services across Melbourne and the Wyndham region."
-  url="https://mechanicnearyou.com.au"
-/>
-
-<FAQSchema faqs={homeFaqs} />
-    
-      <Hero/>
-    <FeaturedServices
-        services={JSON.parse(
-          JSON.stringify(
-            featuredServices
-          )
-        )}
+      <WebPageSchema
+        title="Mobile Mechanic Melbourne | Mechanic Near You"
+        description="Professional mobile mechanic services across Melbourne and the Wyndham region."
+        url="https://mechanicnearyou.com.au"
       />
-      <WhyChooseUs/>
-      <HowItWorks/>
+
+      <FAQSchema faqs={homeFaqs} />
+
+      <Hero />
+
+      <FeaturedServices
+        services={JSON.parse(JSON.stringify(featuredServices))}
+      />
+
+      <WhyChooseUs />
+
+      <HowItWorks />
+
       <LatestBlogs
- blogs={JSON.parse(
-  JSON.stringify(
-   latestBlogs
-  )
- )}
-/>
-<GoogleReviewsSection />
-      <ServiceAreas/>
-      <EmergencyAssistance/>
-      <FAQSection/>
-      <ContactSection/>
+        blogs={JSON.parse(JSON.stringify(latestBlogs))}
+      />
+
+      <GoogleReviewsSection />
+
+      <ServiceAreas />
+
+      <EmergencyAssistance />
+
+      <FAQSection />
+
+      <ContactSection />
+
       <Footer />
     </>
   );

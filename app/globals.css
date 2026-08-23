@@ -1,7 +1,10 @@
 @import "tailwindcss";
-@import "react-quill-new/dist/quill.snow.css";
+
 @plugin "@tailwindcss/typography";
-@import "react-day-picker/dist/style.css";
+
+/* =========================================================
+   ROOT / BASE
+========================================================= */
 
 :root {
   --background: #070b14;
@@ -14,94 +17,35 @@
   --border: rgba(255, 255, 255, 0.08);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: #030303;
-  color: white;
+  color: #ffffff;
   overflow-x: hidden;
 }
 
-* {
-  box-sizing: border-box;
-}
+/* =========================================================
+   GLASS
+========================================================= */
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
   .glass {
-    backdrop-filter:none;
-    -webkit-backdrop-filter:none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
-
-
-
-.rdp {
-  --rdp-cell-size: 42px;
-  --rdp-accent-color: #2563eb;
-  --rdp-background-color: transparent;
-
-  color: white;
-}
-
-.rdp-month {
-  width: 100%;
-}
-
-.rdp-caption_label {
-  color: white;
-  font-weight: 600;
-}
-
-.rdp-head_cell {
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-.rdp-day {
-  border-radius: 12px;
-  transition: all .2s ease;
-}
-
-.rdp-day:hover:not(.rdp-day_disabled) {
-  background: #2563eb;
-  color: white;
-}
-
-.rdp-day_selected {
-  background: #2563eb !important;
-  color: white !important;
-}
-
-.rdp-day_today {
-  border: 1px solid #2563eb;
-}
-
-.past-day {
-  background: #dc2626 !important;
-  color: white !important;
-  border-radius: 10px;
-  opacity: 1 !important;
-  cursor: not-allowed;
-}
-
-.blocked-day {
-  background: #eab308 !important;
-  color: black !important;
-  border-radius: 10px;
-  font-weight: 700;
-}
-
-
-.blocked-day {
-  background: #eab308 !important;
-  color: black !important;
-  font-weight: 700;
-  opacity: 1 !important;
-  border-radius: 10px;
-}
+/* =========================================================
+   CUSTOM UTILITIES
+========================================================= */
 
 .blue-glow {
   box-shadow:
@@ -141,8 +85,9 @@ body {
   );
 
   border-radius: 9999px;
-
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .btn-primary:hover {
@@ -164,6 +109,10 @@ body {
   }
 }
 
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -176,41 +125,20 @@ body {
   background: #2563eb;
   border-radius: 999px;
 }
+
+/* =========================================================
+   REACT QUILL
+========================================================= */
+
 .ql-toolbar {
   background: #0b0b0b;
-  border: 1px solid rgba(255,255,255,.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 .ql-container {
   background: #000000;
-  border: 1px solid rgba(255,255,255,.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
-
-.ql-editor {
-  min-height: 300px;
-  color: white;
-}
-
-.ql-picker-label {
-  color: #ffffff !important;
-}
-
-.ql-picker {
-  color: #ffffff !important;
-}
-
-.ql-stroke {
-  stroke: white !important;
-}
-
-.ql-fill {
-  fill: white !important;
-}
-
-
-/* =========================
-   React Quill Premium UI
-========================= */
 
 .ql-toolbar.ql-snow {
   display: flex;
@@ -218,6 +146,12 @@ body {
   gap: 8px;
   padding: 14px;
   border-radius: 16px 16px 0 0;
+
+  position: sticky;
+  top: 80px;
+  z-index: 50;
+
+  background: #0b0b0b;
 }
 
 .ql-toolbar .ql-formats {
@@ -232,6 +166,7 @@ body {
 .ql-editor {
   min-height: 420px;
   padding: 24px;
+  color: #ffffff;
   font-size: 17px;
   line-height: 1.9;
 }
@@ -241,17 +176,33 @@ body {
   font-style: normal;
 }
 
+.ql-picker {
+  color: #ffffff !important;
+}
+
+.ql-picker-label {
+  color: #ffffff !important;
+}
+
 .ql-picker-options {
   background: #111827 !important;
-  border: 1px solid rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .ql-picker-item:hover {
-  background: rgba(37,99,235,.15);
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.ql-stroke {
+  stroke: #ffffff !important;
+}
+
+.ql-fill {
+  fill: #ffffff !important;
 }
 
 .ql-toolbar button:hover {
-  background: rgba(37,99,235,.15);
+  background: rgba(37, 99, 235, 0.15);
   border-radius: 6px;
 }
 
@@ -264,93 +215,146 @@ body {
   color: #60a5fa !important;
 }
 
-@media (max-width:768px){
+@media (max-width: 768px) {
+  .ql-toolbar.ql-snow {
+    padding: 10px;
+    gap: 6px;
+  }
 
-.ql-toolbar.ql-snow{
-padding:10px;
-gap:6px;
+  .ql-editor {
+    min-height: 300px;
+    padding: 18px;
+    font-size: 16px;
+  }
 }
 
-.ql-editor{
-padding:18px;
-min-height:300px;
-font-size:16px;
+/* =========================================================
+   REACT DAY PICKER
+========================================================= */
+
+.rdp {
+  --rdp-cell-size: 42px;
+  --rdp-accent-color: #2563eb;
+  --rdp-background-color: transparent;
+
+  color: #ffffff;
 }
 
-}
-/* ==========================================
-   Booking Calendar (React Day Picker v10)
-========================================== */
-
-.booking-calendar{
-  width:100%;
+.rdp-month {
+  width: 100%;
 }
 
-.booking-calendar .rdp-root{
-  width:100%;
+.rdp-caption_label {
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.booking-calendar .rdp-month{
-  width:100%;
+.rdp-head_cell {
+  color: #94a3b8;
+  font-size: 13px;
 }
 
-.booking-calendar table{
-  width:100%;
-  table-layout:fixed;
-  border-collapse:collapse;
+.rdp-day {
+  border-radius: 12px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.rdp-day:hover:not(.rdp-day_disabled) {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.rdp-day_selected {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.rdp-day_today {
+  border: 1px solid #2563eb;
+}
+
+/* =========================================================
+   BOOKING DAY STATES
+========================================================= */
+
+.past-day {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-radius: 10px;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+.blocked-day {
+  background: #eab308 !important;
+  color: #000000 !important;
+  border-radius: 10px;
+  font-weight: 700;
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   BOOKING CALENDAR
+========================================================= */
+
+.booking-calendar {
+  width: 100%;
+}
+
+.booking-calendar .rdp-root,
+.booking-calendar .rdp-month {
+  width: 100%;
+}
+
+.booking-calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
 }
 
 .booking-calendar th,
-.booking-calendar td{
-  width:14.285%;
-  text-align:center;
-  padding:6px 0;
+.booking-calendar td {
+  width: 14.285%;
+  padding: 6px 0;
+  text-align: center;
 }
 
-.booking-calendar button{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  margin:auto;
+.booking-calendar button {
+  width: 38px;
+  height: 38px;
+  margin: auto;
+  border-radius: 12px;
 }
 
-.booking-calendar button:hover{
-  background:#2563eb;
-  color:#fff;
+.booking-calendar button:hover {
+  background: #2563eb;
+  color: #ffffff;
 }
 
-.booking-calendar .rdp-selected button{
-  background:#2563eb;
-  color:#fff;
+.booking-calendar .rdp-selected button {
+  background: #2563eb;
+  color: #ffffff;
 }
 
-.booking-calendar .blocked-day button{
-  background:#eab308;
-  color:#000;
+.booking-calendar .blocked-day button {
+  background: #eab308;
+  color: #000000;
 }
 
-@media(max-width:640px){
+@media (max-width: 640px) {
+  .booking-calendar button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
 
-.booking-calendar button{
-  width:32px;
-  height:32px;
-  font-size:13px;
-}
+  .booking-calendar th {
+    font-size: 12px;
+  }
 
-.booking-calendar th{
-  font-size:12px;
-}
-
-.booking-calendar .rdp-caption_label{
-  font-size:18px;
-}
-
-}
-
-/* Sticky ReactQuill toolbar */
-.ql-toolbar.ql-snow {
-  position: sticky;
-  top: 80px;
-  z-index: 50;
-  background: #0b0b0b;
+  .booking-calendar .rdp-caption_label {
+    font-size: 18px;
+  }
 }

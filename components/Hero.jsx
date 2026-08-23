@@ -13,17 +13,17 @@ export default function Hero() {
     <>
       <Nav />
 
-      <section id="home" fetchPriority="high" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
+      <section id="home" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
         {/* Background */}
  <Image
   src="/hero-bg.jpg"
-  alt="Mobile Mechanic Melbourne"
+  alt="Mobile mechanic servicing a vehicle in Melbourne"
   fill
   priority
-  quality={70}
   sizes="100vw"
-  fetchPriority="high"
+  quality={70}
   className="object-cover"
+  fetchPriority="high"
 />
 
         {/* Overlay */}
@@ -33,12 +33,26 @@ export default function Hero() {
         {/* <div className="absolute left-[-120px] top-[-120px] h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[120px]" /> */}
 
         {/* Content */}
-        <div className="relative z-10 mx-auto flex min-h-[70vh] md:min-h-screen max-w-7xl items-start pt-20 px-4 lg:px-8 pb-4 md:pb-20">
-          <div className="max-w-3xl">
+<div
+  className="
+    relative
+    z-10
+    mx-auto
+    flex
+    min-h-[90vh]
+    md:min-h-screen
+    max-w-7xl
+    items-start
+    px-4
+    pt-20
+    pb-4
+    lg:px-8
+    md:pb-20
+  "
+>          <div className="max-w-3xl">
             {/* Badge */}
             <div
-              // initial={{ opacity: 0, y: 15 }}
-              // animate={{ opacity: 1, y: 0 }}
+             
               className="
                 inline-flex
                 items-center
@@ -63,9 +77,7 @@ export default function Hero() {
 
             {/* Heading */}
            <h1
-  // initial={{ opacity: 0, y: 20 }}
-  // animate={{ opacity: 1, y: 0 }}
-  // transition={{ delay: 0.1 }}
+
   className="
     mt-3
     text-3xl
@@ -86,29 +98,25 @@ export default function Hero() {
   DOORSTEP
 </h1>
             {/* Description */}
-            <p
-              // initial={{ opacity: 0, y: 20 }}
-              // animate={{ opacity: 1, y: 0 }}
-              // transition={{ delay: 0.2 }}
-              className="
-                mt-3
-                max-w-xl
-                text-sm
-                leading-6
-                text-zinc-200
-                sm:text-base
-                lg:text-lg
-              "
-            >
-              Melbourne's trusted mobile mechanic we come to your home, workplace, or roadside location across 
-              Wyndham Vale, Werribee, Hoppers Crossing, Tarneit, Point Cook, and Eynesbury.
-            </p>
+          <p
+  className="
+    mt-3
+    max-w-xl
+    text-sm
+    leading-6
+    text-zinc-200
+    sm:text-base
+    lg:text-lg
+  "
+>
+  Melbourne's trusted mobile mechanic. We come to your home,
+  workplace, or roadside location across Wyndham Vale, Werribee,
+  Hoppers Crossing, Tarneit, Point Cook, and Eynesbury.
+</p>
 
             {/* Buttons */}
             <div
-              // initial={{ opacity: 0, y: 20 }}
-              // animate={{ opacity: 1, y: 0 }}
-              // transition={{ delay: 0.3 }}
+              
               className="mt-5 flex flex-col gap-3 sm:flex-row"
             >
               <Link
