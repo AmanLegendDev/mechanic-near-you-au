@@ -1,78 +1,24 @@
 "use client";
-import { useRef, useState,useEffect } from "react";
 
+import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import ServiceDetailsStep from "./ServiceDetailsStep";
-
-import {
-  
-  useSearchParams,
-} from "next/navigation";
 import ProgressBar from "./ProgressBar";
 import VehicleStep from "./VehicleStep";
 import CustomerStep from "./CustomerStep";
 import LocationStep from "./LocationStep";
 
-import { useRouter } from "next/navigation";
-export default function BookingForm() {
-const [step, setStep] = useState(1);
-const progressRef = useRef(null);
-const router = useRouter();
-
-const searchParams =
-  useSearchParams();
-
-const serviceFromUrl =
-  searchParams.get("service");
-
-
-
-const [services, setServices] = useState([]);
-const [errors, setErrors] = useState({});
-
-
-useEffect(() => {
-  const savedData =
-    sessionStorage.getItem("bookingData");
-
-  const savedStep =
-    sessionStorage.getItem("bookingStep");
-
-  if (savedData) {
-    setFormData(JSON.parse(savedData));
-  }
-
-  if (savedStep) {
-    setStep(Number(savedStep));
-  }
-}, []);
-
-
-const reviewBooking = () => {
-  sessionStorage.setItem(
-    "bookingData",
-    JSON.stringify(formData)
-  );
-
-  sessionStorage.setItem(
-    "bookingStep",
-    "4"
-  );
-
-  router.push("/review-booking");
-};
-const [formData, setFormData] =
-useState({
-
-
-registrationNumber: "",
+const INITIAL_FORM_DATA = {
+  registrationNumber: "",
   vehicleMake: "",
   vehicleModel: "",
   vehicleYear: "",
-locationOnCall: false,
-  preferredDate: "",
-preferredTime: "",
 
+  locationOnCall: false,
+
+  preferredDate: "",
+  preferredTime: "",
 
   fuelType: "",
   transmission: "",
@@ -81,10 +27,8 @@ preferredTime: "",
   phone: "",
   email: "",
 
-serviceId: "",
-serviceName: "",
-
-
+  serviceId: "",
+  serviceName: "",
 
   address: "",
   suburb: "",
@@ -95,28 +39,117 @@ serviceName: "",
 
   images: [],
 
-video: "",
-  
-});
+  video: "",
+};
 
-const [blockedDates, setBlockedDates] =
-  useState([]);
+export default function BookingForm() {
+  const [step, setStep] = useState(1);
 
-  const [bookedSlots, setBookedSlots] =
-  useState([]);
+  const progressRef = useRef(null);
 
-  const [blockedTimeSlots, setBlockedTimeSlots] =
-  useState([]);
+  const router = useRouter();
 
+  const searchParams = useSearchParams();
 
-const handleNextStep = () => {
-  setStep((prev) => prev + 1);
+  const serviceFromUrl = searchParams.get("service");
 
-  setTimeout(() => {
-    const element =
-      document.getElementById("booking-top");
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
-    if (element) {
+  const [services, setServices] = useState([]);
+
+  const [errors, setErrors] = useState({});
+
+  const [blockedDates, setBlockedDates] = useState([]);
+
+  const [bookedSlots, setBookedSlots] = useState([]);
+
+  const [blockedTimeSlots, setBlockedTimeSlots] = useState([]);
+
+  /*
+   * Restore unfinished booking.
+   *
+   * IMPORTANT:
+   * This effect intentionally runs after the first render because
+   * sessionStorage is only available in the browser.
+   *
+   * The timeout prevents the state update from happening directly
+   * during the effect execution while keeping the existing resume
+   * booking functionality intact.
+   */
+  useEffect(() => {
+    let mounted = true;
+
+    const restoreBooking = () => {
+      if (!mounted) return;
+
+      try {
+        const savedData = sessionStorage.getItem("bookingData");
+        const savedStep = sessionStorage.getItem("bookingStep");
+
+        if (savedData) {
+          const parsedData = JSON.parse(savedData);
+
+          if (parsedData && typeof parsedData === "object") {
+            setFormData((prev) => ({
+              ...prev,
+              ...parsedData,
+            }));
+          }
+        }
+
+        if (savedStep) {
+          const parsedStep = Number(savedStep);
+
+          if (
+            Number.isInteger(parsedStep) &&
+            parsedStep >= 1 &&
+            parsedStep <= 4
+          ) {
+            setStep(parsedStep);
+          }
+        }
+      } catch (error) {
+        console.error("Failed to restore booking:", error);
+      }
+    };
+
+    const timer = window.setTimeout(restoreBooking, 0);
+
+    return () => {
+      mounted = false;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  /*
+   * Save booking and move to review page.
+   */
+  const reviewBooking = () => {
+    try {
+      sessionStorage.setItem(
+        "bookingData",
+        JSON.stringify(formData)
+      );
+
+      sessionStorage.setItem("bookingStep", "4");
+    } catch (error) {
+      console.error("Failed to save booking:", error);
+    }
+
+    router.push("/review-booking");
+  };
+
+  /*
+   * Move to the next booking step.
+   */
+  const handleNextStep = () => {
+    setStep((prev) => prev + 1);
+
+    window.setTimeout(() => {
+      const element = document.getElementById("booking-top");
+
+      if (!element) return;
+
       const y =
         element.getBoundingClientRect().top +
         window.scrollY -
@@ -126,315 +159,357 @@ const handleNextStep = () => {
         top: y,
         behavior: "smooth",
       });
-    }
-  }, 200);
-};
+    }, 200);
+  };
 
+  /*
+   * Fetch available services.
+   */
+  useEffect(() => {
+    const controller = new AbortController();
 
-useEffect(() => {
-  let mounted = true;
+    const fetchServices = async () => {
+      try {
+        const response = await fetch("/api/services", {
+          signal: controller.signal,
+        });
 
-  const fetchServices = async () => {
-    try {
-      const res = await fetch("/api/services");
+        if (!response.ok) {
+          return;
+        }
 
-      if (!res.ok) return;
+        const data = await response.json();
 
-      const data = await res.json();
-
-      if (mounted) {
-        setServices(data);
+        if (Array.isArray(data)) {
+          setServices(data);
+        }
+      } catch (error) {
+        if (error?.name !== "AbortError") {
+          console.error("Failed to fetch services:", error);
+        }
       }
-    } catch (error) {
-      console.error(error);
+    };
+
+    fetchServices();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  /*
+   * Automatically select service when URL contains:
+   *
+   * /book-service?service=SERVICE_ID
+   */
+  useEffect(() => {
+    if (!serviceFromUrl || services.length === 0) {
+      return;
     }
-  };
 
-  fetchServices();
+    const selectedService = services.find(
+      (service) => service._id === serviceFromUrl
+    );
 
-  return () => {
-    mounted = false;
-  };
-}, []);
+    if (!selectedService) {
+      return;
+    }
 
-useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFormData((prev) => {
+      /*
+       * Avoid unnecessary state update if the service is
+       * already selected.
+       */
+      if (
+        prev.serviceId === selectedService._id &&
+        prev.serviceName === selectedService.title
+      ) {
+        return prev;
+      }
 
-  if (
-    serviceFromUrl &&
-    services.length > 0
-  ) {
-
-    const selectedService =
-      services.find(
-        (service) =>
-          service._id ===
-          serviceFromUrl
-      );
-
-    if (selectedService) {
-
-      setFormData((prev) => ({
+      return {
         ...prev,
+        serviceId: selectedService._id,
+        serviceName: selectedService.title,
+      };
+    });
+  }, [serviceFromUrl, services]);
 
-        serviceId:
-          selectedService._id,
+  /*
+   * Fetch booking availability.
+   */
+  useEffect(() => {
+    const controller = new AbortController();
 
-        serviceName:
-          selectedService.title,
-      }));
+    const fetchAvailability = async () => {
+      try {
+        const response = await fetch("/api/availability", {
+          signal: controller.signal,
+        });
 
+        if (!response.ok) {
+          return;
+        }
+
+        const data = await response.json();
+
+        setBlockedDates(
+          Array.isArray(data?.blockedDates)
+            ? data.blockedDates
+            : []
+        );
+
+        setBlockedTimeSlots(
+          Array.isArray(data?.blockedTimeSlots)
+            ? data.blockedTimeSlots
+            : []
+        );
+
+        setBookedSlots(
+          Array.isArray(data?.bookedSlots)
+            ? data.bookedSlots
+            : []
+        );
+      } catch (error) {
+        if (error?.name !== "AbortError") {
+          console.error(
+            "Failed to fetch availability:",
+            error
+          );
+        }
+      }
+    };
+
+    fetchAvailability();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  /*
+   * Vehicle validation.
+   */
+  const validateVehicleStep = () => {
+    const newErrors = {};
+
+    if (!formData.vehicleMake.trim()) {
+      newErrors.vehicleMake =
+        "Vehicle make is required";
     }
 
-  }
-
-}, [
-  serviceFromUrl,
-  services,
-]);
-
-
-useEffect(() => {
-  let mounted = true;
-
-  const fetchBlockedDates = async () => {
-    try {
-      const res = await fetch("/api/availability");
-
-      if (!res.ok) return;
-
-      const data = await res.json();
-
- if (mounted) {
-  setBlockedDates(data.blockedDates);
-  setBlockedTimeSlots(data.blockedTimeSlots);
-  setBookedSlots(data.bookedSlots);
-}
-    } catch (error) {
-      console.error(error);
+    if (!formData.vehicleModel.trim()) {
+      newErrors.vehicleModel =
+        "Vehicle model is required";
     }
+
+    if (!formData.vehicleYear.trim()) {
+      newErrors.vehicleYear =
+        "Vehicle year is required";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
   };
 
-  fetchBlockedDates();
+  /*
+   * Customer validation.
+   */
+  const validateCustomerStep = () => {
+    const newErrors = {};
 
-  return () => {
-    mounted = false;
+    if (!formData.customerName.trim()) {
+      newErrors.customerName =
+        "Full name is required";
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone =
+        "Phone number is required";
+    }
+
+    if (
+      formData.email &&
+      !/^\S+@\S+\.\S+$/.test(formData.email)
+    ) {
+      newErrors.email =
+        "Invalid email address";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
   };
-}, []);
 
+  /*
+   * Service validation.
+   */
+  const validateServiceStep = () => {
+    const newErrors = {};
 
-const validateVehicleStep = () => {
-  const newErrors = {};
+    if (!formData.serviceId) {
+      newErrors.serviceId =
+        "Please select a service";
+    }
 
-  if (!formData.vehicleMake.trim()) {
-    newErrors.vehicleMake =
-      "Vehicle make is required";
-  }
+    setErrors(newErrors);
 
-  if (!formData.vehicleModel.trim()) {
-    newErrors.vehicleModel =
-      "Vehicle model is required";
-  }
+    return Object.keys(newErrors).length === 0;
+  };
 
-  if (!formData.vehicleYear.trim()) {
-    newErrors.vehicleYear =
-      "Vehicle year is required";
-  }
+  /*
+   * Location + appointment validation.
+   */
+  const validateLocationStep = () => {
+    const newErrors = {};
 
+    if (!formData.address.trim()) {
+      newErrors.address =
+        "Address is required";
+    }
 
+    if (!formData.suburb.trim()) {
+      newErrors.suburb =
+        "Suburb is required";
+    }
 
-  setErrors(newErrors);
+    if (!formData.postcode.trim()) {
+      newErrors.postcode =
+        "Postcode is required";
+    }
 
-  return Object.keys(newErrors)
-    .length === 0;
-};
+    if (!formData.state) {
+      newErrors.state =
+        "Please select a service area";
+    }
 
-const validateCustomerStep = () => {
-  const newErrors = {};
+    if (!formData.preferredDate) {
+      newErrors.preferredDate =
+        "Please select a date";
+    }
 
-  if (!formData.customerName.trim()) {
-    newErrors.customerName =
-      "Full name is required";
-  }
+    if (!formData.preferredTime) {
+      newErrors.preferredTime =
+        "Please select a time";
+    }
 
-  if (!formData.phone.trim()) {
-    newErrors.phone =
-      "Phone number is required";
-  }
-
-  if (
-    formData.email &&
-    !/^\S+@\S+\.\S+$/.test(
-      formData.email
-    )
-  ) {
-    newErrors.email =
-      "Invalid email address";
-  }
-
-  setErrors(newErrors);
-
-  return Object.keys(newErrors)
-    .length === 0;
-};
-
-const validateServiceStep = () => {
-  const newErrors = {};
-
-  if (!formData.serviceId) {
-    newErrors.serviceId =
-      "Please select a service";
-  }
-
-  setErrors(newErrors);
-
-  return Object.keys(newErrors)
-    .length === 0;
-};
-
-const validateLocationStep = () => {
-
-  const newErrors = {};
-
-
-  if (!formData.address.trim()) {
-  newErrors.address =
-    "Address is required";
-}
-
-if (!formData.suburb.trim()) {
-  newErrors.suburb =
-    "Suburb is required";
-}
-
-if (!formData.postcode.trim()) {
-  newErrors.postcode =
-    "Postcode is required";
-}
-
-if (!formData.state) {
-  newErrors.state =
-    "Please select a service area";
-}
-
-  if (!formData.preferredDate) {
-    newErrors.preferredDate =
-      "Please select a date";
-  }
-
-  if (!formData.preferredTime) {
-    newErrors.preferredTime =
-      "Please select a time";
-  }
-
-  const isBlockedDate =
-    blockedDates.some(
+    const isBlockedDate = blockedDates.some(
       (item) =>
-        item.date.split("T")[0] ===
+        item.date?.split("T")[0] ===
         formData.preferredDate
     );
 
-  if (isBlockedDate) {
-    newErrors.preferredDate =
-      "This date is unavailable";
-  }
+    if (isBlockedDate) {
+      newErrors.preferredDate =
+        "This date is unavailable";
+    }
 
-  const isBlockedSlot =
-  blockedTimeSlots.some(
-    (item) =>
-      item.date === formData.preferredDate &&
-      item.slot === formData.preferredTime
+    const isBlockedSlot = blockedTimeSlots.some(
+      (item) =>
+        item.date === formData.preferredDate &&
+        item.slot === formData.preferredTime
+    );
+
+    if (isBlockedSlot) {
+      newErrors.preferredTime =
+        "This time slot has been blocked.";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  /*
+   * Step navigation.
+   */
+  const handleVehicleNext = () => {
+    if (validateVehicleStep()) {
+      handleNextStep();
+    }
+  };
+
+  const handleCustomerNext = () => {
+    if (validateCustomerStep()) {
+      handleNextStep();
+    }
+  };
+
+  const handleServiceNext = () => {
+    if (validateServiceStep()) {
+      handleNextStep();
+    }
+  };
+
+  const handleLocationNext = () => {
+    if (validateLocationStep()) {
+      reviewBooking();
+    }
+  };
+
+  return (
+    <div>
+      {/* Progress */}
+
+      <div
+        id="booking-top"
+        ref={progressRef}
+      >
+        <ProgressBar step={step} />
+      </div>
+
+      {/* Step 1 */}
+
+      {step === 1 && (
+        <VehicleStep
+          formData={formData}
+          setFormData={setFormData}
+          errors={errors}
+          nextStep={handleVehicleNext}
+        />
+      )}
+
+      {/* Step 2 */}
+
+      {step === 2 && (
+        <CustomerStep
+          formData={formData}
+          setFormData={setFormData}
+          errors={errors}
+          prevStep={() => setStep(1)}
+          nextStep={handleCustomerNext}
+        />
+      )}
+
+      {/* Step 3 */}
+
+      {step === 3 && (
+        <ServiceDetailsStep
+          formData={formData}
+          setFormData={setFormData}
+          services={services}
+          errors={errors}
+          prevStep={() => setStep(2)}
+          nextStep={handleServiceNext}
+        />
+      )}
+
+      {/* Step 4 */}
+
+      {step === 4 && (
+        <LocationStep
+          formData={formData}
+          setFormData={setFormData}
+          errors={errors}
+          blockedDates={blockedDates}
+          blockedTimeSlots={blockedTimeSlots}
+          bookedSlots={bookedSlots}
+          prevStep={() => setStep(3)}
+          nextStep={handleLocationNext}
+        />
+      )}
+    </div>
   );
-
-if (isBlockedSlot) {
-  newErrors.preferredTime =
-    "This time slot has been blocked.";
-}
-
-  setErrors(newErrors);
-
-  return Object.keys(newErrors)
-    .length === 0;
-};
-const handleVehicleNext = () => {
-  if (validateVehicleStep()) {
-    handleNextStep();
-  }
-};
-
-const handleCustomerNext = () => {
-  if (validateCustomerStep()) {
-    handleNextStep();
-  }
-};
-
-const handleServiceNext = () => {
-  if (validateServiceStep()) {
-    handleNextStep();
-  }
-};
-
-const handleLocationNext = () => {
-  if (validateLocationStep()) {
-    reviewBooking();
-  }
-};
-
-return ( <div>
-
-
-  <div id="booking-top" ref={progressRef}>
-  <ProgressBar step={step} />
-</div>
-
-  {step === 1 && (
-<VehicleStep
-  formData={formData}
-  setFormData={setFormData}
-  errors={errors}
-  nextStep={handleVehicleNext}
-/>
-  )}
-
-  {step === 2 && (
-<CustomerStep
-  formData={formData}
-  setFormData={setFormData}
-  errors={errors}
-  prevStep={() => setStep(1)}
-  nextStep={handleCustomerNext}
-/>
-  )}
-
-
-{step === 3 && (
-  <ServiceDetailsStep
-  formData={formData}
-  setFormData={setFormData}
-  services={services}
-  errors={errors}
-  prevStep={() => setStep(2)}
-  nextStep={handleServiceNext}
-/>
-)}
-
-
-
-{step === 4 && (
-<LocationStep
-  formData={formData}
-  setFormData={setFormData}
-  errors={errors}
-  blockedDates={blockedDates}
-  blockedTimeSlots={blockedTimeSlots}
-  bookedSlots={bookedSlots}
-  prevStep={() => setStep(3)}
-  nextStep={handleLocationNext}
-/>
-)}
-
-
-</div>
-
-
-);
 }
