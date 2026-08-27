@@ -6,6 +6,8 @@ import BlogsPage from "./BlogsPage";
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata() {
   return {
     title: "ACar Maintenance Tips & Guides | Mechanic Near You",
