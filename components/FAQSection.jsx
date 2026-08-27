@@ -1,102 +1,117 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Plus,
-  Minus,
-} from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    question: "Can you service my car without affecting the manufacturer’s warranty?",
-    answer: "Yes. We can carry out servicing in line with the manufacturer’s service requirements using quality parts and quality engine oil where appropriate. If your vehicle is still covered by a manufacturer’s warranty, let us know when booking so we can discuss the required service and ensure the correct maintenance is completed."
+    question:
+      "Can you service my car without affecting the manufacturer’s warranty?",
+    answer:
+      "Yes. We can carry out servicing in line with the manufacturer’s service requirements using quality parts and quality engine oil where appropriate. If your vehicle is still covered by a manufacturer’s warranty, let us know when booking so we can discuss the required service and ensure the correct maintenance is completed.",
   },
   {
     question: "Do you provide logbook servicing?",
-    answer: "Yes. We provide logbook servicing for most makes and models according to the manufacturer’s recommended service schedule. During a logbook service, we inspect important components, replace required filters and fluids, and carry out routine maintenance."
+    answer:
+      "Yes. We provide logbook servicing for most makes and models according to the manufacturer’s recommended service schedule. During a logbook service, we inspect important components, replace required filters and fluids, and carry out routine maintenance.",
   },
   {
     question: "Can you come to my home or workplace?",
-    answer: "Yes. Our mobile mechanic service is designed for your convenience. We come to your home, workplace, or another suitable location to complete servicing, repairs, battery replacements, and diagnostics."
+    answer:
+      "Yes. Our mobile mechanic service is designed for your convenience. We come to your home, workplace, or another suitable location to complete servicing, repairs, battery replacements, and diagnostics.",
   },
   {
     question: "Do I need to tow my car if it won’t start?",
-    answer: "Not always. We can come to your location and inspect the problem on-site. Many no-start issues, such as flat batteries or starter faults, can often be diagnosed and repaired where the vehicle is parked."
+    answer:
+      "Not always. We can come to your location and inspect the problem on-site. Many no-start issues, such as flat batteries or starter faults, can often be diagnosed and repaired where the vehicle is parked.",
   },
   {
     question: "What payment methods do you accept?",
-    answer: "We accept a variety of payment methods for your convenience, including cash, major debit and credit cards, bank transfer, and other available electronic payment options."
+    answer:
+      "We accept a variety of payment methods for your convenience, including cash, major debit and credit cards, bank transfer, and other available electronic payment options.",
   },
   {
     question: "Can you clear my check engine light?",
-    answer: "Yes. We can diagnose the reason your check engine light has come on using professional diagnostic equipment. Once the underlying issue is resolved, we can clear the fault codes."
+    answer:
+      "Yes. We can diagnose the reason your check engine light has come on using professional diagnostic equipment. Once the underlying issue is resolved, we can clear the fault codes.",
   },
   {
     question: "Do you diagnose electrical faults?",
-    answer: "Yes. We diagnose a wide range of automotive electrical faults, including battery problems, charging system faults, wiring issues, sensors, and starting problems."
+    answer:
+      "Yes. We diagnose a wide range of automotive electrical faults, including battery problems, charging system faults, wiring issues, sensors, and starting problems.",
   },
   {
     question: "Can you replace alternators and starter motors?",
-    answer: "Yes. We replace faulty alternators and starter motors for most makes and models after carrying out appropriate testing to confirm the fault."
+    answer:
+      "Yes. We replace faulty alternators and starter motors for most makes and models after carrying out appropriate testing to confirm the fault.",
   },
   {
     question: "Do you replace spark plugs and ignition coils?",
-    answer: "Yes. We replace worn spark plugs and faulty ignition coils on most petrol vehicles to ensure smooth engine performance and fuel efficiency."
+    answer:
+      "Yes. We replace worn spark plugs and faulty ignition coils on most petrol vehicles to ensure smooth engine performance and fuel efficiency.",
   },
   {
     question: "Can you replace radiators, hoses, and thermostats?",
-    answer: "Yes. We repair and replace cooling system components to help prevent engine overheating and potential engine damage."
+    answer:
+      "Yes. We repair and replace cooling system components to help prevent engine overheating and potential engine damage.",
   },
   {
     question: "Do you repair cooling system problems and overheating issues?",
-    answer: "Yes. We diagnose and repair common cooling system faults, including coolant leaks, thermostat failures, radiator issues, and water pump problems."
+    answer:
+      "Yes. We diagnose and repair common cooling system faults, including coolant leaks, thermostat failures, radiator issues, and water pump problems.",
   },
   {
     question: "Can you replace drive belts and serpentine belts?",
-    answer: "Yes. We replace worn or damaged drive belts and serpentine belts before they fail completely to help avoid unexpected breakdowns."
+    answer:
+      "Yes. We replace worn or damaged drive belts and serpentine belts before they fail completely to help avoid unexpected breakdowns.",
   },
   {
     question: "Can you replace engine mounts and suspension bushes?",
-    answer: "Yes. We replace worn engine mounts, suspension bushes, and other suspension components that affect vehicle comfort and handling."
+    answer:
+      "Yes. We replace worn engine mounts, suspension bushes, and other suspension components that affect vehicle comfort and handling.",
   },
   {
     question: "Do you repair steering and suspension problems?",
-    answer: "Yes. We diagnose and repair a wide range of steering and suspension faults, including knocking noises, vibration, and poor handling."
+    answer:
+      "Yes. We diagnose and repair a wide range of steering and suspension faults, including knocking noises, vibration, and poor handling.",
   },
   {
     question: "Can you replace wheel bearings and CV shafts?",
-    answer: "Yes. We replace worn wheel bearings and damaged CV shafts on many makes and models using quality replacement parts."
+    answer:
+      "Yes. We replace worn wheel bearings and damaged CV shafts on many makes and models using quality replacement parts.",
   },
   {
     question: "Do you replace brake pads, brake rotors, and brake fluid?",
-    answer: "Yes. We provide complete brake servicing, including brake pad and rotor replacement, brake fluid flushing, and system diagnosis."
+    answer:
+      "Yes. We provide complete brake servicing, including brake pad and rotor replacement, brake fluid flushing, and system diagnosis.",
   },
   {
     question: "Can you perform pre-purchase vehicle inspections?",
-    answer: "Yes. We provide pre-purchase vehicle inspections to help you make informed decisions, checking important mechanical components for visible faults."
+    answer:
+      "Yes. We provide pre-purchase vehicle inspections to help you make informed decisions, checking important mechanical components for visible faults.",
   },
   {
     question: "Do you offer fleet servicing for businesses?",
-    answer: "Yes. We provide servicing and repairs for business fleets and work vehicles at your location to minimise downtime."
-  }
+    answer:
+      "Yes. We provide servicing and repairs for business fleets and work vehicles at your location to minimise downtime.",
+  },
 ];
 
 export default function FAQSection() {
+  const [openIndex, setOpenIndex] = useState(null);
 
-  const [openIndex,
-    setOpenIndex] =
-    useState(null);
-
-  
+  const toggleFAQ = (index) => {
+    setOpenIndex((currentIndex) =>
+      currentIndex === index ? null : index
+    );
+  };
 
   return (
-    <section id="faq"
-      className="
-        relative
-        overflow-hidden
-        py-24
-      "
+    <section
+      id="faq"
+      className="relative overflow-hidden py-24"
     >
+      {/* Background Glow */}
 
       <div
         className="
@@ -109,19 +124,13 @@ export default function FAQSection() {
           bg-blue-600/10
           blur-[40px]
         "
+        aria-hidden="true"
       />
 
-      <div
-        className="
-          mx-auto
-          max-w-5xl
-          px-6
-          lg:px-8
-        "
-      >
+      <div className="mx-auto max-w-5xl px-6 lg:px-8">
+        {/* Header */}
 
         <div className="text-center">
-
           <span
             className="
               inline-flex
@@ -148,8 +157,7 @@ export default function FAQSection() {
               md:text-6xl
             "
           >
-            Frequently Asked
-            Questions
+            Frequently Asked Questions
           </h2>
 
           <p
@@ -160,114 +168,91 @@ export default function FAQSection() {
               text-zinc-400
             "
           >
-            Everything you need
-            to know about our
-            mobile mechanic services.
+            Everything you need to know about our mobile mechanic
+            services.
           </p>
-
         </div>
 
-        <div className="mt-16 space-y-4">          {faqs.map((faq, index) => (
+        {/* FAQ List */}
 
-            <div
-              key={index}
-              className="
-                overflow-hidden
-                rounded-3xl
-                border
-                border-white/10
-                bg-zinc-900/50
-               
-              "
-            >
+        <div className="mt-16 space-y-4">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
 
-              <button
-              aria-expanded={openIndex === index}
-                onClick={() =>
-                  setOpenIndex(
-                    openIndex === index
-                      ? null
-                      : index
-                  )
-                }
+            return (
+              <div
+                key={faq.question}
                 className="
-                  flex
-                  min-h-[88px]
-                  w-full
-                  items-center
-                  justify-between
-                  p-6
-                  text-left
+                  overflow-hidden
+                  rounded-3xl
+                  border
+                  border-white/10
+                  bg-zinc-900/50
                 "
               >
-
-                <h3
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
+                  onClick={() => toggleFAQ(index)}
                   className="
-                    flex-1
-                    pr-5
-                    text-lg
-                    font-semibold
-                    leading-relaxed
-                    text-white
+                    flex
+                    min-h-[88px]
+                    w-full
+                    items-center
+                    justify-between
+                    p-6
+                    text-left
                   "
                 >
-                  {faq.question}
-                </h3>
-
-                {openIndex === index ? (
-
-                  <Minus
-                    size={22}
+                  <h3
                     className="
-                      shrink-0
-                      text-blue-400
-                    "
-                  />
-
-                ) : (
-
-                  <Plus
-                    size={22}
-                    className="
-                      shrink-0
-                      text-blue-400
-                    "
-                  />
-
-                )}
-
-              </button>
-
-              {openIndex === index && (
-
-                <div
-                  className="
-                    border-t
-                    border-white/10
-                    px-6
-                    py-5
-                  "
-                >
-                  <p
-                    className="
+                      flex-1
+                      pr-5
+                      text-lg
+                      font-semibold
                       leading-relaxed
-                      text-zinc-400
+                      text-white
                     "
                   >
-                    {faq.answer}
-                  </p>
-                </div>
+                    {faq.question}
+                  </h3>
 
-              )}
+                  {isOpen ? (
+                    <Minus
+                      size={22}
+                      aria-hidden="true"
+                      className="shrink-0 text-blue-400"
+                    />
+                  ) : (
+                    <Plus
+                      size={22}
+                      aria-hidden="true"
+                      className="shrink-0 text-blue-400"
+                    />
+                  )}
+                </button>
 
-            </div>
-
-          ))}
-
+                {isOpen && (
+                  <div
+                    id={`faq-answer-${index}`}
+                    className="
+                      border-t
+                      border-white/10
+                      px-6
+                      py-5
+                    "
+                  >
+                    <p className="leading-relaxed text-zinc-400">
+                      {faq.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
-
       </div>
-
     </section>
   );
 }

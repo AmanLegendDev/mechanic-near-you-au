@@ -19,7 +19,6 @@ export default function WebsiteSchema() {
     publisher: {
       "@id": "https://mechanicnearyou.com.au/#organization",
     },
-
   };
 
   return (

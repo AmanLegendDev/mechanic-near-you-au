@@ -44,6 +44,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  // Prevent background scrolling while mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
 
@@ -52,10 +53,11 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
+  // Close mobile menu with Escape key
   useEffect(() => {
     if (!isOpen) return;
 
-   const handleEscape = (event) => {
+    const handleEscape = (event) => {
       if (event.key === "Escape") {
         setIsOpen(false);
       }
@@ -74,10 +76,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* =========================
-          HEADER
-      ========================== */}
-
+      {/* Header */}
       <header className="fixed left-0 top-0 z-50 w-full">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <nav
@@ -85,7 +84,6 @@ export default function Navbar() {
             aria-label="Main navigation"
           >
             {/* Logo */}
-
             <Link
               href="/"
               aria-label="Mechanic Near You home"
@@ -109,10 +107,7 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* =========================
-                DESKTOP NAV
-            ========================== */}
-
+            {/* Desktop Navigation */}
             <div className="hidden items-center gap-14 lg:flex">
               {navLinks.map((item) => (
                 <Link
@@ -133,13 +128,9 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* =========================
-                RIGHT ACTIONS
-            ========================== */}
-
+            {/* Right Actions */}
             <div className="flex items-center gap-2 lg:gap-4">
               {/* Desktop CTA */}
-
               <Link
                 href="/book-service"
                 aria-label="Book mobile mechanic service"
@@ -172,8 +163,7 @@ export default function Navbar() {
               </Link>
 
               {/* Mobile Call */}
-
-              <Link
+              <a
                 href="tel:+61406396397"
                 aria-label="Call Mechanic Near You"
                 className="
@@ -195,10 +185,9 @@ export default function Navbar() {
                   size={16}
                   aria-hidden="true"
                 />
-              </Link>
+              </a>
 
               {/* Mobile Menu Button */}
-
               <button
                 type="button"
                 aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -238,14 +227,10 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* =========================
-          MOBILE MENU
-      ========================== */}
-
+      {/* Mobile Menu */}
       {isOpen && (
         <>
           {/* Backdrop */}
-
           <button
             type="button"
             aria-label="Close menu"
@@ -260,8 +245,7 @@ export default function Navbar() {
             "
           />
 
-          {/* Menu */}
-
+          {/* Mobile Drawer */}
           <aside
             id="mobile-navigation"
             className="
@@ -281,7 +265,6 @@ export default function Navbar() {
             aria-label="Mobile navigation"
           >
             {/* Menu Header */}
-
             <div
               className="
                 flex
@@ -329,7 +312,6 @@ export default function Navbar() {
             </div>
 
             {/* Links */}
-
             <div className="flex flex-col px-6 py-8">
               {navLinks.map((item) => (
                 <Link
@@ -353,7 +335,6 @@ export default function Navbar() {
               ))}
 
               {/* CTA Buttons */}
-
               <div className="mt-8 flex flex-col gap-4">
                 <Link
                   href="/book-service"
@@ -377,7 +358,7 @@ export default function Navbar() {
                   BOOK SERVICE
                 </Link>
 
-                <Link
+                <a
                   href="tel:+61406396397"
                   aria-label="Call Mechanic Near You"
                   className="
@@ -403,7 +384,7 @@ export default function Navbar() {
                   />
 
                   CALL NOW
-                </Link>
+                </a>
 
                 <div
                   className="

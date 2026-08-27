@@ -1,9 +1,6 @@
 import {
   Space_Grotesk,
   Manrope,
-  Great_Vibes,
-  Italianno,
-  Bebas_Neue,
   Cinzel,
 } from "next/font/google";
 
@@ -20,19 +17,4 @@ export const manrope = Manrope({
 export const cinzel = Cinzel({
   subsets: ["latin"],
   weight: ["600", "700"],
-});
-
-export const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-export const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-export const italianno = Italianno({
-  subsets: ["latin"],
-  weight: "400",
 });

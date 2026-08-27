@@ -1,5 +1,5 @@
-
 import { serviceAreas } from "@/data/serviceAreas";
+
 export default function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
@@ -28,99 +28,93 @@ export default function LocalBusinessSchema() {
       "@type": "PostalAddress",
       addressLocality: "Melbourne",
       addressRegion: "Victoria",
-      postalCode: "",
       addressCountry: "AU",
     },
 
-
     geo: {
-  "@type": "GeoCoordinates",
-  latitude: -37.8136,
-  longitude: 144.9631,
-},
+      "@type": "GeoCoordinates",
+      latitude: -37.8136,
+      longitude: 144.9631,
+    },
 
     areaServed: [
-  {
-    "@type": "City",
-    name: "Melbourne",
-  },
-  ...serviceAreas.map((area) => ({
-    "@type": "City",
-    name: area.name,
-  })),
-],
+      {
+        "@type": "City",
+        name: "Melbourne",
+      },
+
+      ...serviceAreas.map((area) => ({
+        "@type": "City",
+        name: area.name,
+      })),
+    ],
 
     hasMap:
-      "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
-
-    sameAs: [
-      "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
-    ],
+      "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw",
 
     contactPoint: {
       "@type": "ContactPoint",
-
       telephone: "+61406396397",
-
       contactType: "customer service",
-
       areaServed: "AU",
-
       availableLanguage: "English",
     },
 
     hasOfferCatalog: {
-  "@type": "OfferCatalog",
-  name: "Mechanic Near You Services",
-  itemListElement: [
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Emergency Roadside Assistance",
-      },
+      "@type": "OfferCatalog",
+      name: "Mechanic Near You Services",
+
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Emergency Roadside Assistance",
+          },
+        },
+
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Battery Replacement",
+          },
+        },
+
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Brake Repairs",
+          },
+        },
+
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Logbook Servicing",
+          },
+        },
+
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Pre Purchase Vehicle Inspection",
+          },
+        },
+
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Car Diagnostics",
+          },
+        },
+      ],
     },
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Battery Replacement",
-      },
-    },
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Brake Repairs",
-      },
-    },
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Logbook Servicing",
-      },
-    },
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Pre Purchase Vehicle Inspection",
-      },
-    },
-    {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Car Diagnostics",
-      },
-    },
-  ],
-},
   };
-
-
-  
 
   return (
     <script

@@ -41,10 +41,6 @@ export default function WebPageSchema({
       "@type": "ImageObject",
       url: "https://mechanicnearyou.com.au/og-image.jpg",
     },
-
-   
-
-    dateModified: new Date().toISOString(),
   };
 
   return (

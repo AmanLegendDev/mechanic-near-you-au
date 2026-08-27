@@ -1,4 +1,3 @@
-
 import {
   Phone,
   ShieldAlert,
@@ -13,9 +12,9 @@ export default function EmergencyAssistance() {
         py-20
       "
     >
-      {/* Glow */}
-
+      {/* Background Glow */}
       <div
+        aria-hidden="true"
         className="
           absolute
           left-1/2
@@ -54,7 +53,6 @@ export default function EmergencyAssistance() {
           "
         >
           {/* Badge */}
-
           <div
             className="
               inline-flex
@@ -71,7 +69,10 @@ export default function EmergencyAssistance() {
               text-blue-300
             "
           >
-            <ShieldAlert size={16} aria-hidden="true" />
+            <ShieldAlert
+              size={16}
+              aria-hidden="true"
+            />
 
             Emergency Assistance
           </div>
@@ -87,10 +88,8 @@ export default function EmergencyAssistance() {
               lg:justify-between
             "
           >
-            {/* Left */}
-
+            {/* Content */}
             <div className="max-w-2xl">
-
               <h2
                 className="
                   text-4xl
@@ -102,7 +101,6 @@ export default function EmergencyAssistance() {
               >
                 Vehicle Breakdown?
                 <br />
-
                 We Come To You.
               </h2>
 
@@ -114,21 +112,16 @@ export default function EmergencyAssistance() {
                   text-zinc-400
                 "
               >
-                Stranded at home,
-                work or roadside?
+                Stranded at home, work or roadside?
 
-                Our mobile mechanic
-                service provides fast,
-                professional assistance
-                across Melbourne West
-                to help get you back
+                Our mobile mechanic service provides
+                fast, professional assistance across
+                Melbourne West to help get you back
                 on the road quickly.
               </p>
-
             </div>
 
-            {/* Right */}
-
+            {/* Call CTA */}
             <div
               className="
                 flex
@@ -157,7 +150,10 @@ export default function EmergencyAssistance() {
                   hover:shadow-[0_0_40px_rgba(37,99,235,0.4)]
                 "
               >
-                <Phone size={20} aria-hidden="true" />
+                <Phone
+                  size={20}
+                  aria-hidden="true"
+                />
 
                 Call Now
               </a>
@@ -169,12 +165,9 @@ export default function EmergencyAssistance() {
                   text-zinc-500
                 "
               >
-                Fast response when
-                available
+                Fast response when available
               </p>
-
             </div>
-
           </div>
         </div>
       </div>

@@ -1,49 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  formatMelbourneDate,
-  formatMelbourneDateTime,
-} from "@/app/lib/timezone";
+
 import LatestBlogsCarousel from "@/components/LatestBlogsCarousel";
 
-export default function LatestBlogs({
- blogs,
-}) {
-
-  
-
+export default function LatestBlogs({ blogs }) {
   if (!blogs?.length) {
-  return null;
-}
-
+    return null;
+  }
 
   return (
-
-    <section
-      className="
-        bg-black
-        py-24
-      "
-    >
-
-      <div
-        className="
-          mx-auto
-          max-w-7xl
-          px-5
-        "
-      >
-
+    <section className="bg-black py-24">
+      <div className="mx-auto max-w-7xl px-5">
         {/* Header */}
 
-        <div
-          className="
-            mx-auto
-            max-w-3xl
-            text-center
-          "
-        >
-
+        <div className="mx-auto max-w-3xl text-center">
           <span
             className="
               inline-flex
@@ -70,8 +39,7 @@ export default function LatestBlogs({
               md:text-5xl
             "
           >
-            Expert Vehicle Tips &
-            Maintenance Guides
+            Expert Vehicle Tips & Maintenance Guides
           </h2>
 
           <p
@@ -82,31 +50,20 @@ export default function LatestBlogs({
               text-zinc-400
             "
           >
-            Helpful vehicle maintenance
-            tips, servicing guides and
-            automotive advice from
-            professional mobile mechanics.
+            Helpful vehicle maintenance tips, servicing guides and
+            automotive advice from professional mobile mechanics.
           </p>
-
         </div>
 
-        {/* Cards */}
+        {/* Blog Cards */}
 
-       <div className="mt-16">
-  <LatestBlogsCarousel
-    blogs={blogs}
-  />
-</div>
+        <div className="mt-16">
+          <LatestBlogsCarousel blogs={blogs} />
+        </div>
 
         {/* CTA */}
 
-        <div
-          className="
-            mt-14
-            text-center
-          "
-        >
-
+        <div className="mt-14 text-center">
           <Link
             href="/blogs"
             className="
@@ -128,13 +85,8 @@ export default function LatestBlogs({
           >
             View All Blogs
           </Link>
-
         </div>
-
       </div>
-
     </section>
-
   );
-
-}   
+}

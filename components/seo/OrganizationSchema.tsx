@@ -31,10 +31,6 @@ export default function OrganizationSchema() {
       addressRegion: "Victoria",
       addressCountry: "AU",
     },
-
-    sameAs: [
-      "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
-    ],
   };
 
   return (

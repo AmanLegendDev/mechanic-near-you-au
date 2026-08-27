@@ -1,4 +1,3 @@
-
 import {
   Phone,
   Mail,
@@ -9,17 +8,16 @@ import {
 export default function ContactSection() {
   return (
     <section
-    id="contact"
+      id="contact"
       className="
         relative
         overflow-hidden
         py-24
       "
     >
-
-      {/* Glow */}
-
+      {/* Background Glow */}
       <div
+        aria-hidden="true"
         className="
           absolute
           left-0
@@ -32,6 +30,7 @@ export default function ContactSection() {
       />
 
       <div
+        aria-hidden="true"
         className="
           absolute
           right-0
@@ -39,25 +38,23 @@ export default function ContactSection() {
           h-96
           w-96
           bg-blue-500/10
-        blur-[40px]
+          blur-[40px]
         "
       />
 
       <div
         className="
           mx-auto
-max-w-7xl
-px-6
-lg:px-8
+          max-w-7xl
+          px-6
+          lg:px-8
         "
       >
-
-        {/* Heading */}
-
+        {/* Header */}
         <div className="text-center">
-
           <span
             className="
+              inline-flex
               rounded-full
               border
               border-blue-500/20
@@ -97,11 +94,9 @@ lg:px-8
             assistance, diagnostics and
             general enquiries.
           </p>
-
         </div>
 
-        {/* Cards */}
-
+        {/* Contact Cards */}
         <div
           className="
             mt-16
@@ -110,26 +105,23 @@ lg:px-8
             md:grid-cols-3
           "
         >
-
           {/* Phone */}
-
           <a
             href="tel:+61406396397"
+            aria-label="Call Mechanic Near You"
             className="
               group
               rounded-[32px]
               border
               border-white/10
-              
+              bg-zinc-900/50
               p-8
-             bg-zinc-900/50
               transition-all
               duration-300
-              hover:border-blue-500/30
               hover:-translate-y-1
+              hover:border-blue-500/30
             "
           >
-
             <div
               className="
                 flex
@@ -142,7 +134,10 @@ lg:px-8
                 text-blue-400
               "
             >
-              <Phone size={26} />
+              <Phone
+                size={26}
+                aria-hidden="true"
+              />
             </div>
 
             <h3
@@ -179,6 +174,7 @@ lg:px-8
 
               <ArrowRight
                 size={18}
+                aria-hidden="true"
                 className="
                   transition-transform
                   duration-300
@@ -186,13 +182,12 @@ lg:px-8
                 "
               />
             </div>
-
           </a>
 
           {/* Email */}
-
           <a
-            href="mailto:ankitbedi176@gmail.com"
+            href="mailto:infomechanicnearyou@gmail.com"
+            aria-label="Email Mechanic Near You"
             className="
               group
               rounded-[32px]
@@ -200,14 +195,12 @@ lg:px-8
               border-white/10
               bg-zinc-900/50
               p-8
-              
               transition-all
               duration-300
-              hover:border-blue-500/30
               hover:-translate-y-1
+              hover:border-blue-500/30
             "
           >
-
             <div
               className="
                 flex
@@ -220,7 +213,10 @@ lg:px-8
                 text-blue-400
               "
             >
-              <Mail size={26} />
+              <Mail
+                size={26}
+                aria-hidden="true"
+              />
             </div>
 
             <h3
@@ -250,26 +246,26 @@ lg:px-8
                 flex
                 items-center
                 gap-2
-                text-blue-400
                 break-all
+                text-blue-400
               "
             >
               infomechanicnearyou@gmail.com
 
               <ArrowRight
                 size={18}
+                aria-hidden="true"
                 className="
+                  shrink-0
                   transition-transform
                   duration-300
                   group-hover:translate-x-2
                 "
               />
             </div>
-
           </a>
 
           {/* Service Area */}
-
           <div
             className="
               rounded-[32px]
@@ -277,10 +273,8 @@ lg:px-8
               border-white/10
               bg-zinc-900/50
               p-8
-              
             "
           >
-
             <div
               className="
                 flex
@@ -293,7 +287,10 @@ lg:px-8
                 text-blue-400
               "
             >
-              <MapPin size={26} />
+              <MapPin
+                size={26}
+                aria-hidden="true"
+              />
             </div>
 
             <h3
@@ -314,9 +311,8 @@ lg:px-8
               "
             >
               Wyndham Vale, Werribee,
-              Hoppers Crossing,
-              Tarneit, Point Cook
-              & Eynesbury.
+              Hoppers Crossing, Tarneit,
+              Point Cook & Eynesbury.
             </p>
 
             <div
@@ -327,13 +323,9 @@ lg:px-8
             >
               Mobile Service Coverage
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

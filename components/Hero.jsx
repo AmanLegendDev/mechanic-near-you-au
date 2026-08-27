@@ -1,11 +1,8 @@
-
-
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react"
 import Image from "next/image";
+import { ArrowRight, Phone } from "lucide-react";
 
 import Nav from "./Nav";
-
 import { cinzel } from "@/app/fonts";
 
 export default function Hero() {
@@ -13,115 +10,131 @@ export default function Hero() {
     <>
       <Nav />
 
-      <section id="home" className="relative min-h-[90vh] md:min-h-screen overflow-hidden">
-        {/* Background */}
- <Image
-  src="/hero-bg.jpg"
-  alt="Mobile mechanic servicing a vehicle in Melbourne"
-  fill
-  priority
-  sizes="100vw"
-  quality={70}
-  className="object-cover"
-  fetchPriority="high"
-/>
+      <section
+        id="home"
+        className="
+          relative
+          min-h-[90vh]
+          overflow-hidden
+          md:min-h-screen
+        "
+      >
+        {/* Hero Background */}
+        <Image
+          src="/hero-bg.jpg"
+          alt="Mobile mechanic servicing a vehicle in Melbourne"
+          fill
+          priority
+          sizes="100vw"
+          quality={70}
+          className="object-cover"
+        />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/30 md:bg-black/40" />
+        <div
+          aria-hidden="true"
+          className="
+            absolute
+            inset-0
+            bg-black/30
+            md:bg-black/40
+          "
+        />
 
-        {/* Blue Glow */}
-        {/* <div className="absolute left-[-120px] top-[-120px] h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[120px]" /> */}
+        {/* Hero Content */}
+        <div
+          className="
+            relative
+            z-10
+            mx-auto
+            flex
+            min-h-[90vh]
+            max-w-7xl
+            items-start
+            px-4
+            pb-4
+            pt-20
+            md:min-h-screen
+            md:pb-20
+            lg:px-8
+          "
+        >
+          <div className="max-w-3xl">
 
-        {/* Content */}
-<div
-  className="
-    relative
-    z-10
-    mx-auto
-    flex
-    min-h-[90vh]
-    md:min-h-screen
-    max-w-7xl
-    items-start
-    px-4
-    pt-20
-    pb-4
-    lg:px-8
-    md:pb-20
-  "
->          <div className="max-w-3xl">
             {/* Badge */}
             <div
-             
               className="
+                mt-10
                 inline-flex
                 items-center
                 rounded-full
                 border
                 border-blue-500/30
-                
-                mt-10
+                bg-blue-500/15
                 px-4
                 py-2
                 text-[10px]
-                md:text-[11px]
                 font-semibold
                 tracking-[0.25em]
                 text-blue-300
-               
-               bg-blue-500/15
+                md:text-[11px]
               "
             >
               MELBOURNE MOBILE MECHANIC
             </div>
 
             {/* Heading */}
-           <h1
+            <h1
+              className="
+                mt-3
+                text-3xl
+                font-bold
+                leading-[0.95]
+                tracking-tight
+                text-white
+                sm:text-5xl
+                lg:text-6xl
+              "
+            >
+              MOBILE MECHANIC
 
-  className="
-    mt-3
-    text-3xl
-    font-bold
-    leading-[0.95]
-    tracking-tight
-    text-white
-    sm:text-5xl
-    lg:text-6xl
-  "
->
-  MOBILE MECHANIC
+              <span className="block text-blue-400">
+                AT YOUR
+              </span>
 
-  <span className="block text-blue-400">
-    AT YOUR
-  </span>
+              DOORSTEP
+            </h1>
 
-  DOORSTEP
-</h1>
             {/* Description */}
-          <p
-  className="
-    mt-3
-    max-w-xl
-    text-sm
-    leading-6
-    text-zinc-200
-    sm:text-base
-    lg:text-lg
-  "
->
-  Melbourne's trusted mobile mechanic. We come to your home,
-  workplace, or roadside location across Wyndham Vale, Werribee,
-  Hoppers Crossing, Tarneit, Point Cook, and Eynesbury.
-</p>
+            <p
+              className="
+                mt-3
+                max-w-xl
+                text-sm
+                leading-6
+                text-zinc-200
+                sm:text-base
+                lg:text-lg
+              "
+            >
+              Melbourne&apos;s trusted mobile mechanic. We come to your home,
+              workplace, or roadside location across Wyndham Vale, Werribee,
+              Hoppers Crossing, Tarneit, Point Cook, and Eynesbury.
+            </p>
 
             {/* Buttons */}
             <div
-              
-              className="mt-5 flex flex-col gap-3 sm:flex-row"
+              className="
+                mt-5
+                flex
+                flex-col
+                gap-3
+                sm:flex-row
+              "
             >
               <Link
-              aria-label="Book Mobile Mechanic"
                 href="/book-service"
+                aria-label="Book Mobile Mechanic"
                 className="
                   inline-flex
                   items-center
@@ -140,12 +153,16 @@ export default function Hero() {
                 "
               >
                 Book Service
-                <ArrowRight size={18} />
+
+                <ArrowRight
+                  size={18}
+                  aria-hidden="true"
+                />
               </Link>
 
-              <Link
-              aria-label="Call Mechanic Near You"
+              <a
                 href="tel:+61406396397"
+                aria-label="Call Mechanic Near You"
                 className="
                   inline-flex
                   items-center
@@ -159,107 +176,106 @@ export default function Hero() {
                   py-3
                   font-semibold
                   text-white
-                  
                 "
               >
-                <Phone size={18} />
+                <Phone
+                  size={18}
+                  aria-hidden="true"
+                />
+
                 Call Now
-              </Link>
+              </a>
             </div>
+
           </div>
         </div>
 
         {/* Bottom Services Strip */}
         <div
-         
           className="
             absolute
             bottom-0
-            md:absolute
-            md:bottom-0
             left-0
             z-20
-            -mt-2
             w-full
-            bg-black/95
             border-t
             border-white/5
-           
-            md:mt-0
+            bg-black/95
           "
         >
           <div
             className="
               mx-auto
-              max-w-7xl
               grid
+              max-w-7xl
               grid-cols-2
               md:grid-cols-4
             "
           >
+
             {/* Service */}
             <div className="py-3 text-center">
               <p
-                className={`${cinzel.className} text-blue-400/70 text-xl md:text-2xl`}
+                className={`${cinzel.className} text-xl text-blue-400/70 md:text-2xl`}
               >
                 Service
               </p>
 
-              <h3
-                className={`${cinzel.className} text-white text-xl md:text-2xl `}
+              <p
+                className={`${cinzel.className} text-xl text-white md:text-2xl`}
               >
                 Car Servicing
-              </h3>
+              </p>
             </div>
 
             {/* Repairs */}
             <div className="py-3 text-center">
               <p
-                className={`${cinzel.className} text-blue-400 text-xl md:text-2xl`}
+                className={`${cinzel.className} text-xl text-blue-400 md:text-2xl`}
               >
                 Repairs
               </p>
 
-              <h3
-                className={`${cinzel.className} text-white text-xl md:text-2xl`}
+              <p
+                className={`${cinzel.className} text-xl text-white md:text-2xl`}
               >
                 Fault Check
-              </h3>
+              </p>
             </div>
 
             {/* Electrical */}
-            <div className="py-3 text-center  ">
+            <div className="py-3 text-center">
               <p
-                className={`${cinzel.className}  text-lg md:text-2xl tracking-wider text-blue-400/70`}
+                className={`${cinzel.className} text-lg tracking-wider text-blue-400/70 md:text-2xl`}
               >
                 Electrical
               </p>
 
-              <h3
-                className={`${cinzel.className} line-clamp-1 text-lg md:text-2xl tracking-wider text-white`}
+              <p
+                className={`${cinzel.className} line-clamp-1 text-lg tracking-wider text-white md:text-2xl`}
               >
                 Battery Replace
-              </h3>
+              </p>
             </div>
 
             {/* Emergency */}
             <div className="py-3 text-center">
               <p
-                className={`${cinzel.className} text-base md:text-xl text-blue-400/70`}
+                className={`${cinzel.className} text-base text-blue-400/70 md:text-xl`}
               >
                 Emergency
               </p>
 
-              <h3
-                className={`${cinzel.className} text-base md:text-xl text-white`}
+              <p
+                className={`${cinzel.className} text-base text-white md:text-xl`}
               >
                 Roadside Assistance
-              </h3>
+              </p>
             </div>
+
           </div>
         </div>
       </section>
-      
     </>
   );
 }

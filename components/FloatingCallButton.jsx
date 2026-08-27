@@ -1,30 +1,37 @@
 "use client";
+
 import { usePathname } from "next/navigation";
-import { Phone } from "lucide-react"
+import { Phone } from "lucide-react";
 
-export default function FloatingCallButton() {
-  const pathname = usePathname();
-
-  const hiddenRoutes = [
+const HIDDEN_ROUTES = [
   "/admin",
   "/review-booking",
   "/booking-success",
 ];
 
-if (
-  hiddenRoutes.some((route) =>
-    pathname.startsWith(route)
-  )
-) {
-  return null;
-}
+export default function FloatingCallButton() {
+  const pathname = usePathname();
 
-    if (pathname.startsWith("/admin")) {
+  const shouldHide = HIDDEN_ROUTES.some((route) =>
+    pathname.startsWith(route)
+  );
+
+  if (shouldHide) {
     return null;
   }
-  return (
-    <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end">
 
+  return (
+    <div
+      className="
+        fixed
+        bottom-6
+        right-6
+        z-[9999]
+        flex
+        flex-col
+        items-end
+      "
+    >
       <div
         className="
           mb-3
@@ -63,26 +70,16 @@ if (
           bg-blue-600
           text-white
           shadow-[0_0_35px_rgba(37,99,235,.45)]
-          transition-all
+          transition-transform
           duration-300
           hover:scale-110
           hover:bg-blue-500
         "
       >
-        <span
-          className="
-            absolute
-            inset-0
-            animate-ping
-            rounded-full
-            bg-blue-500
-            opacity-30
-          "
-        />
-
         <Phone
           className="relative z-10"
           size={28}
+          aria-hidden="true"
         />
       </a>
     </div>
