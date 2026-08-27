@@ -1,91 +1,153 @@
-
 "use client";
-import { useRouter } from "next/navigation";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import ReviewStep from "@/components/booking/ReviewStep";
 
-
 export default function ReviewBookingPage() {
-  const [formData, setFormData] = useState(null);
-const router = useRouter();
-const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
+  const [formData, setFormData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     try {
-  const data =
-    sessionStorage.getItem("bookingData");
+      const savedData = sessionStorage.getItem("bookingData");
 
-  if (data) {
-    setFormData(JSON.parse(data));
-  }
-} catch (error) {
-  console.error(error);
-}
-  }, []);
+      if (!savedData) {
+        router.replace("/book-service");
+        return;
+      }
 
+      const parsedData = JSON.parse(savedData);
 
-  
+      if (!parsedData || typeof parsedData !== "object") {
+        sessionStorage.removeItem("bookingData");
+        sessionStorage.removeItem("bookingStep");
 
- const submitBooking = async () => {
-  if (loading) return;
+        router.replace("/book-service");
+        return;
+      }
 
-  try {
+      setFormData(parsedData);
+    } catch (error) {
+      console.error(
+        "Failed to load booking data:",
+        error
+      );
+
+      sessionStorage.removeItem("bookingData");
+      sessionStorage.removeItem("bookingStep");
+
+      router.replace("/book-service");
+    }
+  }, [router]);
+
+  const submitBooking = async () => {
+    if (loading || !formData) return;
+
+    setError("");
     setLoading(true);
 
-    const response = await fetch(
-      "/api/bookings/create",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+    try {
+      const response = await fetch(
+        "/api/bookings/create",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      let data;
+
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
       }
-    );
 
-    const data = await response.json();
-    console.log("Status:", response.status);
-console.log("Response:", data);
+      if (!response.ok || !data?.success) {
+        throw new Error(
+          data?.message ||
+            "Unable to create your booking. Please try again."
+        );
+      }
 
-    if (data.success) {
+      const bookingId = data?.booking?.bookingId;
+
+      if (!bookingId) {
+        throw new Error(
+          "Booking was created but no booking ID was returned."
+        );
+      }
+
       sessionStorage.removeItem("bookingData");
       sessionStorage.removeItem("bookingStep");
 
       router.replace(
-        `/booking-success?id=${data.booking.bookingId}`
+        `/booking-success?id=${encodeURIComponent(
+          bookingId
+        )}`
       );
-    }
-    
-  } catch (error) {
-    console.log(error);
-  } finally {
-    setLoading(false);
-  }
-};
+    } catch (error) {
+      console.error(
+        "Booking submission failed:",
+        error
+      );
 
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const goBack = () => {
+    if (loading) return;
+
+    router.push("/book-service");
+  };
 
   if (!formData) {
     return (
-      <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center">
-        Loading...
-      </div>
+      <main className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 text-white">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-blue-500" />
+
+          <p className="text-sm text-slate-400">
+            Loading your booking...
+          </p>
+        </div>
+      </main>
     );
   }
 
   return (
-    <>
-   
-    
-    <ReviewStep
-      formData={formData}
-      prevStep={() => router.push("/book-service")}
-     submitBooking={submitBooking}
-      loading={loading}
-    />
-   
-    </>
+    <main className="min-h-screen bg-[#0B1220] text-white">
+      {error && (
+        <div className="mx-auto max-w-4xl px-4 pt-8">
+          <div
+            role="alert"
+            className="rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-sm text-red-300"
+          >
+            {error}
+          </div>
+        </div>
+      )}
+
+      <ReviewStep
+        formData={formData}
+        prevStep={goBack}
+        submitBooking={submitBooking}
+        loading={loading}
+      />
+    </main>
   );
 }
-

@@ -11,30 +11,18 @@ export default function LocationStep({
   setFormData,
   nextStep,
   prevStep,
-  reviewBooking,
   errors,
   blockedDates = [],
   blockedTimeSlots = [],
   bookedSlots = [],
 }) {
-  /*
-   * Kept for compatibility with the existing BookingForm.
-   * Location booking currently requires an address.
-   */
-  const discussOnCall = formData.locationOnCall || false;
+  const discussOnCall = Boolean(formData.locationOnCall);
 
-  /*
-   * Melbourne tomorrow is the first selectable booking date.
-   */
   const tomorrow = useMemo(
     () => new Date(getMelbourneTomorrow()),
     []
   );
 
-  /*
-   * Convert API blocked dates into Date objects
-   * required by react-day-picker.
-   */
   const blockedDays = useMemo(() => {
     return blockedDates
       .map((item) => {
@@ -53,38 +41,24 @@ export default function LocationStep({
       .filter(Boolean);
   }, [blockedDates]);
 
-  /*
-   * Current selected date is blocked.
-   */
   const isBlockedDate = blockedDates.some(
     (item) =>
       item?.date?.split("T")[0] ===
       formData.preferredDate
   );
 
-  /*
-   * Current selected time is already booked.
-   */
   const isBookedSlot = bookedSlots.some(
     (booking) =>
-      booking.preferredDate ===
-        formData.preferredDate &&
-      booking.preferredTime ===
-        formData.preferredTime
+      booking?.preferredDate === formData.preferredDate &&
+      booking?.preferredTime === formData.preferredTime
   );
 
-  /*
-   * Current selected time was blocked by admin.
-   */
   const isAdminBlockedSlot = blockedTimeSlots.some(
     (item) =>
-      item.date === formData.preferredDate &&
-      item.slot === formData.preferredTime
+      item?.date === formData.preferredDate &&
+      item?.slot === formData.preferredTime
   );
 
-  /*
-   * Available appointment slots.
-   */
   const timeSlots = [
     "8:00 AM - 10:00 AM",
     "10:00 AM - 12:00 PM",
@@ -93,10 +67,6 @@ export default function LocationStep({
     "4:00 PM - 6:00 PM",
   ];
 
-  /*
-   * If a previously selected slot becomes unavailable,
-   * clear it automatically.
-   */
   useEffect(() => {
     if (
       !formData.preferredDate ||
@@ -108,15 +78,15 @@ export default function LocationStep({
     const slotUnavailable =
       bookedSlots.some(
         (booking) =>
-          booking.preferredDate ===
+          booking?.preferredDate ===
             formData.preferredDate &&
-          booking.preferredTime ===
+          booking?.preferredTime ===
             formData.preferredTime
       ) ||
       blockedTimeSlots.some(
         (item) =>
-          item.date === formData.preferredDate &&
-          item.slot === formData.preferredTime
+          item?.date === formData.preferredDate &&
+          item?.slot === formData.preferredTime
       );
 
     if (slotUnavailable) {
@@ -133,9 +103,6 @@ export default function LocationStep({
     setFormData,
   ]);
 
-  /*
-   * Change address.
-   */
   const handleAddressChange = (e) => {
     setFormData({
       ...formData,
@@ -144,9 +111,6 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Change suburb.
-   */
   const handleSuburbChange = (e) => {
     setFormData({
       ...formData,
@@ -154,9 +118,6 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Change postcode.
-   */
   const handlePostcodeChange = (e) => {
     setFormData({
       ...formData,
@@ -164,9 +125,6 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Change service area.
-   */
   const handleStateChange = (e) => {
     setFormData({
       ...formData,
@@ -174,12 +132,6 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Change appointment date.
-   *
-   * Selecting a new date also clears the previously
-   * selected time so an old slot cannot accidentally remain.
-   */
   const handleDateChange = (date) => {
     if (!date) return;
 
@@ -195,9 +147,6 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Change appointment time.
-   */
   const handleTimeChange = (e) => {
     setFormData({
       ...formData,
@@ -205,37 +154,23 @@ export default function LocationStep({
     });
   };
 
-  /*
-   * Determine whether a particular slot is booked.
-   */
   const isSlotBooked = (slot) => {
     return bookedSlots.some(
       (booking) =>
-        booking.preferredDate ===
+        booking?.preferredDate ===
           formData.preferredDate &&
-        booking.preferredTime === slot
+        booking?.preferredTime === slot
     );
   };
 
-  /*
-   * Determine whether a particular slot
-   * has been blocked by admin.
-   */
   const isSlotAdminBlocked = (slot) => {
     return blockedTimeSlots.some(
       (item) =>
-        item.date === formData.preferredDate &&
-        item.slot === slot
+        item?.date === formData.preferredDate &&
+        item?.slot === slot
     );
   };
 
-  /*
-   * Disabled state for Review Booking button.
-   *
-   * We preserve the existing behavior:
-   * button becomes unavailable when the currently
-   * selected date/slot is blocked or booked.
-   */
   const bookingUnavailable =
     isBlockedDate ||
     isBookedSlot ||
@@ -244,6 +179,7 @@ export default function LocationStep({
   return (
     <div className="space-y-8">
       {/* Header */}
+
       <header>
         <div className="mb-4 inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
           Service Location
@@ -260,6 +196,7 @@ export default function LocationStep({
       </header>
 
       {/* Location Details */}
+
       {!discussOnCall && (
         <section className="rounded-[28px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
           <h3 className="mb-6 text-lg font-semibold text-white">
@@ -268,6 +205,7 @@ export default function LocationStep({
 
           <div className="space-y-5">
             {/* Address */}
+
             <div>
               <label
                 htmlFor="booking-address"
@@ -283,14 +221,7 @@ export default function LocationStep({
                 placeholder="Enter vehicle address"
                 value={formData.address}
                 onChange={handleAddressChange}
-                aria-invalid={Boolean(
-                  errors?.address
-                )}
-                aria-describedby={
-                  errors?.address
-                    ? "booking-address-error"
-                    : undefined
-                }
+                aria-invalid={Boolean(errors?.address)}
                 className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
                   errors?.address
                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
@@ -299,18 +230,15 @@ export default function LocationStep({
               />
 
               {errors?.address && (
-                <p
-                  id="booking-address-error"
-                  className="mt-2 text-sm font-medium text-red-400"
-                >
+                <p className="mt-2 text-sm font-medium text-red-400">
                   {errors.address}
                 </p>
               )}
             </div>
 
             {/* Suburb + Postcode */}
+
             <div className="grid gap-5 md:grid-cols-2">
-              {/* Suburb */}
               <div>
                 <label
                   htmlFor="booking-suburb"
@@ -326,14 +254,7 @@ export default function LocationStep({
                   placeholder="e.g. Werribee"
                   value={formData.suburb}
                   onChange={handleSuburbChange}
-                  aria-invalid={Boolean(
-                    errors?.suburb
-                  )}
-                  aria-describedby={
-                    errors?.suburb
-                      ? "booking-suburb-error"
-                      : undefined
-                  }
+                  aria-invalid={Boolean(errors?.suburb)}
                   className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
                     errors?.suburb
                       ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
@@ -342,16 +263,12 @@ export default function LocationStep({
                 />
 
                 {errors?.suburb && (
-                  <p
-                    id="booking-suburb-error"
-                    className="mt-2 text-sm font-medium text-red-400"
-                  >
+                  <p className="mt-2 text-sm font-medium text-red-400">
                     {errors.suburb}
                   </p>
                 )}
               </div>
 
-              {/* Postcode */}
               <div>
                 <label
                   htmlFor="booking-postcode"
@@ -368,14 +285,7 @@ export default function LocationStep({
                   placeholder="e.g. 3030"
                   value={formData.postcode}
                   onChange={handlePostcodeChange}
-                  aria-invalid={Boolean(
-                    errors?.postcode
-                  )}
-                  aria-describedby={
-                    errors?.postcode
-                      ? "booking-postcode-error"
-                      : undefined
-                  }
+                  aria-invalid={Boolean(errors?.postcode)}
                   className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
                     errors?.postcode
                       ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
@@ -384,10 +294,7 @@ export default function LocationStep({
                 />
 
                 {errors?.postcode && (
-                  <p
-                    id="booking-postcode-error"
-                    className="mt-2 text-sm font-medium text-red-400"
-                  >
+                  <p className="mt-2 text-sm font-medium text-red-400">
                     {errors.postcode}
                   </p>
                 )}
@@ -395,6 +302,7 @@ export default function LocationStep({
             </div>
 
             {/* Service Area */}
+
             <div>
               <label
                 htmlFor="booking-service-area"
@@ -407,14 +315,7 @@ export default function LocationStep({
                 id="booking-service-area"
                 value={formData.state}
                 onChange={handleStateChange}
-                aria-invalid={Boolean(
-                  errors?.state
-                )}
-                aria-describedby={
-                  errors?.state
-                    ? "booking-service-area-error"
-                    : undefined
-                }
+                aria-invalid={Boolean(errors?.state)}
                 className={`w-full appearance-none rounded-2xl border bg-[#050816] px-5 py-4 text-white outline-none transition-all duration-300 ${
                   errors?.state
                     ? "border-red-500 focus:border-red-500"
@@ -436,10 +337,7 @@ export default function LocationStep({
               </select>
 
               {errors?.state && (
-                <p
-                  id="booking-service-area-error"
-                  className="mt-2 text-sm font-medium text-red-400"
-                >
+                <p className="mt-2 text-sm font-medium text-red-400">
                   {errors.state}
                 </p>
               )}
@@ -449,6 +347,7 @@ export default function LocationStep({
       )}
 
       {/* Appointment Availability */}
+
       <section className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6 md:p-8">
         <div className="mb-6">
           <div className="mb-2 inline-flex items-center rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-cyan-300">
@@ -466,6 +365,7 @@ export default function LocationStep({
 
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Calendar */}
+
           <div className="min-w-0">
             <label className="mb-3 block text-sm font-medium text-slate-300">
               Preferred Date
@@ -513,6 +413,7 @@ export default function LocationStep({
           </div>
 
           {/* Time Slots */}
+
           <div className="min-w-0">
             <label
               htmlFor="booking-time"
@@ -528,11 +429,6 @@ export default function LocationStep({
               aria-invalid={Boolean(
                 errors?.preferredTime
               )}
-              aria-describedby={
-                errors?.preferredTime
-                  ? "booking-time-error"
-                  : undefined
-              }
               className={`w-full appearance-none rounded-2xl border bg-[#050816] px-5 py-4 text-white outline-none transition-all duration-300 ${
                 errors?.preferredTime
                   ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
@@ -568,16 +464,17 @@ export default function LocationStep({
             </select>
 
             {/* Admin blocked slots */}
+
             {formData.preferredDate &&
               blockedTimeSlots
                 .filter(
                   (item) =>
-                    item.date ===
+                    item?.date ===
                     formData.preferredDate
                 )
                 .map((item) => (
                   <p
-                    key={item._id}
+                    key={item._id || item.slot}
                     className="mt-2 text-sm text-yellow-400"
                   >
                     • {item.slot} — Blocked by Admin
@@ -585,10 +482,7 @@ export default function LocationStep({
                 ))}
 
             {errors?.preferredTime && (
-              <p
-                id="booking-time-error"
-                className="mt-2 text-sm font-medium text-red-400"
-              >
+              <p className="mt-2 text-sm font-medium text-red-400">
                 {errors.preferredTime}
               </p>
             )}
@@ -612,6 +506,7 @@ export default function LocationStep({
       </section>
 
       {/* Actions */}
+
       <div className="flex items-center justify-between pt-2">
         <button
           type="button"

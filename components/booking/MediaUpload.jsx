@@ -2,326 +2,413 @@
 
 import { useRef, useState } from "react";
 
-export default function MediaUpload({formData,
-  setFormData,}){
-const imageInputRef = useRef(null);
+const CLOUDINARY_CLOUD_NAME = "du8kmbwz1";
+const UPLOAD_PRESET = "mechanic-bookings";
 
-const videoInputRef = useRef(null);
+const MAX_IMAGES = 5;
+const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
 
-const [imageError, setImageError] =
-  useState("");
+const ALLOWED_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+];
 
-const [videoError, setVideoError] =
-  useState("");
+const ALLOWED_VIDEO_TYPES = [
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+];
 
-const [uploadingImages, setUploadingImages] =
-  useState(false);
+export default function MediaUpload({ formData, setFormData }) {
+  const imageInputRef = useRef(null);
+  const videoInputRef = useRef(null);
 
-const [uploadingVideo, setUploadingVideo] =
-  useState(false);
+  const [imageError, setImageError] = useState("");
+  const [videoError, setVideoError] = useState("");
 
- const handleImages = async (e) => {
-  const files = Array.from(e.target.files);
+  const [uploadingImages, setUploadingImages] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
 
-  if (files.length === 0) return;
+  const images = formData?.images || [];
+  const video = formData?.video || "";
 
-  setImageError("");
+  const uploadFile = async (file, type) => {
+    const data = new FormData();
 
-  if ((formData.images?.length || 0) + files.length > 5) {
-    setImageError("Maximum 5 images allowed.");
-    return;
-  }
+    data.append("file", file);
+    data.append("upload_preset", UPLOAD_PRESET);
 
-  const allowed = [
-    "image/jpeg",
-    "image/jpg",
-    "image/png",
-    "image/webp",
-  ];
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`,
+      {
+        method: "POST",
+        body: data,
+      }
+    );
 
-  for (const file of files) {
-    if (!allowed.includes(file.type)) {
-      setImageError("Only JPG, PNG and WEBP allowed.");
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result?.error?.message || "Upload failed"
+      );
+    }
+
+    if (!result?.secure_url) {
+      throw new Error("Upload completed but no URL was returned.");
+    }
+
+    return result.secure_url;
+  };
+
+  const handleImages = async (e) => {
+    const files = Array.from(e.target.files || []);
+
+    if (!files.length) {
       return;
     }
-  }
 
-  try {
-    setUploadingImages(true);
+    setImageError("");
 
-  const uploadedUrls = await Promise.all(
-files.map(file => uploadFile(file, "image"))
+    const currentImages = formData?.images || [];
 
-);
-    setFormData({
-      ...formData,
-      images: [
-        ...(formData.images || []),
-        ...uploadedUrls,
-      ],
-    });
-  } catch (error) {
-    console.error(error);
+    if (currentImages.length + files.length > MAX_IMAGES) {
+      setImageError(
+        `Maximum ${MAX_IMAGES} images allowed.`
+      );
 
-    setImageError("Image upload failed.");
-  } finally {
-    setUploadingImages(false);
-  }
-};
-const handleVideo = async (e) => {
-  const file = e.target.files[0];
-
-  if (!file) return;
-
-  setVideoError("");
-
-  const allowed = [
-    "video/mp4",
-    "video/webm",
-    "video/quicktime",
-  ];
-
-  if (!allowed.includes(file.type)) {
-    setVideoError("Invalid video format.");
-    return;
-  }
-const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100MB
-if (file.size > MAX_VIDEO_SIZE) {
-  setVideoError(
-    "Video is larger than 100MB. Please upload a smaller video."
-  );
-
-  if (videoInputRef.current) {
-    videoInputRef.current.value = "";
-  }
-
-  return;
-}
-
-  try {
-    setUploadingVideo(true);
-
-    const url = await uploadFile(file, "video");
-
-    setFormData({
-      ...formData,
-      video: url,
-    });
-  } catch (error) {
-    console.error(error);
-
-    setVideoError("Video upload failed.");
-  } finally {
-    setUploadingVideo(false);
-  }
-};
-const removeImage = (index) => {
- const updated = [...(formData.images || [])];
-
-  updated.splice(index, 1);
-
-  setFormData({
-    ...formData,
-
-    images: updated,
-  });
-};
-
-const removeVideo = () => {
-  setFormData({
-    ...formData,
-
-    video: null,
-  });
-};
-
-const uploadFile = async (file, type) => {
-  const data = new FormData();
-
-  data.append("file", file);
-
-  data.append("upload_preset", "mechanic-bookings");
-  
-
-  const response = await fetch(
-`https://api.cloudinary.com/v1_1/du8kmbwz1/${type}/upload`,
-    {
-      method: "POST",
-      body: data,
+      e.target.value = "";
+      return;
     }
-  );
 
+    const invalidFile = files.find(
+      (file) => !ALLOWED_IMAGE_TYPES.includes(file.type)
+    );
 
+    if (invalidFile) {
+      setImageError(
+        "Only JPG, PNG and WEBP images are allowed."
+      );
 
+      e.target.value = "";
+      return;
+    }
 
-  const result = await response.json();
+    try {
+      setUploadingImages(true);
 
-  if (!response.ok) {
-    throw new Error(result.error?.message || "Upload failed");
-  }
+      const uploadedUrls = await Promise.all(
+        files.map((file) => uploadFile(file, "image"))
+      );
 
-  return result.secure_url;
-};
+      setFormData((previous) => ({
+        ...previous,
+        images: [
+          ...(previous.images || []),
+          ...uploadedUrls,
+        ],
+      }));
+    } catch (error) {
+      console.error("Image upload error:", error);
 
- return (
-<div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      setImageError(
+        error?.message ||
+          "Image upload failed. Please try again."
+      );
+    } finally {
+      setUploadingImages(false);
 
-<h3 className="text-lg font-semibold text-white">
-Vehicle Photos & Video
-</h3>
+      if (imageInputRef.current) {
+        imageInputRef.current.value = "";
+      }
+    }
+  };
 
-<p className="mt-2 text-sm text-slate-400">
-Upload photos or a short video to help our mechanic understand the issue before arriving.
-</p>
+  const handleVideo = async (e) => {
+    const file = e.target.files?.[0];
 
-{/* Image Upload */}
+    if (!file) {
+      return;
+    }
 
-<div className="mt-8">
+    setVideoError("");
 
-<h4 className="mb-3 font-medium text-white">
-{uploadingImages ? "Uploading..." : "📷 Select Images"}
-</h4>
+    if (!ALLOWED_VIDEO_TYPES.includes(file.type)) {
+      setVideoError(
+        "Invalid video format. Please upload MP4, MOV or WEBM."
+      );
 
-<input
-ref={imageInputRef}
-type="file"
-multiple
-accept="image/*"
-className="hidden"
-onChange={handleImages}
-/>
+      e.target.value = "";
+      return;
+    }
 
-<button
-type="button"
-onClick={() => imageInputRef.current.click()}
-className="w-full rounded-2xl border border-dashed border-blue-500 bg-blue-500/10 p-6 transition hover:bg-blue-500/20"
->
+    if (file.size > MAX_VIDEO_SIZE) {
+      setVideoError(
+        "Video is larger than 100MB. Please upload a smaller video."
+      );
 
-<div className="text-lg font-semibold">
-📷 Select Images
-</div>
+      e.target.value = "";
+      return;
+    }
 
-<p className="mt-2 text-sm text-slate-400">
-Maximum 5 Images
-</p>
+    try {
+      setUploadingVideo(true);
 
-</button>
+      const uploadedUrl = await uploadFile(
+        file,
+        "video"
+      );
 
-{imageError && (
+      setFormData((previous) => ({
+        ...previous,
+        video: uploadedUrl,
+      }));
+    } catch (error) {
+      console.error("Video upload error:", error);
 
-<p className="mt-3 text-sm text-red-400">
+      setVideoError(
+        error?.message ||
+          "Video upload failed. Please try again."
+      );
+    } finally {
+      setUploadingVideo(false);
 
-{imageError}
+      if (videoInputRef.current) {
+        videoInputRef.current.value = "";
+      }
+    }
+  };
 
-</p>
+  const removeImage = (index) => {
+    setFormData((previous) => ({
+      ...previous,
+      images: (previous.images || []).filter(
+        (_, imageIndex) => imageIndex !== index
+      ),
+    }));
+  };
 
-)}
+  const removeVideo = () => {
+    setFormData((previous) => ({
+      ...previous,
+      video: null,
+    }));
 
-</div>
-{formData.images?.length > 0 && (
+    setVideoError("");
 
-<div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+    if (videoInputRef.current) {
+      videoInputRef.current.value = "";
+    }
+  };
 
-{formData.images.map((image,index)=>(
+  return (
+    <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      {/* Header */}
 
-<div
-key={index}
-className="relative overflow-hidden rounded-2xl border border-white/10"
->
+      <div>
+        <h3 className="text-lg font-semibold text-white">
+          Vehicle Photos & Video
+        </h3>
 
-<img
-src={image}
-alt=""
-className="h-36 w-full object-cover"
-/>
+        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          Upload photos or a short video to help our
+          mechanic understand the issue before arriving.
+        </p>
+      </div>
 
-<button
-type="button"
-onClick={()=>removeImage(index)}
-className="absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs text-white"
->
+      {/* Images */}
 
-✕
+      <div className="mt-8">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h4 className="font-medium text-white">
+            {uploadingImages
+              ? "Uploading images..."
+              : "📷 Vehicle Photos"}
+          </h4>
 
-</button>
+          <span className="text-xs text-slate-500">
+            {images.length}/{MAX_IMAGES}
+          </span>
+        </div>
 
-</div>
+        <input
+          ref={imageInputRef}
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp"
+          className="hidden"
+          onChange={handleImages}
+          disabled={
+            uploadingImages || uploadingVideo
+          }
+        />
 
-))}
+        <button
+          type="button"
+          disabled={
+            uploadingImages ||
+            uploadingVideo ||
+            images.length >= MAX_IMAGES
+          }
+          onClick={() =>
+            imageInputRef.current?.click()
+          }
+          className={`w-full rounded-2xl border border-dashed p-6 text-center transition-all ${
+            uploadingImages ||
+            uploadingVideo ||
+            images.length >= MAX_IMAGES
+              ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-50"
+              : "border-blue-500/50 bg-blue-500/10 hover:border-blue-400 hover:bg-blue-500/20"
+          }`}
+        >
+          <div className="text-lg font-semibold text-white">
+            {uploadingImages
+              ? "Uploading..."
+              : images.length >= MAX_IMAGES
+              ? "Maximum Images Uploaded"
+              : "📷 Select Images"}
+          </div>
 
-</div>
+          <p className="mt-2 text-sm text-slate-400">
+            JPG, PNG or WEBP • Maximum 5 images
+          </p>
+        </button>
 
-)}
-{/* Video Upload */}
+        {imageError && (
+          <p
+            role="alert"
+            className="mt-3 text-sm font-medium text-red-400"
+          >
+            {imageError}
+          </p>
+        )}
+      </div>
 
-<div className="mt-10">
+      {/* Image Preview */}
 
-  <h4 className="mb-3 font-medium text-white">
-    {uploadingVideo ? "Uploading..." : "🎥 Select Video"}
-  </h4>
+      {images.length > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+          {images.map((image, index) => (
+            <div
+              key={`${image}-${index}`}
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111827]"
+            >
+              <img
+                src={image}
+                alt={`Vehicle photo ${index + 1}`}
+                className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
 
-  <input
-    ref={videoInputRef}
-    type="file"
-    accept="video/mp4,video/webm,video/quicktime"
-    className="hidden"
-    onChange={handleVideo}
-  />
+              <button
+                type="button"
+                aria-label={`Remove vehicle photo ${
+                  index + 1
+                }`}
+                onClick={() => removeImage(index)}
+                disabled={uploadingImages}
+                className="absolute right-2 top-2 rounded-full bg-red-500/90 px-2.5 py-1 text-xs font-semibold text-white shadow-lg transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
-  <button
-  disabled={uploadingVideo}
-    type="button"
-    onClick={() => videoInputRef.current.click()}
-    className=" w-full rounded-2xl border border-dashed border-blue-500 bg-blue-500/10 p-6 transition hover:bg-blue-500/20"
-  >
-    <div className="text-lg font-semibold">
-      🎥 Select Video
+      {/* Video */}
+
+      <div className="mt-10">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h4 className="font-medium text-white">
+            {uploadingVideo
+              ? "Uploading video..."
+              : "🎥 Vehicle Video"}
+          </h4>
+
+          {video && (
+            <span className="text-xs text-emerald-400">
+              Video uploaded
+            </span>
+          )}
+        </div>
+
+        <input
+          ref={videoInputRef}
+          type="file"
+          accept="video/mp4,video/webm,video/quicktime"
+          className="hidden"
+          onChange={handleVideo}
+          disabled={
+            uploadingVideo || uploadingImages
+          }
+        />
+
+        <button
+          type="button"
+          disabled={
+            uploadingVideo || uploadingImages
+          }
+          onClick={() =>
+            videoInputRef.current?.click()
+          }
+          className={`w-full rounded-2xl border border-dashed p-6 text-center transition-all ${
+            uploadingVideo || uploadingImages
+              ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-50"
+              : "border-blue-500/50 bg-blue-500/10 hover:border-blue-400 hover:bg-blue-500/20"
+          }`}
+        >
+          <div className="text-lg font-semibold text-white">
+            {uploadingVideo
+              ? "Uploading..."
+              : video
+              ? "🎥 Replace Video"
+              : "🎥 Select Video"}
+          </div>
+
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-400">
+            MP4, MOV or WEBM{"\n"}
+            Maximum size: 100MB
+          </p>
+        </button>
+
+        {videoError && (
+          <p
+            role="alert"
+            className="mt-3 text-sm font-medium text-red-400"
+          >
+            {videoError}
+          </p>
+        )}
+      </div>
+
+      {/* Video Preview */}
+
+      {video && (
+        <div className="mt-6">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black">
+            <video
+              controls
+              preload="metadata"
+              playsInline
+              className="max-h-[420px] w-full rounded-2xl object-contain"
+            >
+              <source src={video} />
+              Your browser does not support video playback.
+            </video>
+
+            <button
+              type="button"
+              onClick={removeVideo}
+              disabled={uploadingVideo}
+              className="absolute right-3 top-3 rounded-full bg-red-500/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      )}
     </div>
-
-    <p className="mt-2 text-sm text-slate-400">
-   Supported: MP4, MOV, WEBM
-
-Maximum Size: 100MB
-    </p>
-  </button>
-
-  {videoError && (
-    <p className="mt-3 text-sm text-red-400">
-      {videoError}
-    </p>
-  )}
-
-</div>
-{formData.video && (
-
-<div className="mt-6">
-
-<div className="relative overflow-hidden rounded-2xl border border-white/10">
-
-<video
-controls
-preload="metadata"
-className="w-full rounded-2xl"
->
-<source
-src={formData.video}
-/>
-</video>
-
-<button
-type="button"
-onClick={removeVideo}
-className="absolute right-3 top-3 rounded-full bg-red-500 px-3 py-1 text-sm text-white"
->
-
-Remove
-
-</button>
-
-</div>
-
-</div>
-
-)}</div>
-);
-  }
+  );
+}
