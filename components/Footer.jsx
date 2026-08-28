@@ -496,7 +496,7 @@ export default function Footer() {
             </p>
 
             <a
-              href="https://amandigitalsolution.vercel.app/"
+              href="https://amandigitalsolutions.com"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Aman Digital Solutions"
