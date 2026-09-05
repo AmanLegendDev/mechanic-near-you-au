@@ -293,31 +293,7 @@ export default function Footer() {
               </a>
 
               {/* Google Maps */}
-              <a
-                href="https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Mechanic Near You location in Google Maps"
-                className="
-                  flex
-                  gap-3
-                  text-zinc-400
-                  transition-colors
-                  hover:text-blue-400
-                "
-              >
-                <MapPin
-                  size={18}
-                  className="shrink-0"
-                  aria-hidden="true"
-                />
-
-                <span>
-                  19 Wollahra Rise,
-                  Wyndham Vale VIC 3024,
-                  Australia
-                </span>
-              </a>
+        
 
               {/* Social Media */}
               <div className="mt-8">
