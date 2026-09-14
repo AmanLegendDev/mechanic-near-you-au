@@ -4,7 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 import FloatingCallButton from "@/components/FloatingCallButton";
-import { spaceGrotesk, manrope } from "./fonts";
+import { spaceGrotesk, manrope, ebGaramond } from "./fonts";
 
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
@@ -135,7 +135,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-AU">
-      <body className={`${spaceGrotesk.variable} ${manrope.variable}`}>
+      <body
+        className={`${spaceGrotesk.variable} ${manrope.variable} ${ebGaramond.variable} h-full antialiased`}
+      >
         <OrganizationSchema />
         <LocalBusinessSchema />
         <WebsiteSchema />
