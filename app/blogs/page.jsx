@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
   return {
-    title: "ACar Maintenance Tips & Guides | Mechanic Near You",
+    title: "A Car Maintenance Tips & Guides | Mechanic Near You",
 
     description:
       "Expert car maintenance tips, servicing guides and repair advice from Melbourne's mobile mechanics. Learn what to check before you book.",
