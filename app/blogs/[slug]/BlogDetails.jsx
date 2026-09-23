@@ -64,55 +64,7 @@ export default function BlogDetailsPage({ blog }) {
 }, [blog]);
   
 
-  if (loading) {
-
-    return (
-
-      <div
-        className="
-          flex
-          min-h-screen
-          items-center
-          justify-center
-          bg-black
-        "
-      >
-
-        <div
-          className="
-            text-center
-          "
-        >
-
-          <div
-            className="
-              mx-auto
-              h-14
-              w-14
-              animate-spin
-              rounded-full
-              border-4
-              border-blue-600
-              border-t-transparent
-            "
-          />
-
-          <p
-            className="
-              mt-6
-              text-zinc-400
-            "
-          >
-            Loading Article...
-          </p>
-
-        </div>
-
-      </div>
-
-    );
-
-  }
+ 
 
   if (!blog) {
 
