@@ -334,8 +334,9 @@ md:p-12
             "
           >
 
-      <div
+ <div
   className="
+    blog-content
     w-full
     max-w-full
     overflow-hidden
@@ -343,7 +344,6 @@ md:p-12
 
     [&_*]:max-w-full
     [&_*]:break-words
-    
 
     [&_img]:max-w-full
     [&_img]:h-auto
@@ -359,7 +359,7 @@ md:p-12
     text-zinc-300
 
     [&_h1]:text-3xl
-md:[&_h1]:text-5xl
+    md:[&_h1]:text-5xl
     [&_h1]:font-black
     [&_h1]:text-white
     [&_h1]:mb-8
@@ -387,9 +387,48 @@ md:[&_h1]:text-5xl
 
     [&_strong]:text-white
     [&_a]:text-blue-400
+    [&_a]:underline
+    [&_a]:underline-offset-4
+
+    [&_table]:w-full
+    [&_table]:my-8
+    [&_table]:border-collapse
+    [&_table]:overflow-hidden
+    [&_table]:rounded-2xl
+    [&_table]:border
+    [&_table]:border-white/10
+
+    [&_thead]:bg-blue-500/10
+
+    [&_th]:border-b
+    [&_th]:border-white/10
+    [&_th]:px-4
+    [&_th]:py-4
+    [&_th]:text-left
+    [&_th]:font-bold
+    [&_th]:text-white
+
+    [&_td]:border-b
+    [&_td]:border-white/10
+    [&_td]:px-4
+    [&_td]:py-4
+    [&_td]:text-zinc-300
+
+    [&_tr:last-child_td]:border-b-0
+
+    [&_blockquote]:my-8
+    [&_blockquote]:border-l-4
+    [&_blockquote]:border-blue-500
+    [&_blockquote]:bg-blue-500/5
+    [&_blockquote]:px-6
+    [&_blockquote]:py-4
+    [&_blockquote]:text-zinc-300
   "
   dangerouslySetInnerHTML={{
-  __html: (blog.content || "").replace(/&nbsp;/g, " "),
+  __html: (blog.content || "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
+    .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, ""),
 }}
 />
 

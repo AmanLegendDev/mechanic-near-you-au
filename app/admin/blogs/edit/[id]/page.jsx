@@ -2,9 +2,11 @@
 
 import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
+import "quill-resizable-table/dist/quill-resizable-table.css";
 
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -13,6 +15,21 @@ import {
   useRouter,
   useParams,
 } from "next/navigation";
+
+/* =========================================================
+   REACT QUILL
+========================================================= */
+
+const ReactQuill = dynamic(
+  () => import("react-quill-new"),
+  {
+    ssr: false,
+  }
+);
+
+/* =========================================================
+   QUILL FORMATS
+========================================================= */
 
 const formats = [
   "header",
@@ -33,14 +50,12 @@ const formats = [
   "link",
   "image",
   "video",
+  "table",
 ];
 
-const ReactQuill = dynamic(
-  () => import("react-quill-new"),
-  {
-    ssr: false,
-  }
-);
+/* =========================================================
+   PAGE
+========================================================= */
 
 export default function EditBlogPage() {
   const router = useRouter();
@@ -61,39 +76,127 @@ export default function EditBlogPage() {
 
   const quillRef = useRef(null);
 
-  // =========================================================
-  // QUILL IMAGE UPLOAD
-  // =========================================================
+  /* =========================================================
+     REGISTER TABLE PLUGIN
+  ========================================================= */
+
+  const [tableReady, setTableReady] =
+    useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const registerTable = async () => {
+      try {
+        const [
+          quillModule,
+          tableModule,
+        ] = await Promise.all([
+          import("quill"),
+          import("quill-resizable-table"),
+        ]);
+
+        const Quill =
+          quillModule.default;
+
+        const ResizableTable =
+          tableModule.ResizableTable;
+
+        if (!Quill || !ResizableTable) {
+          throw new Error(
+            "Quill table module could not be loaded."
+          );
+        }
+
+        const icons =
+          Quill.import("ui/icons");
+
+        icons.table =
+          ResizableTable.TABLE_ICON;
+
+        Quill.register(
+          "modules/resizableTable",
+          ResizableTable
+        );
+
+        if (mounted) {
+          setTableReady(true);
+        }
+      } catch (error) {
+        console.error(
+          "Resizable table registration failed:",
+          error
+        );
+
+        if (mounted) {
+          setTableReady(false);
+        }
+      }
+    };
+
+    registerTable();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  /* =========================================================
+     QUILL IMAGE UPLOAD
+  ========================================================= */
 
   const imageHandler = () => {
-    const input = document.createElement("input");
+    const input =
+      document.createElement("input");
 
-    input.setAttribute("type", "file");
-    input.setAttribute("accept", "image/*");
+    input.setAttribute(
+      "type",
+      "file"
+    );
+
+    input.setAttribute(
+      "accept",
+      "image/*"
+    );
 
     input.click();
 
     input.onchange = async () => {
-      const file = input.files?.[0];
+      const file =
+        input.files?.[0];
 
       if (!file) return;
 
       try {
         setUploading(true);
 
-        const form = new FormData();
-        form.append("file", file);
+        const form =
+          new FormData();
 
-        const res = await fetch("/api/upload", {
-          method: "POST",
-          body: form,
-        });
+        form.append(
+          "file",
+          file
+        );
 
-        const data = await res.json();
+        const res =
+          await fetch(
+            "/api/upload",
+            {
+              method: "POST",
+              body: form,
+            }
+          );
 
-        if (!res.ok || !data.url) {
+        const data =
+          await res.json();
+
+        if (
+          !res.ok ||
+          !data.url
+        ) {
           throw new Error(
-            data.error || "Image upload failed"
+            data.error ||
+              "Image upload failed"
           );
         }
 
@@ -104,6 +207,8 @@ export default function EditBlogPage() {
 
         const range =
           editor.getSelection(true);
+
+        if (!range) return;
 
         editor.insertEmbed(
           range.index,
@@ -116,7 +221,10 @@ export default function EditBlogPage() {
           range.index + 1
         );
       } catch (error) {
-        console.error(error);
+        console.error(
+          "Image upload error:",
+          error
+        );
 
         alert(
           error?.message ||
@@ -128,151 +236,193 @@ export default function EditBlogPage() {
     };
   };
 
-  // =========================================================
-  // QUILL MODULES
-  // IMPORTANT: This is inside component because it uses
-  // imageHandler.
-  // =========================================================
+  /* =========================================================
+     QUILL MODULES
+  ========================================================= */
 
-  const modules = {
-    toolbar: {
-      container: [
-        [
-          {
-            header: [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              false,
-            ],
-          },
-        ],
-
-        [{ font: [] }],
-
-        [
-          {
-            size: [
-              "small",
-              false,
-              "large",
-              "huge",
-            ],
-          },
-        ],
-
-        [
-          "bold",
-          "italic",
-          "underline",
-          "strike",
-        ],
-
-        [
-          {
-            color: [],
-          },
-          {
-            background: [],
-          },
-        ],
-
-        [
-          {
-            script: "super",
-          },
-          {
-            script: "sub",
-          },
-        ],
-
-        [
-          {
-            list: "ordered",
-          },
-          {
-            list: "bullet",
-          },
-        ],
-
-        [
-          {
-            indent: "-1",
-          },
-          {
-            indent: "+1",
-          },
-        ],
-
-        [
-          {
-            align: [],
-          },
-        ],
-
-        [
-          "blockquote",
-          "code-block",
-        ],
-
-        [
-          "link",
-          "image",
-          "video",
-        ],
-
-        ["clean"],
-      ],
-
-      handlers: {
-        image: imageHandler,
+  const modules = useMemo(
+    () => ({
+      resizableTable: {
+        handleSize: 8,
+        minColumnWidth: 50,
+        minRowHeight: 30,
       },
-    },
-  };
 
-  // =========================================================
-  // FETCH BLOG
-  // =========================================================
+      toolbar: {
+        container: [
+          [
+            {
+              header: [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                false,
+              ],
+            },
+          ],
 
-  const fetchBlog = async () => {
+          [
+            {
+              font: [],
+            },
+          ],
+
+          [
+            {
+              size: [
+                "small",
+                false,
+                "large",
+                "huge",
+              ],
+            },
+          ],
+
+          [
+            "bold",
+            "italic",
+            "underline",
+            "strike",
+          ],
+
+          [
+            {
+              color: [],
+            },
+            {
+              background: [],
+            },
+          ],
+
+          [
+            {
+              script: "super",
+            },
+            {
+              script: "sub",
+            },
+          ],
+
+          [
+            {
+              list: "ordered",
+            },
+            {
+              list: "bullet",
+            },
+          ],
+
+          [
+            {
+              indent: "-1",
+            },
+            {
+              indent: "+1",
+            },
+          ],
+
+          [
+            {
+              align: [],
+            },
+          ],
+
+          [
+            "blockquote",
+            "code-block",
+          ],
+
+          [
+            "link",
+            "image",
+            "video",
+            "table",
+          ],
+
+          [
+            "clean",
+          ],
+        ],
+
+        handlers: {
+          image: imageHandler,
+        },
+      },
+    }),
+    []
+  );
+
+/* =========================================================
+   FETCH BLOG
+========================================================= */
+
+useEffect(() => {
+  if (!params.id) return;
+
+  let cancelled = false;
+
+  const loadBlog = async () => {
     try {
+      setLoading(true);
+
       const res = await fetch(
-        `/api/blogs/admin/${params.id}`
+        `/api/blogs/admin/${params.id}`,
+        {
+          method: "GET",
+          cache: "no-store",
+        }
       );
 
-      const data = await res.json();
-
       if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+
         throw new Error(
           data.error || "Failed to load blog"
         );
       }
 
-      setFormData(data);
-    } catch (error) {
-      console.error(error);
+      const data = await res.json();
 
-      alert(
-        error?.message ||
-          "Failed to load blog"
-      );
+      if (!cancelled) {
+        setFormData({
+          title: data.title || "",
+          slug: data.slug || "",
+          featuredImage: data.featuredImage || "",
+          shortDescription: data.shortDescription || "",
+          content: data.content || "",
+          status: data.status || "draft",
+        });
+      }
+    } catch (error) {
+      if (!cancelled) {
+        console.error("Fetch blog error:", error);
+
+        alert(
+          error?.message ||
+            "Failed to load blog"
+        );
+      }
     } finally {
-      setLoading(false);
+      if (!cancelled) {
+        setLoading(false);
+      }
     }
   };
 
-  useEffect(() => {
-    if (params.id) {
-      fetchBlog();
-    }
-  }, [params.id]);
+  loadBlog();
 
-  // =========================================================
-  // SLUG GENERATOR
-  // =========================================================
+  return () => {
+    cancelled = true;
+  };
+}, [params.id]);
+
+
+  /* =========================================================
+     SLUG GENERATOR
+  ========================================================= */
 
   const generateSlug = (value) => {
     return value
@@ -285,140 +435,42 @@ export default function EditBlogPage() {
       .replace(
         /\s+/g,
         "-"
+      )
+      .replace(
+        /-+/g,
+        "-"
       );
   };
 
-  // =========================================================
-  // TITLE CHANGE
-  // =========================================================
+  /* =========================================================
+     TITLE CHANGE
+  ========================================================= */
 
   const handleTitleChange = (e) => {
-    const value = e.target.value;
+    const value =
+      e.target.value;
 
     setFormData((prev) => ({
       ...prev,
       title: value,
-      slug: generateSlug(value),
+      slug:
+        generateSlug(value),
     }));
   };
 
-  // =========================================================
-  // FEATURED IMAGE UPLOAD
-  // =========================================================
+  /* =========================================================
+     FEATURED IMAGE UPLOAD
+  ========================================================= */
 
-  const handleFeaturedUpload = async (e) => {
-    const file =
-      e.target.files?.[0];
+  const handleFeaturedUpload =
+    async (e) => {
+      const file =
+        e.target.files?.[0];
 
-    if (!file) return;
-
-    setUploading(true);
-
-    const form = new FormData();
-
-    form.append(
-      "file",
-      file
-    );
-
-    try {
-      const res = await fetch(
-        "/api/upload",
-        {
-          method: "POST",
-          body: form,
-        }
-      );
-
-      const data = await res.json();
-
-      if (!res.ok || !data.url) {
-        throw new Error(
-          data.error ||
-            "Featured image upload failed"
-        );
-      }
-
-      setFormData((prev) => ({
-        ...prev,
-        featuredImage:
-          data.url,
-      }));
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        error?.message ||
-          "Featured image upload failed"
-      );
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  // =========================================================
-  // CONVERT OLD BASE64 IMAGES
-  // =========================================================
-
-  const uploadBase64Images = async (html) => {
-    if (!html) {
-      return "";
-    }
-
-    const parser =
-      new DOMParser();
-
-    const doc =
-      parser.parseFromString(
-        html,
-        "text/html"
-      );
-
-    const images =
-      Array.from(
-        doc.querySelectorAll("img")
-      );
-
-    for (const img of images) {
-      const src =
-        img.getAttribute("src");
-
-      // Normal URL image
-      if (
-        !src ||
-        !src.startsWith(
-          "data:image/"
-        )
-      ) {
-        continue;
-      }
+      if (!file) return;
 
       try {
-        // Convert Base64/data URL to Blob
-        const response =
-          await fetch(src);
-
-        const blob =
-          await response.blob();
-
-        const mimeType =
-          blob.type ||
-          "image/png";
-
-        const extension =
-          mimeType.split("/")[1] ||
-          "png";
-
-        const file =
-          new File(
-            [blob],
-            `blog-image-${Date.now()}-${Math.random()
-              .toString(36)
-              .slice(2)}.${extension}`,
-            {
-              type: mimeType,
-            }
-          );
+        setUploading(true);
 
         const form =
           new FormData();
@@ -428,8 +480,7 @@ export default function EditBlogPage() {
           file
         );
 
-        // Upload to existing upload API
-        const uploadResponse =
+        const res =
           await fetch(
             "/api/upload",
             {
@@ -438,152 +489,265 @@ export default function EditBlogPage() {
             }
           );
 
-        const uploadData =
-          await uploadResponse.json();
+        const data =
+          await res.json();
 
         if (
-          !uploadResponse.ok ||
-          !uploadData.url
+          !res.ok ||
+          !data.url
         ) {
           throw new Error(
-            uploadData.error ||
-              "Image upload failed"
+            data.error ||
+              "Featured image upload failed"
           );
         }
 
-        // Replace Base64 with real URL
-        img.setAttribute(
-          "src",
-          uploadData.url
-        );
+        setFormData((prev) => ({
+          ...prev,
+          featuredImage:
+            data.url,
+        }));
       } catch (error) {
         console.error(
-          "Base64 image upload failed:",
+          "Featured image upload error:",
           error
         );
 
-        throw error;
+        alert(
+          error?.message ||
+            "Featured image upload failed"
+        );
+      } finally {
+        setUploading(false);
       }
-    }
+    };
 
-    return doc.body.innerHTML;
-  };
+  /* =========================================================
+     CONVERT OLD BASE64 IMAGES
 
-  // =========================================================
-  // UPDATE BLOG
-  // =========================================================
+     Prevents large Base64 images from being sent
+     inside the blog PUT request and fixes 413 issue.
+  ========================================================= */
 
-  const handleUpdate = async () => {
-    try {
-      setSaving(true);
-      setUploading(true);
+  const uploadBase64Images =
+    async (html) => {
+      if (!html) {
+        return "";
+      }
 
-      // Convert any old Base64 images first
-      const cleanedContent =
-        await uploadBase64Images(
-          formData.content
+      const parser =
+        new DOMParser();
+
+      const doc =
+        parser.parseFromString(
+          html,
+          "text/html"
         );
 
-      // Only send required fields
-      const payload = {
-        title:
-          formData.title,
+      const images =
+        Array.from(
+          doc.querySelectorAll("img")
+        );
 
-        slug:
-          formData.slug,
+      for (const img of images) {
+        const src =
+          img.getAttribute("src");
 
-        featuredImage:
-          formData.featuredImage,
+        if (
+          !src ||
+          !src.startsWith(
+            "data:image/"
+          )
+        ) {
+          continue;
+        }
 
-        shortDescription:
-          formData.shortDescription,
+        try {
+          const response =
+            await fetch(src);
 
-        content:
-          cleanedContent,
+          const blob =
+            await response.blob();
 
-        status:
-          formData.status,
-      };
+          const mimeType =
+            blob.type ||
+            "image/png";
 
-      setUploading(false);
+          const extension =
+            mimeType.split("/")[1] ||
+            "png";
 
-      const res =
-        await fetch(
-          `/api/blogs/admin/${params.id}`,
-          {
-            method: "PUT",
+          const file =
+            new File(
+              [blob],
+              `blog-image-${Date.now()}-${Math.random()
+                .toString(36)
+                .slice(2)}.${extension}`,
+              {
+                type: mimeType,
+              }
+            );
 
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
+          const form =
+            new FormData();
 
-            body:
-              JSON.stringify(
-                payload
-              ),
+          form.append(
+            "file",
+            file
+          );
+
+          const uploadResponse =
+            await fetch(
+              "/api/upload",
+              {
+                method: "POST",
+                body: form,
+              }
+            );
+
+          const uploadData =
+            await uploadResponse.json();
+
+          if (
+            !uploadResponse.ok ||
+            !uploadData.url
+          ) {
+            throw new Error(
+              uploadData.error ||
+                "Image upload failed"
+            );
           }
+
+          img.setAttribute(
+            "src",
+            uploadData.url
+          );
+        } catch (error) {
+          console.error(
+            "Base64 image upload failed:",
+            error
+          );
+
+          throw error;
+        }
+      }
+
+      return doc.body.innerHTML;
+    };
+
+  /* =========================================================
+     UPDATE BLOG
+  ========================================================= */
+
+  const handleUpdate =
+    async () => {
+      try {
+        setSaving(true);
+        setUploading(true);
+
+        const cleanedContent =
+          await uploadBase64Images(
+            formData.content
+          );
+
+        const payload = {
+          title:
+            formData.title,
+
+          slug:
+            formData.slug,
+
+          featuredImage:
+            formData.featuredImage,
+
+          shortDescription:
+            formData.shortDescription,
+
+          content:
+            cleanedContent,
+
+          status:
+            formData.status,
+        };
+
+        setUploading(false);
+
+        const res =
+          await fetch(
+            `/api/blogs/admin/${params.id}`,
+            {
+              method: "PUT",
+
+              headers: {
+                "Content-Type":
+                  "application/json",
+              },
+
+              body:
+                JSON.stringify(
+                  payload
+                ),
+            }
+          );
+
+        const data =
+          await res.json();
+
+        if (!res.ok) {
+          console.error(
+            "Update error:",
+            data
+          );
+
+          alert(
+            data.error ||
+              `Update failed (${res.status})`
+          );
+
+          return;
+        }
+
+        router.push(
+          "/admin/blogs/manage"
         );
 
-      const data =
-        await res.json();
-
-      if (!res.ok) {
+        router.refresh();
+      } catch (error) {
         console.error(
-          "Update error:",
-          data
+          "Update blog error:",
+          error
         );
 
         alert(
-          data.error ||
-            `Update failed (${res.status})`
+          error?.message ||
+            "Something went wrong while updating the blog."
         );
-
-        return;
+      } finally {
+        setSaving(false);
+        setUploading(false);
       }
+    };
 
-      router.push(
-        "/admin/blogs/manage"
-      );
-
-      router.refresh();
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        error?.message ||
-          "Something went wrong while updating the blog."
-      );
-    } finally {
-      setSaving(false);
-      setUploading(false);
-    }
-  };
-
-  // =========================================================
-  // LOADING
-  // =========================================================
+  /* =========================================================
+     LOADING
+  ========================================================= */
 
   if (loading) {
     return (
       <div
-        className="
+        className={`
           flex
           min-h-[500px]
           items-center
           justify-center
-        "
+        `}
       >
-        <div
-          className="
-            text-center
-          "
-        >
+        <div className={`text-center`}>
           <p
-            className="
+            className={`
               text-lg
               text-zinc-400
-            "
+            `}
           >
             Loading Blog...
           </p>
@@ -592,75 +756,75 @@ export default function EditBlogPage() {
     );
   }
 
-  // =========================================================
-  // UI
-  // =========================================================
+  /* =========================================================
+     UI
+  ========================================================= */
 
   return (
-    <div className="space-y-8">
+    <div className={`space-y-8`}>
 
-      {/* Header */}
+      {/* HEADER */}
 
       <div>
         <h1
-          className="
+          className={`
             text-4xl
             font-bold
             text-white
-          "
+          `}
         >
           Edit Blog
         </h1>
 
         <p
-          className="
+          className={`
             mt-2
             text-zinc-400
-          "
+          `}
         >
           Update and manage your
           automotive article.
         </p>
       </div>
 
-      {/* Blog Information */}
+      {/* BLOG INFORMATION */}
 
       <div
-        className="
+        className={`
           rounded-3xl
           border
           border-white/10
           bg-[#0b0b0b]
           p-8
-        "
+        `}
       >
         <h2
-          className="
+          className={`
             text-xl
             font-semibold
             text-white
-          "
+          `}
         >
           Blog Information
         </h2>
 
         <div
-          className="
+          className={`
             mt-6
             space-y-6
-          "
+          `}
         >
 
-          {/* Title */}
+          {/* TITLE */}
 
           <div>
             <label
-              className="
+              className={`
                 mb-2
                 block
                 text-sm
                 text-zinc-300
-              "
+              `}
             >
               Blog Title
             </label>
@@ -673,7 +837,7 @@ export default function EditBlogPage() {
               onChange={
                 handleTitleChange
               }
-              className="
+              className={`
                 w-full
                 rounded-2xl
                 border
@@ -683,26 +847,26 @@ export default function EditBlogPage() {
                 py-3
                 text-white
                 outline-none
-              "
+              `}
             />
           </div>
 
-          {/* Slug */}
+          {/* SLUG */}
 
           <div>
             <label
-              className="
+              className={`
                 mb-2
                 block
                 text-sm
                 text-zinc-300
-              "
+              `}
             >
               Slug
             </label>
 
             <div
-              className="
+              className={`
                 rounded-2xl
                 border
                 border-blue-500/20
@@ -710,23 +874,23 @@ export default function EditBlogPage() {
                 px-4
                 py-3
                 text-blue-300
-              "
+              `}
             >
               /blogs/
               {formData.slug}
             </div>
           </div>
 
-          {/* Short Description */}
+          {/* SHORT DESCRIPTION */}
 
           <div>
             <label
-              className="
+              className={`
                 mb-2
                 block
                 text-sm
                 text-zinc-300
-              "
+              `}
             >
               Short Description
             </label>
@@ -737,13 +901,15 @@ export default function EditBlogPage() {
                 formData.shortDescription
               }
               onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  shortDescription:
-                    e.target.value,
-                })
+                setFormData(
+                  (prev) => ({
+                    ...prev,
+                    shortDescription:
+                      e.target.value,
+                  })
+                )
               }
-              className="
+              className={`
                 w-full
                 rounded-2xl
                 border
@@ -753,35 +919,35 @@ export default function EditBlogPage() {
                 py-3
                 text-white
                 outline-none
-              "
+              `}
             />
           </div>
 
         </div>
       </div>
 
-      {/* Featured Image */}
+      {/* FEATURED IMAGE */}
 
       <div
-        className="
+        className={`
           rounded-3xl
           border
           border-white/10
           bg-[#0b0b0b]
           p-8
-        "
+        `}
       >
         <h2
-          className="
+          className={`
             text-xl
             font-semibold
             text-white
-          "
+          `}
         >
           Featured Image
         </h2>
 
-        <div className="mt-6">
+        <div className={`mt-6`}>
 
           <input
             type="file"
@@ -789,7 +955,7 @@ export default function EditBlogPage() {
             onChange={
               handleFeaturedUpload
             }
-            className="
+            className={`
               w-full
               rounded-2xl
               border
@@ -798,15 +964,15 @@ export default function EditBlogPage() {
               bg-white/5
               p-4
               text-white
-            "
+            `}
           />
 
           {uploading && (
             <p
-              className="
+              className={`
                 mt-4
                 text-blue-400
-              "
+              `}
             >
               Uploading...
             </p>
@@ -818,92 +984,267 @@ export default function EditBlogPage() {
                 formData.featuredImage
               }
               alt=""
-              className="
+              className={`
                 mt-6
                 h-72
                 w-full
                 rounded-3xl
                 object-cover
-              "
+              `}
             />
           )}
 
         </div>
       </div>
 
-      {/* Content Editor */}
+      {/* CONTENT EDITOR */}
+
+      <style jsx global>{`
+
+        .ql-toolbar.ql-snow {
+          border:
+            1px solid
+            rgba(255, 255, 255, 0.12);
+
+          background:
+            rgba(255, 255, 255, 0.03);
+
+          border-radius:
+            16px 16px 0 0;
+        }
+
+        .ql-container.ql-snow {
+          border:
+            1px solid
+            rgba(255, 255, 255, 0.12);
+
+          border-top:
+            0;
+
+          background:
+            #0b0b0b;
+
+          border-radius:
+            0 0 16px 16px;
+        }
+
+        .ql-editor {
+          min-height:
+            600px;
+
+          color:
+            #f8fafc;
+
+          font-size:
+            16px;
+
+          line-height:
+            1.8;
+        }
+
+        .ql-editor p {
+          margin-bottom:
+            12px;
+        }
+
+        .ql-editor h1,
+        .ql-editor h2,
+        .ql-editor h3 {
+          color:
+            #ffffff;
+
+          font-weight:
+            700;
+        }
+
+        .ql-editor table {
+          width:
+            100%;
+
+          border-collapse:
+            collapse;
+
+          margin:
+            20px 0;
+        }
+
+        .ql-editor table td,
+        .ql-editor table th {
+          border:
+            1px solid
+            rgba(255, 255, 255, 0.16);
+
+          padding:
+            10px 12px;
+
+          min-width:
+            100px;
+
+          vertical-align:
+            top;
+
+          color:
+            #f8fafc;
+        }
+
+        .ql-editor table tr:first-child td,
+        .ql-editor table tr:first-child th {
+          font-weight:
+            600;
+
+          background:
+            rgba(255, 255, 255, 0.06);
+        }
+
+        .ql-editor table td:focus,
+        .ql-editor table th:focus {
+          outline:
+            1px solid
+            rgba(59, 130, 246, 0.6);
+        }
+
+        .ql-editor img {
+          max-width:
+            100%;
+
+          height:
+            auto;
+
+          border-radius:
+            12px;
+        }
+
+        .ql-snow .ql-picker {
+          color:
+            #d4d4d8;
+        }
+
+        .ql-snow .ql-picker-options {
+          background:
+            #111827;
+
+          border:
+            1px solid
+            rgba(255, 255, 255, 0.12);
+        }
+
+        .ql-snow .ql-picker-item {
+          color:
+            #f8fafc;
+        }
+
+        .ql-snow .ql-picker-label {
+          color:
+            #d4d4d8;
+        }
+
+        .ql-snow .ql-stroke {
+          stroke:
+            currentColor;
+        }
+
+        .ql-snow .ql-fill {
+          fill:
+            currentColor;
+        }
+
+      `}</style>
 
       <div
-        className="
+        className={`
           rounded-3xl
           border
           border-white/10
           bg-[#0b0b0b]
           p-8
-        "
+        `}
       >
-        <h2
-          className="
-            text-xl
-            font-semibold
-            text-white
-          "
+        <div
+          className={`
+            flex
+            items-center
+            justify-between
+          `}
         >
-          Blog Content
-        </h2>
+          <h2
+            className={`
+              text-xl
+              font-semibold
+              text-white
+            `}
+          >
+            Blog Content
+          </h2>
 
-        <div className="mt-6">
+          {!tableReady && (
+            <span
+              className={`
+                text-sm
+                text-zinc-500
+              `}
+            >
+              Loading editor...
+            </span>
+          )}
+        </div>
 
-          <ReactQuill
-            ref={quillRef}
-            theme="snow"
-            modules={modules}
-            formats={formats}
-            placeholder="Start writing your article here..."
-            value={
-              formData.content
-            }
-            onChange={(value) =>
-              setFormData({
-                ...formData,
-                content: value,
-              })
-            }
-          />
+        <div className={`mt-6`}>
+
+          {tableReady && (
+            <ReactQuill
+              ref={quillRef}
+              theme="snow"
+              modules={modules}
+              formats={formats}
+              placeholder="Start writing your article here..."
+              value={
+                formData.content
+              }
+              onChange={(value) =>
+                setFormData(
+                  (prev) => ({
+                    ...prev,
+                    content:
+                      value,
+                  })
+                )
+              }
+            />
+          )}
 
         </div>
       </div>
 
-      {/* Publish Settings */}
+      {/* PUBLISH SETTINGS */}
 
       <div
-        className="
+        className={`
           rounded-3xl
           border
           border-white/10
           bg-[#0b0b0b]
           p-8
-        "
+        `}
       >
         <h2
-          className="
+          className={`
             text-xl
             font-semibold
             text-white
-          "
+          `}
         >
           Publish Settings
         </h2>
 
-        <div className="mt-6">
+        <div className={`mt-6`}>
 
           <label
-            className="
+            className={`
               mb-2
               block
               text-sm
               text-zinc-300
-            "
+            `}
           >
             Status
           </label>
@@ -913,13 +1254,15 @@ export default function EditBlogPage() {
               formData.status
             }
             onChange={(e) =>
-              setFormData({
-                ...formData,
-                status:
-                  e.target.value,
-              })
+              setFormData(
+                (prev) => ({
+                  ...prev,
+                  status:
+                    e.target.value,
+                })
+              )
             }
-            className="
+            className={`
               w-full
               rounded-2xl
               border
@@ -928,7 +1271,8 @@ export default function EditBlogPage() {
               px-4
               py-3
               text-white
-            "
+              outline-none
+            `}
           >
             <option value="draft">
               Draft
@@ -942,44 +1286,44 @@ export default function EditBlogPage() {
         </div>
       </div>
 
-      {/* Submit */}
+      {/* SAVE CHANGES */}
 
       <div
-        className="
+        className={`
           rounded-3xl
           border
           border-white/10
           bg-[#0b0b0b]
           p-8
-        "
+        `}
       >
         <div
-          className="
+          className={`
             flex
             flex-col
             gap-4
             md:flex-row
             md:items-center
             md:justify-between
-          "
+          `}
         >
 
           <div>
             <h3
-              className="
+              className={`
                 text-xl
                 font-semibold
                 text-white
-              "
+              `}
             >
               Save Changes
             </h3>
 
             <p
-              className="
+              className={`
                 mt-2
                 text-zinc-400
-              "
+              `}
             >
               Update this blog and
               return to manage blogs.
@@ -994,7 +1338,7 @@ export default function EditBlogPage() {
               saving ||
               uploading
             }
-            className="
+            className={`
               rounded-2xl
               bg-gradient-to-r
               from-blue-600
@@ -1006,8 +1350,9 @@ export default function EditBlogPage() {
               text-white
               transition-all
               hover:scale-[1.02]
+              disabled:cursor-not-allowed
               disabled:opacity-50
-            "
+            `}
           >
             {saving
               ? "Updating..."
