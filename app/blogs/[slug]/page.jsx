@@ -123,8 +123,16 @@ export default async function Page({ params }) {
    * These FAQs match the visible FAQ section
    * of Blog #1.
    */
-  const faqs =
-    blog.slug === "car-service-price-list-melbourne-2026-costs-by-car-type"
+ /*
+ * FAQ schema
+ *
+ * Use FAQ data stored with the blog when available.
+ * Blog #1 keeps its existing FAQ fallback for backward compatibility.
+ */
+const faqs =
+  Array.isArray(blog.faqSchemaItems) && blog.faqSchemaItems.length > 0
+    ? blog.faqSchemaItems
+    : blog.slug === "car-service-price-list-melbourne-2026-costs-by-car-type"
       ? [
           {
             question:
