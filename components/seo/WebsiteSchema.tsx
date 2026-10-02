@@ -3,21 +3,21 @@ export default function WebsiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
 
-    "@id": "https://mechanicnearyou.com.au/#website",
+    "@id": "https://www.mechanicnearyou.com.au/#website",
 
-    url: "https://mechanicnearyou.com.au",
+    url: "https://www.mechanicnearyou.com.au/",
 
     name: "Mechanic Near You",
 
     alternateName: "Mechanic Near You Melbourne",
 
     description:
-      "Professional mobile mechanic services across Melbourne and the Wyndham region.",
+      "Fully mobile mechanic servicing Melbourne's western suburbs and the Geelong corridor with car servicing, repairs, battery assistance, roadside help and vehicle inspections.",
 
     inLanguage: "en-AU",
 
     publisher: {
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
   };
 

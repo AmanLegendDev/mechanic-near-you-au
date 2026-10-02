@@ -10,7 +10,7 @@ import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
 
-const siteUrl = "https://mechanicnearyou.com.au";
+const siteUrl = "https://www.mechanicnearyou.com.au";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -97,14 +97,14 @@ export const metadata: Metadata = {
     title: "Mobile Mechanic Melbourne | Mechanic Near You",
 
     description:
-      "Professional mobile mechanic services across Melbourne and Wyndham region.",
+      "Professional fully mobile mechanic services across Melbourne's western suburbs and the Geelong corridor.",
 
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Mechanic Near You",
+        alt: "Mechanic Near You mobile mechanic services in Melbourne",
       },
     ],
   },
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     title: "Mobile Mechanic Melbourne | Mechanic Near You",
 
     description:
-      "Professional mobile mechanic services across Melbourne and Wyndham region.",
+      "Professional fully mobile mechanic services across Melbourne's western suburbs and the Geelong corridor.",
 
     images: ["/og-image.jpg"],
   },

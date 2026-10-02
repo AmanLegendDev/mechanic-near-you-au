@@ -3,34 +3,79 @@ export default function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
 
-    "@id": "https://mechanicnearyou.com.au/#organization",
+    "@id": "https://www.mechanicnearyou.com.au/#organization",
 
     name: "Mechanic Near You",
 
-    url: "https://mechanicnearyou.com.au",
+    url: "https://www.mechanicnearyou.com.au/",
 
-    logo: "https://mechanicnearyou.com.au/logo.png",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.mechanicnearyou.com.au/logo.png",
+    },
 
-    image: "https://mechanicnearyou.com.au/logo.png",
+    image: "https://www.mechanicnearyou.com.au/logo.png",
 
     description:
-      "Professional mobile mechanic services across Melbourne and the Wyndham region, including car servicing, diagnostics, brake repairs, battery replacement and roadside assistance.",
+      "Fully mobile mechanic based in Wyndham Vale, Victoria, providing car servicing, logbook servicing, repairs, battery replacement, breakdown assistance, diagnostics and pre-purchase vehicle inspections across Melbourne's western suburbs and the Geelong corridor.",
 
     telephone: "+61406396397",
 
-    email: "mailto:ankitbedi176@gmail.com",
-
-    areaServed: {
-      "@type": "City",
-      name: "Melbourne",
-    },
+    email: "infomechanicnearyou@gmail.com",
 
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Melbourne",
-      addressRegion: "Victoria",
+      streetAddress: "19 Wollahra Rise",
+      addressLocality: "Wyndham Vale",
+      postalCode: "3024",
+      addressRegion: "VIC",
       addressCountry: "AU",
     },
+
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Melbourne",
+      },
+      {
+        "@type": "City",
+        name: "Wyndham Vale",
+      },
+      {
+        "@type": "City",
+        name: "Werribee",
+      },
+      {
+        "@type": "City",
+        name: "Hoppers Crossing",
+      },
+      {
+        "@type": "City",
+        name: "Tarneit",
+      },
+      {
+        "@type": "City",
+        name: "Point Cook",
+      },
+      {
+        "@type": "City",
+        name: "Geelong",
+      },
+    ],
+
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+61406396397",
+      contactType: "customer service",
+      areaServed: "AU",
+      availableLanguage: "English",
+    },
+
+    sameAs: [
+      "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6",
+      "https://www.facebook.com/people/Mechanic-Near-You-Auto-Service/61569004341285/",
+      "https://www.instagram.com/mechanic_near_auto_servie",
+    ],
   };
 
   return (
