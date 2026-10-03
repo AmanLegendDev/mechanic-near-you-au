@@ -1,5 +1,5 @@
 export const dynamic = "force-dynamic";
-
+import FAQSchema from "@/components/seo/FAQSchema";
 
 export const metadata = {
   title: "Mobile Car Repairs & Servicing Melbourne | Full Price List",
@@ -54,6 +54,39 @@ import { ArrowRight, Wrench } from "lucide-react";
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+
+const serviceFaqs = [
+  {
+    question: "What mobile mechanic services do you provide in Melbourne?",
+    answer:
+      "Mechanic Near You provides mobile car servicing, logbook servicing, brake repairs, battery replacement, vehicle diagnostics, roadside assistance and other automotive repair services across Melbourne and surrounding suburbs.",
+  },
+  {
+    question: "Can a mobile mechanic come to my home or workplace?",
+    answer:
+      "Yes. Our mobile mechanics can come to your home, workplace or a suitable roadside location, depending on the service required and your location.",
+  },
+  {
+    question: "How much does a mobile mechanic service cost?",
+    answer:
+      "Service pricing varies depending on the vehicle, service required and repair work involved. Individual service pages provide starting prices where available, with pricing confirmed based on the work required.",
+  },
+  {
+    question: "Do you provide same-day mobile mechanic services?",
+    answer:
+      "Same-day appointments are available for many automotive services depending on mechanic availability, location and the type of repair or service required.",
+  },
+  {
+    question: "Which areas do your mobile mechanics cover?",
+    answer:
+      "Mechanic Near You provides mobile mechanic services across Melbourne and surrounding areas, including suburbs in the Wyndham region.",
+  },
+  {
+    question: "How can I book a mobile mechanic?",
+    answer:
+      "You can book a mobile mechanic by selecting the service you need and completing the online booking form. You can also contact our team directly if you need assistance choosing a service.",
+  },
+];
 export default async function ServicesPage() {
    await connectDB();
 
@@ -83,6 +116,7 @@ const services = await Service.find({
     },
   ]}
 />
+<FAQSchema faqs={serviceFaqs} />
     <Nav></Nav>
     <main className="bg-black text-white">
 
@@ -224,6 +258,18 @@ const services = await Service.find({
             lg:px-8
           "
         >
+          <div className="mb-12 max-w-3xl">
+  <h2 className="text-3xl font-bold md:text-4xl">
+    Our Mobile Mechanic Services
+  </h2>
+
+  <p className="mt-4 text-lg leading-relaxed text-zinc-400">
+    Explore our mobile mechanic services across Melbourne, including car
+    servicing, diagnostics, brake repairs, battery replacement and other
+    automotive repairs. Choose a service to view detailed information,
+    pricing and booking options.
+  </p>
+</div>
 
           <div
             className="
@@ -699,8 +745,11 @@ const services = await Service.find({
             </div>
 
         </div>
+        
 
       </section>
+      
+      
       <div className="p-4"><Footer/></div>
     </main>
     </>

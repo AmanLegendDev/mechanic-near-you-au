@@ -9,6 +9,8 @@ import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 import { serviceAreas } from "@/data/serviceAreas";
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export const metadata = {
   title:
@@ -89,6 +91,72 @@ export default function LocationsPage() {
           },
         ]}
       />
+
+      <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What areas does Mechanic Near You service?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "Mechanic Near You provides mobile mechanic services across Melbourne, including Wyndham Vale, Werribee, Tarneit, Point Cook, Hoppers Crossing, Eynesbury and surrounding suburbs.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Does the mobile mechanic come to my home?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "Yes. Our mobile mechanics can come directly to your home, workplace or suitable roadside location within our service areas.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you provide same-day mobile mechanic services?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "Same-day service may be available depending on your location, the type of repair required and mechanic availability. Contact us to check availability for your vehicle.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What mobile mechanic services are available?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "Services include vehicle servicing, battery replacement, diagnostics, brake repairs, engine-related repairs, cooling system repairs and roadside assistance.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you service suburbs outside the listed locations?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "We primarily service the Melbourne suburbs listed on this page. If your suburb is not listed, contact Mechanic Near You and we can confirm whether mobile assistance is available for your location.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I book a mobile mechanic?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              "You can book a mobile mechanic through the Book Service page or contact Mechanic Near You directly to discuss your vehicle and service requirements.",
+          },
+        },
+      ],
+    }),
+  }}
+/>
 
       <main className="bg-[#050505] text-white">
 
@@ -1100,6 +1168,87 @@ export default function LocationsPage() {
         </div>
 
       </section>
+
+      {/* FAQ */}
+<section
+  id="location-faq"
+  aria-labelledby="location-faq-heading"
+  className="border-t border-white/10 bg-[#050505] py-24"
+>
+  <div className="mx-auto max-w-5xl px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl text-center">
+      <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-sm font-medium text-blue-300">
+        SERVICE AREA FAQ
+      </span>
+
+      <h2
+        id="location-faq-heading"
+        className="mt-6 text-4xl font-bold md:text-6xl"
+      >
+        Mobile Mechanic Service Area FAQs
+      </h2>
+
+      <p className="mt-6 text-lg leading-relaxed text-zinc-400">
+        Find answers to common questions about our mobile mechanic service
+        areas across Melbourne.
+      </p>
+    </div>
+
+    <div className="mt-14 divide-y divide-white/10 rounded-[32px] border border-white/10 bg-zinc-900/50">
+      {[
+        {
+          question: "What areas does Mechanic Near You service?",
+          answer:
+            "Mechanic Near You provides mobile mechanic services across Melbourne, including Wyndham Vale, Werribee, Tarneit, Point Cook, Hoppers Crossing, Eynesbury and surrounding suburbs.",
+        },
+        {
+          question: "Does the mobile mechanic come to my home?",
+          answer:
+            "Yes. Our mobile mechanics can come directly to your home, workplace or suitable roadside location within our service areas.",
+        },
+        {
+          question: "Do you provide same-day mobile mechanic services?",
+          answer:
+            "Same-day service may be available depending on your location, the type of repair required and mechanic availability. Contact us to check availability for your vehicle.",
+        },
+        {
+          question: "What mobile mechanic services are available?",
+          answer:
+            "Services include vehicle servicing, battery replacement, diagnostics, brake repairs, engine-related repairs, cooling system repairs and roadside assistance.",
+        },
+        {
+          question: "Do you service suburbs outside the listed locations?",
+          answer:
+            "We primarily service the Melbourne suburbs listed on this page. If your suburb is not listed, contact Mechanic Near You and we can confirm whether mobile assistance is available for your location.",
+        },
+        {
+          question: "How can I book a mobile mechanic?",
+          answer:
+            "You can book a mobile mechanic through the Book Service page or contact Mechanic Near You directly to discuss your vehicle and service requirements.",
+        },
+      ].map((item) => (
+        <details
+          key={item.question}
+          className="group px-6 md:px-8"
+        >
+          <summary className="cursor-pointer list-none py-6 text-lg font-semibold text-white marker:hidden">
+            <span className="flex items-center justify-between gap-6">
+              {item.question}
+
+              <span className="text-blue-400 transition-transform duration-300 group-open:rotate-45">
+                +
+              </span>
+            </span>
+          </summary>
+
+          <p className="max-w-4xl pb-6 text-base leading-8 text-zinc-400">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
             {/* Contact */}
 
       <ContactSection />

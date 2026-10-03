@@ -182,6 +182,8 @@ export default function BookServicePage() {
             </div>
           </div>
 
+          
+
           {/* Main Booking Section */}
 
           <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -199,6 +201,8 @@ export default function BookServicePage() {
                 <BookingForm />
               </Suspense>
             </div>
+
+            
 
             {/* Sidebar */}
 
@@ -240,6 +244,94 @@ export default function BookServicePage() {
               </div>
             </aside>
           </div>
+          {/* Booking Information */}
+
+<section className="mx-auto mt-20 max-w-5xl">
+  <div className="rounded-[32px] border border-white/10 bg-white/[0.03] p-7 md:p-10">
+    <div className="max-w-4xl">
+      <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-sm font-medium text-blue-300">
+        MOBILE MECHANIC MELBOURNE
+      </span>
+
+      <h2 className="mt-6 text-3xl font-bold tracking-tight md:text-4xl">
+        Book a Mobile Mechanic in Melbourne
+      </h2>
+
+      <p className="mt-6 text-lg leading-relaxed text-slate-300">
+        Need a reliable mechanic without taking your vehicle to a workshop?
+        Mechanic Near You provides mobile mechanic services across Melbourne,
+        with professional vehicle repairs and servicing carried out at your
+        home, workplace or roadside location. Simply complete the booking form
+        above with your vehicle and service details, and our team will contact
+        you to confirm the appointment.
+      </p>
+
+      <p className="mt-5 text-lg leading-relaxed text-slate-300">
+        Our mobile mechanics can assist with a wide range of automotive needs,
+        including car servicing, vehicle diagnostics, brake repairs, battery
+        replacement, starting problems and roadside mechanical assistance.
+        Mobile servicing can save you the time and inconvenience of arranging
+        a tow or waiting at a traditional workshop.
+      </p>
+
+      <h3 className="mt-10 text-2xl font-semibold text-white">
+        How Our Mobile Mechanic Booking Works
+      </h3>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+          <p className="text-lg font-semibold text-white">
+            1. Submit Your Details
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            Tell us about your vehicle, required service and preferred
+            appointment details using the online booking form.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+          <p className="text-lg font-semibold text-white">
+            2. Confirm Your Booking
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            Our team reviews your request and contacts you to confirm the
+            service requirements, location and appointment availability.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+          <p className="text-lg font-semibold text-white">
+            3. We Come to You
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            Once confirmed, a mobile mechanic comes to your chosen location to
+            carry out the required inspection, servicing or repair.
+          </p>
+        </div>
+      </div>
+
+      <h3 className="mt-10 text-2xl font-semibold text-white">
+        Mobile Car Repairs at Your Location
+      </h3>
+
+      <p className="mt-5 text-lg leading-relaxed text-slate-300">
+        Mechanic Near You services customers across Melbourne and surrounding
+        areas, including the Wyndham region, Wyndham Vale, Werribee, Tarneit,
+        Point Cook and Hoppers Crossing. Whether your vehicle needs routine
+        maintenance, diagnostics or help with an unexpected mechanical
+        problem, our mobile service is designed to bring professional
+        automotive assistance directly to you.
+      </p>
+
+      <p className="mt-5 text-lg leading-relaxed text-slate-300">
+        If you need urgent assistance or are unsure which service your vehicle
+        requires, you can also call our team directly. For scheduled servicing
+        or repairs, use the booking form on this page and provide as much
+        information about your vehicle and the issue as possible.
+      </p>
+    </div>
+  </div>
+</section>
         </section>
 
         <Footer />

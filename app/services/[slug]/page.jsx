@@ -11,6 +11,7 @@ import { serviceAreas } from "@/data/serviceAreas";
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import FAQSchema from "@/components/seo/FAQSchema";
 
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
@@ -95,6 +96,30 @@ export default async function ServiceDetailsPage({
     notFound();
   }
 
+  const serviceFaqs = [
+    {
+      question: `What does ${service.title} include?`,
+      answer:
+        service.shortDescription ||
+        `Our ${service.title.toLowerCase()} service is carried out by a mobile mechanic at your location across Melbourne and surrounding areas.`,
+    },
+    {
+      question: `How much does ${service.title} cost?`,
+      answer: `The starting price for ${service.title.toLowerCase()} is $${service.startingPrice}. The final price may vary depending on the vehicle, location and work required.`,
+    },
+    {
+      question: `Can a mobile mechanic provide ${service.title} at my location?`,
+      answer: `Yes. Mechanic Near You provides mobile mechanic services across Melbourne and surrounding suburbs, subject to service availability and location.`,
+    },
+    {
+      question: `How long does ${service.title} take?`,
+      answer: `The estimated time for ${service.title.toLowerCase()} is ${service.estimatedTime}. Actual service time can vary depending on the vehicle and the work required.`,
+    },
+    {
+      question: `How can I book ${service.title}?`,
+      answer: `You can book ${service.title.toLowerCase()} online using the booking option on this page, or contact Mechanic Near You directly for assistance.`,
+    },
+  ];
 
   return (
    <>
@@ -127,6 +152,9 @@ export default async function ServiceDetailsPage({
       },
     ]}
   />
+
+  <FAQSchema faqs={serviceFaqs} />
+
   <Nav></Nav>
 
   <main className="bg-black text-white">
@@ -283,7 +311,7 @@ export default async function ServiceDetailsPage({
                 Starting From
               </p>
 
-              <h3
+              <p
                 className="
                   mt-2
                   text-3xl
@@ -292,7 +320,7 @@ export default async function ServiceDetailsPage({
                 "
               >
                 ${service.startingPrice}
-              </h3>
+              </p>
             </div>
 
             <div
@@ -317,7 +345,7 @@ export default async function ServiceDetailsPage({
                 Estimated Time
               </p>
 
-              <h3
+              <p
                 className="
                   mt-2
                   text-3xl
@@ -326,7 +354,7 @@ export default async function ServiceDetailsPage({
                 "
               >
                 {service.estimatedTime}
-              </h3>
+              </p>
             </div>
 
           </div>
@@ -909,6 +937,46 @@ alt={`${service.title} Mobile Mechanic Melbourne Image ${index + 1}`}           
 
         </div>
 
+      </section>
+
+      {/* FAQ Section */}
+
+      <section className="border-t border-white/10 pb-24 pt-24">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
+
+          <div className="text-center">
+            <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-sm font-medium text-blue-300">
+              FAQ
+            </span>
+
+            <h2 className="mt-6 text-4xl font-bold md:text-5xl">
+              Frequently Asked Questions
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-zinc-400">
+              Common questions about {service.title.toLowerCase()}, pricing,
+              mobile service availability and booking.
+            </p>
+          </div>
+
+          <div className="mt-14 space-y-5">
+            {serviceFaqs.map((faq, index) => (
+              <div
+                key={index}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              >
+                <h3 className="text-xl font-semibold text-white">
+                  {faq.question}
+                </h3>
+
+                <p className="mt-4 leading-relaxed text-zinc-400">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
       </section>
 
       {/* PART 4 START HERE */}

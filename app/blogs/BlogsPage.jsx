@@ -273,7 +273,7 @@ export default function BlogsPage({ initialBlogs }) {
                 Published Articles
               </p>
 
-              <h3
+              <p
                 className="
                   mt-1
                   text-2xl
@@ -282,7 +282,7 @@ export default function BlogsPage({ initialBlogs }) {
                 "
               >
                 {blogs.length}
-              </h3>
+              </p>
             </div>
 
             <div
@@ -304,7 +304,7 @@ export default function BlogsPage({ initialBlogs }) {
                 Vehicle Guides
               </p>
 
-              <h3
+              <p
                 className="
                   mt-1
                   text-2xl
@@ -313,7 +313,7 @@ export default function BlogsPage({ initialBlogs }) {
                 "
               >
                 Expert
-              </h3>
+              </p>
             </div>
 
           </div>

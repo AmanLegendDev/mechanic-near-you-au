@@ -71,7 +71,7 @@ export const serviceAreas: ServiceArea[] = [
 
   seo: {
     metaTitle:
-      "Mobile Mechanic Wyndham Vale VIC 3024 | Same-Day Car Service & Repairs",
+      "Mobile Mechanic Wyndham Vale VIC 3024 | Same-Day Car Service",
 
     metaDescription:
       "Need a mobile mechanic in Wyndham Vale? We come to your home, work or roadside for servicing, brakes, batteries and diagnostics. Same-day bookings, upfront pricing. Call 0406 396 397."

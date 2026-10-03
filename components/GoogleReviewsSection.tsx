@@ -5,7 +5,7 @@ import React from "react";
 // ============================================================================
 
 const GOOGLE_RATING = 4.8;
-const TOTAL_REVIEWS = 61;
+const TOTAL_REVIEWS = 77;
 
 const GOOGLE_MAPS_URL_PRIMARY =
   "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw";

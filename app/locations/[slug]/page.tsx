@@ -112,6 +112,8 @@ export default async function LocationPage({
 
   const pageUrl = `https://mechanicnearyou.com.au/locations/${area.slug}`;
 
+  const faqItems = area.faq ?? [];
+
   await connectDB();
 
 
@@ -144,24 +146,44 @@ const services = await Service.find({
   url={pageUrl}
 />
 
-      <BreadcrumbSchema
-        items={[
-          {
-            name: "Home",
-            url: "https://mechanicnearyou.com.au",
-          },
-          {
-            name: "Locations",
-            url: "https://mechanicnearyou.com.au/locations",
-          },
-          {
-            name: area.name,
-            url: pageUrl,
-          },
-        ]}
-      />
+    <BreadcrumbSchema
+  items={[
+    {
+      name: "Home",
+      url: "https://mechanicnearyou.com.au",
+    },
+    {
+      name: "Locations",
+      url: "https://mechanicnearyou.com.au/locations",
+    },
+    {
+      name: area.name,
+      url: pageUrl,
+    },
+  ]}
+/>
 
-      <main className="bg-[#050505] text-white">
+{faqItems.length > 0 && (
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      }),
+    }}
+  />
+)}
+
+<main className="bg-[#050505] text-white">
         <Nav />
 
         {/* Hero */}
