@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
+import "quill-resizable-table/dist/quill-resizable-table.css";
 
 
 const ReactQuill = dynamic(
@@ -25,8 +26,14 @@ const modules = {
     [{ align: [] }],
     ["blockquote", "code-block"],
     ["link", "image", "video"],
+    ["table"],
     ["clean"],
   ],
+  resizableTable: {
+  handleSize: 8,
+  minColumnWidth: 50,
+  minRowHeight: 30,
+},
 };
 
 const formats = [
@@ -48,6 +55,7 @@ const formats = [
   "link",
   "image",
   "video",
+  "table",
 ];
 
 
@@ -99,6 +107,49 @@ const router = useRouter();
       serviceDetails: [],
     });
 
+
+    const [tableReady, setTableReady] = useState(false);
+
+useEffect(() => {
+  let mounted = true;
+
+  const registerTable = async () => {
+    try {
+      const [quillModule, tableModule] = await Promise.all([
+        import("quill"),
+        import("quill-resizable-table"),
+      ]);
+
+      const Quill = quillModule.default;
+      const ResizableTable = tableModule.ResizableTable;
+
+      if (!Quill || !ResizableTable) {
+        throw new Error("Quill table module could not be loaded.");
+      }
+
+      const icons = Quill.import("ui/icons");
+      icons.table = ResizableTable.TABLE_ICON;
+
+      Quill.register("modules/resizableTable", ResizableTable);
+
+      if (mounted) {
+        setTableReady(true);
+      }
+    } catch (error) {
+      console.error("Resizable table registration failed:", error);
+
+      if (mounted) {
+        setTableReady(false);
+      }
+    }
+  };
+
+  registerTable();
+
+  return () => {
+    mounted = false;
+  };
+}, []);
   useEffect(() => {
     fetchService();
   }, []);
@@ -623,19 +674,25 @@ router.push(
               Full Description
             </label>
 
-      <ReactQuill
-  theme="snow"
-  placeholder="Write full service description..."
-  modules={modules}
-  formats={formats}
-  value={formData.description}
-  onChange={(value) =>
-    setFormData((prev) => ({
-      ...prev,
-      description: value,
-    }))
-  }
-/>
+  {tableReady ? (
+  <ReactQuill
+    theme="snow"
+    placeholder="Write full service description..."
+    modules={modules}
+    formats={formats}
+    value={formData.description}
+    onChange={(value) =>
+      setFormData((prev) => ({
+        ...prev,
+        description: value,
+      }))
+    }
+  />
+) : (
+  <p className="text-sm text-zinc-400">
+    Loading description editor...
+  </p>
+)}
 
           </div>
 
