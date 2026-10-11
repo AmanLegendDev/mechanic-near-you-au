@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 
 import FeaturedServicesCarousel from "@/components/FeaturedServicesCarousel";
 
@@ -13,52 +14,58 @@ export default function FeaturedServices({ services }) {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-black py-24"
+      aria-labelledby="featured-services-heading"
+      className="relative isolate overflow-hidden bg-black py-20 md:py-24"
     >
       {/* Background Effects */}
-
       <div
+        aria-hidden="true"
         className="
+          pointer-events-none
           absolute
-          left-0
+          -left-24
           top-0
           h-80
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[40px]
+          blur-[80px]
         "
       />
 
       <div
+        aria-hidden="true"
         className="
+          pointer-events-none
           absolute
+          -right-24
           bottom-0
-          right-0
           h-80
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[40px]
+          blur-[80px]
         "
       />
 
       <div
+        aria-hidden="true"
         className="
+          pointer-events-none
           absolute
           inset-0
-          bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.12),transparent_65%)]
+          bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_60%)]
         "
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8">
-        {/* Header */}
-
+        {/* Section Header */}
         <div className="mx-auto max-w-4xl text-center">
           <div
             className="
               inline-flex
               items-center
+              gap-2
               rounded-full
               border
               border-blue-500/30
@@ -67,73 +74,149 @@ export default function FeaturedServices({ services }) {
               py-2
               text-xs
               font-semibold
-              tracking-[0.25em]
+              tracking-[0.2em]
               text-blue-300
             "
           >
-            FEATURED SERVICES
+            <MapPin size={14} aria-hidden="true" />
+            MOBILE MECHANIC · MELBOURNE WEST
           </div>
 
-          <h2 className="mt-5 text-4xl font-bold text-white md:text-6xl">
-            Professional Automotive Services
+          <h2
+            id="featured-services-heading"
+            className="
+              mt-6
+              text-3xl
+              font-bold
+              leading-tight
+              tracking-tight
+              text-white
+              sm:text-4xl
+              md:text-5xl
+            "
+          >
+            What We Fix at Your Door
           </h2>
 
-          <div
+          <p
             className="
               mx-auto
               mt-5
-              h-px
-              w-32
-              bg-gradient-to-r
-              from-transparent
-              via-blue-500
-              to-transparent
+              max-w-2xl
+              text-base
+              leading-7
+              text-zinc-400
+              md:text-lg
             "
-          />
-
-          <p className="mx-auto mt-5 max-w-2xl text-zinc-400 md:text-lg">
-            From routine maintenance to advanced diagnostics, we deliver
-            professional automotive solutions with reliability, precision and
-            care.
+          >
+            From routine servicing and battery replacements to mechanical
+            repairs and diagnostics, Mechanic Near You comes to your home,
+            workplace or a suitable roadside location across Melbourne’s west.
           </p>
+
+          {/* Trust Indicators */}
+          <div
+            className="
+              mt-7
+              flex
+              flex-wrap
+              items-center
+              justify-center
+              gap-x-6
+              gap-y-3
+              text-sm
+              text-zinc-300
+            "
+          >
+            <div className="flex items-center gap-2">
+              <ShieldCheck
+                size={17}
+                className="shrink-0 text-blue-400"
+                aria-hidden="true"
+              />
+              <span>Price confirmed before work</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <MapPin
+                size={17}
+                className="shrink-0 text-blue-400"
+                aria-hidden="true"
+              />
+              <span>Convenient on-site service</span>
+            </div>
+          </div>
         </div>
 
-        {/* Services Carousel */}
-
-        <div className="mt-12">
+        {/* CMS-Driven Services */}
+        <div className="mt-12 md:mt-14">
           <FeaturedServicesCarousel services={services} />
         </div>
 
-        {/* CTA */}
+        {/* Pricing Note */}
+        <p className="mx-auto mt-7 max-w-2xl text-center text-sm leading-6 text-zinc-500">
+          Prices may vary depending on your vehicle and the parts required.
+          Your exact price should be confirmed before work begins.
+        </p>
 
-        <div className="mt-14 text-center">
+        {/* CTA */}
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/services"
             className="
               inline-flex
+              min-h-12
               items-center
+              justify-center
               gap-2
               rounded-full
               bg-gradient-to-r
               from-blue-600
               to-blue-500
-              px-8
-              py-4
+              px-7
+              py-3.5
               font-semibold
               text-white
               transition-all
               duration-300
-              hover:-translate-y-1
-              hover:shadow-[0_0_40px_rgba(37,99,235,0.45)]
+              hover:-translate-y-0.5
+              hover:shadow-[0_0_30px_rgba(37,99,235,0.30)]
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-blue-400
+              focus-visible:ring-offset-2
+              focus-visible:ring-offset-black
             "
           >
-            View All Services
-
-            <ArrowRight
-              size={18}
-              aria-hidden="true"
-            />
+            See All Services & Prices
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
+
+          <a
+            href="tel:+61406396397"
+            className="
+              inline-flex
+              min-h-12
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/15
+              px-7
+              py-3.5
+              font-semibold
+              text-white
+              transition-colors
+              duration-300
+              hover:border-blue-400/50
+              hover:bg-white/5
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-blue-400
+            "
+          >
+            Call 0406 396 397
+          </a>
         </div>
       </div>
     </section>

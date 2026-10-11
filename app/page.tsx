@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import WebPageSchema from "@/components/seo/WebPageSchema";
@@ -20,24 +21,34 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 // ============================================================================
-// SEO METADATA
+// HOMEPAGE SEO METADATA
 // ============================================================================
 
-export const metadata: Metadata = {
-  title: "Mobile Mechanic Melbourne | Same-Day Car Repairs",
+const HOME_TITLE =
+  "Mobile Mechanic Melbourne West | We Come to You, 7 Days";
 
-  description:
-    "Need a mobile mechanic near you in Melbourne? We come to your home or workplace across Wyndham Vale, Werribee, Tarneit & Point Cook. Same-day service.",
+const HOME_DESCRIPTION =
+  "Car trouble in Melbourne's west? A qualified mobile mechanic comes to your home or work, often same day. Upfront prices, rated 4.8 on Google. 0406 396 397.";
+
+export const metadata: Metadata = {
+  title: HOME_TITLE,
+
+  description: HOME_DESCRIPTION,
 
   alternates: {
     canonical: "https://mechanicnearyou.com.au",
   },
 
   openGraph: {
-    title: "Mobile Mechanic Melbourne | Mechanic Near You",
+    type: "website",
 
-    description:
-      "Professional mobile mechanic services across Melbourne and the Wyndham region.",
+    locale: "en_AU",
+
+    siteName: "Mechanic Near You",
+
+    title: HOME_TITLE,
+
+    description: HOME_DESCRIPTION,
 
     url: "https://mechanicnearyou.com.au",
 
@@ -46,7 +57,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Mechanic Near You",
+        alt: "Mechanic Near You - Mobile Mechanic Melbourne West",
       },
     ],
   },
@@ -54,10 +65,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Mobile Mechanic Melbourne | Mechanic Near You",
+    title: HOME_TITLE,
 
-    description:
-      "Professional mobile mechanic services across Melbourne and the Wyndham region.",
+    description: HOME_DESCRIPTION,
 
     images: ["/og-image.jpg"],
   },
@@ -65,23 +75,57 @@ export const metadata: Metadata = {
 
 // ============================================================================
 // HOMEPAGE FAQ DATA
+// Keep these answers aligned with the questions shown in the FAQ section.
 // ============================================================================
 
 const HOME_FAQS = [
   {
-    question: "Do you provide mobile mechanic services across Melbourne?",
+    question: "How much does a mobile mechanic cost in Melbourne's west?",
+
     answer:
-      "Yes. We provide professional mobile mechanic services across Melbourne and surrounding suburbs including Wyndham Vale, Werribee, Tarneit, Point Cook and Hoppers Crossing.",
+      "Starting prices are $149 for a general service, $179 for a logbook service and $110 for a car battery replacement. Your exact price depends on your vehicle and the parts required. We confirm the price before work starts.",
   },
+
   {
-    question: "Can I book a mechanic online?",
+    question: "Is a mobile mechanic more expensive than a workshop?",
+
     answer:
-      "Yes. You can easily book a mobile mechanic online through our booking system.",
+      "Our prices are designed to be competitive with local workshops, and mobile servicing can save you the inconvenience of arranging a tow, finding a lift or waiting at a workshop.",
   },
+
   {
-    question: "Do you offer roadside assistance?",
+    question: "Can you come today?",
+
     answer:
-      "Yes. We provide roadside assistance, battery replacement, diagnostics and emergency repairs.",
+      "Same-day visits are often available, depending on the day's bookings and parts availability. Call 0406 396 397 to confirm a suitable time.",
+  },
+
+  {
+    question: "My car won't start. Do I need a tow?",
+
+    answer:
+      "Usually not. We can test the battery, starter motor and alternator where your car is parked and carry out suitable repairs on-site. If your vehicle needs workshop repairs, we will explain that.",
+  },
+
+  {
+    question: "Will a mobile logbook service affect my new-car warranty?",
+
+    answer:
+      "You do not generally have to use a dealer for scheduled servicing to maintain your manufacturer's warranty. Servicing must follow the manufacturer's requirements and use suitable parts and fluids. Check any separate extended-warranty terms before booking.",
+  },
+
+  {
+    question: "Which cars do you work on?",
+
+    answer:
+      "We service petrol, diesel and hybrid vehicles, including hatchbacks, sedans, SUVs, 4WDs, utes, vans and light commercial vehicles, subject to the work required.",
+  },
+
+  {
+    question: "When are you open?",
+
+    answer:
+      "Mechanic Near You lists service availability from 7 am to 9 pm, seven days a week. Call 0406 396 397 to confirm availability for your booking.",
   },
 ];
 
@@ -106,16 +150,15 @@ export default async function Home() {
     Blog.find({
       status: "published",
     })
-      .select("slug title shortDescription featuredImage")
+      .select(
+        "slug title shortDescription featuredImage"
+      )
       .sort({ createdAt: -1 })
       .limit(3)
       .lean(),
   ]);
 
-  // ==========================================================================
-  // Convert database results into minimal plain objects.
-  // This avoids JSON.parse(JSON.stringify(...)) on every request.
-  // ==========================================================================
+  // Convert database documents into plain objects for client components.
 
   const services = featuredServices.map((service) => ({
     slug: service.slug,
@@ -134,11 +177,11 @@ export default async function Home() {
 
   return (
     <>
-      {/* SEO */}
+      {/* SEO STRUCTURED DATA */}
 
       <WebPageSchema
-        title="Mobile Mechanic Melbourne | Mechanic Near You"
-        description="Professional mobile mechanic services across Melbourne and the Wyndham region."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         url="https://mechanicnearyou.com.au"
       />
 
@@ -172,11 +215,11 @@ export default async function Home() {
 
       <ServiceAreas />
 
-      {/* EMERGENCY */}
+      {/* EMERGENCY ASSISTANCE */}
 
       <EmergencyAssistance />
 
-      {/* FAQ */}
+      {/* FREQUENTLY ASKED QUESTIONS */}
 
       <FAQSection />
 

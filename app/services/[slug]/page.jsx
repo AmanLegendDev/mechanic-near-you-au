@@ -6,7 +6,7 @@ import Nav from "@/components/Nav";
 
 import Footer from "@/components/Footer";
 
-import { serviceAreas } from "@/data/serviceAreas";
+
 
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import ServiceSchema from "@/components/seo/ServiceSchema";
@@ -16,19 +16,16 @@ import FAQSchema from "@/components/seo/FAQSchema";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 
-export async function generateMetadata({
-  params,
-}) {
-  const { slug } =
-    await params;
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
 
   await connectDB();
 
-  const service = 
-    await Service.findOne({
-      slug,
-      status: "active",
-    });
+  const service = await Service.findOne({
+    slug,
+    status: "active",
+  });
 
   if (!service) {
     return {
@@ -36,47 +33,53 @@ export async function generateMetadata({
     };
   }
 
+  const metaDescription = (
+    service.shortDescription ||
+    `Mobile ${service.title.toLowerCase()} across Melbourne's west. Contact Mechanic Near You to confirm availability and pricing.`
+  )
+    .replace(/\s+/g, " ")
+    .trim();
 
-  const serviceAreaNames = serviceAreas
-  .map((area) => area.name)
-  .join(", ");
+  const description =
+    metaDescription.length > 155
+      ? `${metaDescription.slice(0, 152).trimEnd()}...`
+      : metaDescription;
 
   return {
-title: `${service.title} | Mobile Mechanic Melbourne`,
+    title: `${service.title} | Mobile Mechanic Melbourne`,
+    description,
 
+    alternates: {
+      canonical: `https://mechanicnearyou.com.au/services/${service.slug}`,
+    },
 
-description: `${service.shortDescription} Available across ${serviceAreaNames}. Book trusted mobile mechanic services with Mechanic Near You.`,
+    openGraph: {
+      title: `${service.title} Melbourne | Mechanic Near You`,
+      description,
+      url: `https://mechanicnearyou.com.au/services/${service.slug}`,
+      images: service.featuredImage
+        ? [
+            {
+              url: service.featuredImage,
+              width: 1200,
+              height: 630,
+              alt: service.title,
+            },
+          ]
+        : [],
+    },
 
-  alternates: {
-    canonical: `https://mechanicnearyou.com.au/services/${service.slug}`,
-  },
-
-  openGraph: {
-    title: `${service.title} Melbourne | Mechanic Near You`,
-
-description: `${service.shortDescription} Available across ${serviceAreaNames}.`,
-    url: `https://mechanicnearyou.com.au/services/${service.slug}`,
-
-    images: [
-      {
-        url: service.featuredImage,
-        width: 1200,
-        height: 630,
-        alt: service.title,
-      },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-
-    title: `${service.title} Melbourne`,
-
-description: `${service.shortDescription} Available across ${serviceAreaNames}.`,
-    images: [service.featuredImage],
-  },
-};
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.title} Melbourne`,
+      description,
+      ...(service.featuredImage
+        ? { images: [service.featuredImage] }
+        : {}),
+    },
+  };
 }
+
 export default async function ServiceDetailsPage({
   params,
 }) {
@@ -179,13 +182,21 @@ export default async function ServiceDetailsPage({
   "
 >
 <div className="relative h-[280px] md:h-[420px] lg:h-[480px]">
+ {service.featuredImage ? (
   <Image
     src={service.featuredImage}
     alt={`${service.title} Mobile Mechanic Melbourne`}
     fill
     priority
+    sizes="100vw"
     className="object-cover object-center"
   />
+) : (
+  <div
+    className="absolute inset-0 bg-gradient-to-br from-zinc-900 to-black"
+    aria-hidden="true"
+  />
+)}
 </div>
           <div
             className="
@@ -648,19 +659,10 @@ Book {service.title}            </Link>
               In This Service
             </h2>
 
-            <p
-              className="
-                mt-6
-                max-w-3xl
-                text-zinc-400
-              "
-            >
-              Every service is carried out
-              with attention to detail,
-              professional workmanship
-              and a focus on long-term
-              vehicle reliability.
-            </p>
+           <p className="mt-6 max-w-3xl text-zinc-400">
+  Review the work covered by this service before booking.
+  The included items are listed below.
+</p>
 
             <div
               className="
@@ -1113,12 +1115,8 @@ alt={`${service.title} Mobile Mechanic Melbourne Image ${index + 1}`}           
                   text-zinc-400
                 "
               >
-                Get professional mobile
-                mechanic service delivered
-                directly to your location.
-                Fast response, transparent
-                pricing and quality
-                workmanship you can trust.
+              Ask about availability and pricing for your vehicle.
+We confirm the service details before the work begins.
               </p>
 
               <div
@@ -1196,6 +1194,7 @@ alt={`${service.title} Mobile Mechanic Melbourne Image ${index + 1}`}           
       </section>
 
     </main>
+    <Footer />
     </>
   );
 }

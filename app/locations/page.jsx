@@ -1,1262 +1,499 @@
+
 import Link from "next/link";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin, Phone, Clock, Wrench } from "lucide-react";
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import ContactSection from "@/components/ContactSection";
-
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
-
 import { serviceAreas } from "@/data/serviceAreas";
+
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
+const SITE_URL = "https://mechanicnearyou.com.au";
+const PHONE = "0406 396 397";
+const PHONE_LINK = "tel:+61406396397";
+
 export const metadata = {
-  title:
-    "Service Areas | Mobile Mechanic Melbourne",
-
+  title: "Mobile Mechanic Service Areas | Melbourne West & Geelong",
   description:
-    "Mechanic Near You proudly provides professional mobile mechanic services across Melbourne including Wyndham Vale, Werribee, Tarneit, Point Cook, Hoppers Crossing and Eynesbury.",
-
+    "Mobile mechanic based in Wyndham Vale, covering Werribee, Tarneit, Point Cook, Hoppers Crossing, Melton, Geelong and 13 more areas. Call 0406 396 397.",
   alternates: {
-    canonical:
-      "https://mechanicnearyou.com.au/locations",
+    canonical: `${SITE_URL}/locations`,
   },
-
   openGraph: {
-    title:
-      "Service Areas | Mechanic Near You",
-
+    type: "website",
+    title: "Mobile Mechanic Service Areas | Melbourne West & Geelong",
     description:
-      "Explore all Melbourne locations where our mobile mechanic services are available.",
-
-    url:
-      "https://mechanicnearyou.com.au/locations",
-
+      "Mobile mechanic based in Wyndham Vale, covering Melbourne's west and the Geelong side. Call 0406 396 397.",
+    url: `${SITE_URL}/locations`,
     images: [
       {
-        url:
-          "https://mechanicnearyou.com.au/og-image.jpg",
-
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
-
         height: 630,
-
-        alt:
-          "Mechanic Near You Service Areas",
+        alt: "Mechanic Near You mobile mechanic service areas",
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
-
-    title:
-      "Mechanic Near You Service Areas",
-
+    title: "Mobile Mechanic Service Areas | Melbourne West & Geelong",
     description:
-      "Explore every suburb we currently service across Melbourne.",
-
-    images: [
-      "https://mechanicnearyou.com.au/og-image.jpg",
-    ],
+      "Find your suburb and book a mobile mechanic across Melbourne's west and the Geelong side. Call 0406 396 397.",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
 };
 
+const areaDescriptions = {
+  "wyndham-vale":
+    "Our home base. Servicing, batteries and breakdown help from Ballan Road to the streets around Wyndham Vale Station.",
+  "manor-lakes":
+    "Next door to our base. Driveway servicing and repairs for Manor Lakes, with no trip into Werribee.",
+  werribee:
+    "Logbook services, brakes and no-start callouts at homes and workplaces across Werribee.",
+  "hoppers-crossing":
+    "On-site repairs for homes, shops and industrial estates in Hoppers Crossing, so work vehicles stay on the road.",
+  tarneit:
+    "Servicing in your Tarneit driveway. Keep the car for the school run and the station.",
+  "point-cook":
+    "Mobile servicing and repairs across Point Cook, from Sanctuary Lakes to the newer estates.",
+  "williams-landing":
+    "Flat battery in the station car park, or a service at home. We come to you in Williams Landing.",
+  "little-river":
+    "Every workshop is a drive from Little River. We bring servicing and repairs out to you.",
+  altona:
+    "Mobile servicing, batteries and brake repairs at your home or work in Altona.",
+  "altona-north":
+    "Repairs and servicing for homes and businesses in Altona North, including vans and light commercial vehicles.",
+  williamstown:
+    "Servicing and repairs at your home in Williamstown, with no drive across the west to a workshop.",
+  melton:
+    "Servicing, batteries and breakdown help across Melton, at your home or workplace.",
+  eynesbury:
+    "Skip the drive into Melton or Werribee. We service and repair cars in your Eynesbury driveway.",
+  "caroline-springs":
+    "Driveway servicing and repairs in Caroline Springs, booked around your work day.",
+  "deer-park":
+    "Mobile repairs and servicing in Deer Park, at home or at work.",
+  lara:
+    "Servicing and repairs at your home in Lara, without the trip into Geelong.",
+  corio:
+    "Mobile servicing, batteries and brakes for homes and workplaces in Corio.",
+  geelong:
+    "Mobile car servicing and repairs in Geelong. Call first so we can confirm a time for your suburb.",
+  "point-wilson":
+    "We travel to Point Wilson by booking. Call to confirm a time.",
+  melbourne:
+    "Outside the west? Call us and we will tell you straight whether we can reach you.",
+};
+
+const areaOrder = [
+  "wyndham-vale",
+  "manor-lakes",
+  "werribee",
+  "hoppers-crossing",
+  "tarneit",
+  "point-cook",
+  "williams-landing",
+  "little-river",
+  "altona",
+  "altona-north",
+  "williamstown",
+  "melton",
+  "eynesbury",
+  "caroline-springs",
+  "deer-park",
+  "lara",
+  "corio",
+  "geelong",
+  "point-wilson",
+  "melbourne",
+];
+
+const locationFaqs = [
+  {
+    question: "Do you charge more to travel to my suburb?",
+    answer:
+      "Travel charges can depend on your address and the job. Call 0406 396 397 with your suburb so we can confirm any applicable travel fee before you book.",
+  },
+  {
+    question: "How quickly can you get to me?",
+    answer:
+      "It depends on the day's bookings and how far you are from Wyndham Vale. Same-day visits are often available. Call 0406 396 397 and we will give you a time before you commit.",
+  },
+  {
+    question: "Can you come to my workplace?",
+    answer:
+      "Yes. We can service your car in your workplace car park while you work, as long as there is a safe place to work on it.",
+  },
+  {
+    question: "Can you help if I have broken down on the roadside?",
+    answer:
+      "Yes, where it is safe to work. Call 0406 396 397 and tell us where you are and what happened. If the car cannot be repaired safely at the roadside, we will tell you so you can arrange a tow.",
+  },
+];
+
+const orderedAreas = [...serviceAreas].sort((a, b) => {
+  const aIndex = areaOrder.indexOf(a.slug);
+  const bIndex = areaOrder.indexOf(b.slug);
+
+  if (aIndex === -1 && bIndex === -1) {
+    return a.name.localeCompare(b.name);
+  }
+  if (aIndex === -1) return 1;
+  if (bIndex === -1) return -1;
+  return aIndex - bIndex;
+});
+
 export default function LocationsPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: locationFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <WebPageSchema
-        title="Service Areas"
-
-        description="Professional mobile mechanic services across Melbourne."
-
-        url="https://mechanicnearyou.com.au/locations"
+        title="Mobile Mechanic Service Areas | Melbourne West & Geelong"
+        description="Mobile mechanic based in Wyndham Vale, covering Melbourne's west and the Geelong side. Call 0406 396 397."
+        url={`${SITE_URL}/locations`}
       />
 
       <BreadcrumbSchema
         items={[
-          {
-            name: "Home",
-
-            url:
-              "https://mechanicnearyou.com.au",
-          },
-          {
-            name: "Locations",
-
-            url:
-              "https://mechanicnearyou.com.au/locations",
-          },
+          { name: "Home", url: SITE_URL },
+          { name: "Locations", url: `${SITE_URL}/locations` },
         ]}
       />
 
       <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What areas does Mechanic Near You service?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Mechanic Near You provides mobile mechanic services across Melbourne, including Wyndham Vale, Werribee, Tarneit, Point Cook, Hoppers Crossing, Eynesbury and surrounding suburbs.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does the mobile mechanic come to my home?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Yes. Our mobile mechanics can come directly to your home, workplace or suitable roadside location within our service areas.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you provide same-day mobile mechanic services?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Same-day service may be available depending on your location, the type of repair required and mechanic availability. Contact us to check availability for your vehicle.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What mobile mechanic services are available?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Services include vehicle servicing, battery replacement, diagnostics, brake repairs, engine-related repairs, cooling system repairs and roadside assistance.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you service suburbs outside the listed locations?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "We primarily service the Melbourne suburbs listed on this page. If your suburb is not listed, contact Mechanic Near You and we can confirm whether mobile assistance is available for your location.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can I book a mobile mechanic?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "You can book a mobile mechanic through the Book Service page or contact Mechanic Near You directly to discuss your vehicle and service requirements.",
-          },
-        },
-      ],
-    }),
-  }}
-/>
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
 
-      <main className="bg-[#050505] text-white">
-
+      <main className="overflow-hidden bg-[#050505] text-white">
         <Nav />
 
         {/* Hero */}
-
-        <section
-          className="
-            relative
-            overflow-hidden
-            pt-40
-            pb-28
-          "
-        >          <div
-            className="
-              absolute
-              left-0
-              top-0
-              h-96
-              w-96
-              rounded-full
-              bg-blue-600/10
-              blur-[60px]
-            "
+        <section className="relative isolate overflow-hidden pb-20 pt-36 sm:pb-24 sm:pt-44">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-32 top-12 h-80 w-80 rounded-full bg-blue-600/15 blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[110px]"
           />
 
-          <div
-            className="
-              absolute
-              right-0
-              bottom-0
-              h-96
-              w-96
-              rounded-full
-              bg-blue-600/10
-              blur-[60px]
-            "
-          />
-
-          <div
-            className="
-              relative
-              z-10
-              mx-auto
-              max-w-7xl
-              px-6
-              lg:px-8
-            "
-          >
-
+          <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mx-auto max-w-4xl text-center">
-
-              <span
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  rounded-full
-                  border
-                  border-blue-500/20
-                  bg-blue-500/10
-                  px-5
-                  py-2
-                  text-sm
-                  font-medium
-                  text-blue-300
-                "
-              >
-                <MapPin size={18} />
-
-                Melbourne Service Areas
-
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300">
+                <MapPin size={16} aria-hidden="true" />
+                Melbourne West · Geelong
               </span>
 
-              <h1
-                className="
-                  mt-8
-                  text-5xl
-                  font-bold
-                  leading-tight
-                  md:text-7xl
-                "
-              >
-                Mobile Mechanic
-                Service Areas
+              <h1 className="mt-7 text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+                Where We Come to You: Melbourne&apos;s West to Geelong
               </h1>
 
-              <p
-                className="
-                  mx-auto
-                  mt-8
-                  max-w-3xl
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Mechanic Near You proudly
-                provides professional mobile
-                mechanic services across
-                Melbourne. Choose your suburb
-                below to discover our local
-                automotive services,
-                roadside assistance,
-                diagnostics and repairs.
+              <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-zinc-300 sm:text-lg">
+                Mechanic Near You is based in Wyndham Vale and travels to 20
+                areas across Melbourne&apos;s west and the Geelong side. Find
+                your suburb below. If we cover it, we come to your home, your
+                workplace or the spot where the car stopped, 7 days a week from
+                7 am to 9 pm.
               </p>
 
-            </div>
-
-          </div>
-
-        </section>
-              {/* Why Choose Us */}
-
-      <section
-        className="
-          relative
-          overflow-hidden
-          border-t
-          border-white/10
-          py-24
-        "
-      >
-        <div
-          className="
-            absolute
-            left-0
-            top-0
-            h-80
-            w-80
-            rounded-full
-            bg-blue-600/10
-            blur-[50px]
-          "
-        />
-
-        <div
-          className="
-            mx-auto
-            max-w-7xl
-            px-6
-            lg:px-8
-          "
-        >
-
-          <div
-            className="
-              grid
-              gap-16
-              lg:grid-cols-2
-              lg:items-center
-            "
-          >
-
-            {/* Left */}
-
-            <div>
-
-              <span
-                className="
-                  inline-flex
-                  rounded-full
-                  border
-                  border-blue-500/20
-                  bg-blue-500/10
-                  px-5
-                  py-2
-                  text-sm
-                  font-medium
-                  text-blue-300
-                "
-              >
-                WHY CHOOSE US
-              </span>
-
-              <h2
-                className="
-                  mt-6
-                  text-4xl
-                  font-bold
-                  leading-tight
-                  md:text-6xl
-                "
-              >
-                Trusted Mobile
-                Mechanics Across
-                Melbourne
-              </h2>
-
-              <p
-                className="
-                  mt-8
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Whether you're dealing
-                with a breakdown,
-                battery issue, engine
-                warning light or routine
-                servicing, our fully
-                mobile mechanics come
-                directly to your home,
-                workplace or roadside
-                location.
-              </p>
-
-              <p
-                className="
-                  mt-6
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                We proudly serve
-                multiple suburbs across
-                Melbourne with reliable,
-                transparent and
-                professional automotive
-                services designed around
-                your convenience.
-              </p>
-
-            </div>
-                        {/* Right */}
-
-            <div
-              className="
-                grid
-                gap-5
-                sm:grid-cols-2
-              "
-            >
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  p-6
-                "
-              >
-                <h3 className="text-xl font-bold text-white">
-                  🚗 Fully Mobile
-                </h3>
-
-                <p className="mt-3 text-zinc-400 leading-relaxed">
-                  We come directly to
-                  your location anywhere
-                  within our Melbourne
-                  service areas.
-                </p>
-
-              </div>
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  p-6
-                "
-              >
-                <h3 className="text-xl font-bold text-white">
-                  ⚡ Same Day Service
-                </h3>
-
-                <p className="mt-3 text-zinc-400 leading-relaxed">
-                  Fast response times
-                  for urgent repairs,
-                  diagnostics and
-                  roadside assistance.
-                </p>
-
-              </div>
-
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  p-6 "
+              <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+                <Link
+                  href="/book-service"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
-                  <h3 className="text-xl font-bold text-white">
-                    🔧 Qualified Mechanics
-                  </h3>
+                  Book a Mechanic
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
 
-                  <p className="mt-3 text-zinc-400 leading-relaxed">
-                    Experienced
-                    technicians using
-                    quality parts and
-                    professional tools.
-                  </p>
-
+                <a
+                  href={PHONE_LINK}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                >
+                  <Phone size={18} aria-hidden="true" />
+                  Call {PHONE}
+                </a>
               </div>
 
-              <div
-                className="
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  p-6
-                "
-              >
-                <h3 className="text-xl font-bold text-white">
-                  ⭐ Honest Pricing
-                </h3>
-
-                <p className="mt-3 text-zinc-400 leading-relaxed">
-                  Transparent pricing,
-                  no hidden costs and
-                  quality workmanship on
-                  every visit.
-                </p>
-
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-zinc-400">
+                <span className="inline-flex items-center gap-2">
+                  <Clock size={16} className="text-blue-400" aria-hidden="true" />
+                  7 days, 7 am–9 pm
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Wrench size={16} className="text-blue-400" aria-hidden="true" />
+                  Home, work or suitable roadside locations
+                </span>
               </div>
+            </div>
+          </div>
+        </section>
 
+        {/* The mobile workshop */}
+        <section className="border-t border-white/10 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+            <div>
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                A workshop that comes to you
+              </span>
+              <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
+                Wherever the car is, that&apos;s the workshop
+              </h2>
             </div>
 
+            <div className="space-y-5 text-base leading-8 text-zinc-300 sm:text-lg">
+              <p>
+                Breakdowns don&apos;t happen outside a garage. They happen in
+                the school car park, at the station, or in your own driveway at
+                6.45 on a work morning.
+              </p>
+              <p>
+                You don&apos;t need to get the car to us. Tell us where it is,
+                and we bring the tools, parts and diagnostic equipment to it.
+              </p>
+            </div>
           </div>
+        </section>
 
-        </div>
-
-      </section>
-            {/* Service Areas */}
-
-      <section
-        className="
-          relative
-          overflow-hidden
-          border-t
-          border-white/10
-          py-24
-        "
-      >
-        <div
-          className="
-            absolute
-            right-0
-            top-0
-            h-80
-            w-80
-            rounded-full
-            bg-blue-600/10
-            blur-[50px]
-          "
-        />
-
-        <div
-          className="
-            mx-auto
-            max-w-7xl
-            px-6
-            lg:px-8
-          "
+        {/* Area cards */}
+        <section
+          id="suburbs-we-cover"
+          className="border-t border-white/10 py-16 sm:py-24"
         >
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                Our coverage
+              </span>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                Suburbs we cover
+              </h2>
+              <p className="mt-5 text-base leading-8 text-zinc-400 sm:text-lg">
+                Choose your area to explore local service information, or book
+                directly if you already know what your car needs.
+              </p>
+            </div>
 
-          <div className="text-center">
-
-            <span
-              className="
-                inline-flex
-                rounded-full
-                border
-                border-blue-500/20
-                bg-blue-500/10
-                px-5
-                py-2
-                text-sm
-                font-medium
-                text-blue-300
-              "
-            >
-              OUR LOCATIONS
-            </span>
-
-            <h2
-              className="
-                mt-6
-                text-4xl
-                font-bold
-                md:text-6xl
-              "
-            >
-              Areas We Proudly Serve
-            </h2>
-
-            <p
-              className="
-                mx-auto
-                mt-6
-                max-w-3xl
-                text-zinc-400
-              "
-            >
-              Select your suburb below to
-              learn more about our local
-              mobile mechanic services,
-              roadside assistance and
-              vehicle repairs.
-            </p>
-
-          </div>
-
-          <div
-            className="
-              mt-16
-              grid
-              gap-8
-              md:grid-cols-2
-              xl:grid-cols-3
-            "
-          >
-                        {serviceAreas.map((area) => (
-
-              <div
-                key={area.slug}
-                className="
-                  group
-                  overflow-hidden
-                  rounded-[32px]
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  transition-all
-                  duration-500
-                  hover:-translate-y-2
-                  hover:border-blue-500/30
-                  hover:shadow-[0_20px_60px_rgba(37,99,235,0.15)]
-                "
-              >
-
-                <div className="p-8">
-
-                  <div
-                    className="
-                      flex
-                      h-14
-                      w-14
-                      items-center
-                      justify-center
-                      rounded-2xl
-                      bg-blue-500/10
-                      text-blue-400
-                    "
-                  >
-                    <MapPin size={26} />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {orderedAreas.map((area) => (
+                <article
+                  key={area.slug}
+                  className="group flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900/50 p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-zinc-900"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-300">
+                    <MapPin size={21} aria-hidden="true" />
                   </div>
 
-                  <h3
-                    className="
-                      mt-8
-                      text-2xl
-                      font-bold
-                      text-white
-                    "
-                  >
+                  <h3 className="mt-5 text-xl font-bold text-white">
                     {area.name}
                   </h3>
 
-                  <p
-                    className="
-                      mt-2
-                      text-blue-400
-                      font-medium
-                    "
-                  >
-                    {area.state}, {area.country}
+                  <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400 sm:text-base">
+                    {areaDescriptions[area.slug] ??
+                      area.description ??
+                      `Contact us to confirm mobile mechanic availability in ${area.name}.`}
                   </p>
 
-                  <p
-                    className="
-                      mt-5
-                      leading-relaxed
-                      text-zinc-400
-                    "
-                  >
-                    {area.description}
-                  </p>
-                                    <div
-                    className="
-                      mt-8
-                      grid
-                      gap-3
-                    "
-                  >
-
+                  <div className="mt-6 flex flex-col gap-3">
                     <Link
                       href={`/locations/${area.slug}`}
-                      className="
-                        rounded-2xl
-                        border
-                        border-white/10
-                        bg-white/5
-                        py-3
-                        text-center
-                        font-medium
-                        text-white
-                        transition-all
-                        duration-300
-                        hover:bg-white/10
-                      "
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:border-blue-500/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                     >
-                      View Area
+                      Explore {area.name}
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </Link>
 
                     <Link
                       href="/book-service"
-                      className="
-                        flex
-                        items-center
-                        justify-center
-                        gap-2
-                        rounded-2xl
-                        bg-blue-600
-                        py-3
-                        font-semibold
-                        text-white
-                        transition-all
-                        duration-300
-                        hover:bg-blue-500
-                      "
+                      className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                     >
-                      Book Service
-
-                      <ArrowRight size={18} />
-
+                      Book a Mechanic
                     </Link>
-
                   </div>
-
-                </div>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-            {/* Why We Serve These Areas */}
-
-      <section
-        className="
-          relative
-          overflow-hidden
-          border-t
-          border-white/10
-          py-24
-        "
-      >
-
-        <div
-          className="
-            absolute
-            left-0
-            top-0
-            h-96
-            w-96
-            rounded-full
-            bg-blue-600/10
-            blur-[60px]
-          "
-        />
-
-        <div
-          className="
-            relative
-            z-10
-            mx-auto
-            max-w-7xl
-            px-6
-            lg:px-8
-          "
-        >
-
-          <div className="mx-auto max-w-4xl text-center">
-
-            <span
-              className="
-                inline-flex
-                rounded-full
-                border
-                border-blue-500/20
-                bg-blue-500/10
-                px-5
-                py-2
-                text-sm
-                font-medium
-                text-blue-300
-              "
-            >
-              LOCAL EXPERTISE
-            </span>
-
-            <h2
-              className="
-                mt-6
-                text-4xl
-                font-bold
-                leading-tight
-                md:text-6xl "
-              >
-                Trusted Mobile Mechanics
-                Across Melbourne's West
-            </h2>
-
-            <p
-              className="
-                mt-8
-                text-lg
-                leading-relaxed
-                text-zinc-400
-              "
-            >
-              At Mechanic Near You, we understand
-              that vehicle problems can happen
-              anywhere and at any time. That's why
-              we provide fully mobile mechanic
-              services across Melbourne's western
-              suburbs, bringing professional repairs,
-              diagnostics and servicing directly to
-              your home, workplace or roadside
-              location.
-            </p>
-
-          </div>
-                    <div
-            className="
-              mt-20
-              grid
-              gap-10
-              lg:grid-cols-3
-            "
-          >
-
-            <div
-              className="
-                rounded-[32px]
-                border
-                border-white/10
-                bg-zinc-900/50
-                p-8
-              "
-            >
-
-              <h3
-                className="
-                  text-2xl
-                  font-bold
-                  text-white
-                "
-              >
-                Local Knowledge
-              </h3>
-
-              <p
-                className="
-                  mt-5
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Our mechanics regularly work
-                throughout Wyndham Vale,
-                Werribee, Tarneit, Point Cook,
-                Hoppers Crossing and surrounding
-                suburbs, allowing faster response
-                times and reliable local support.
-              </p>
-
+                </article>
+              ))}
             </div>
-                        <div
-              className="
-                rounded-[32px]
-                border
-                border-white/10
-                bg-zinc-900/50
-                p-8
-              "
-            >
-
-              <h3
-                className="
-                  text-2xl
-                  font-bold
-                  text-white
-                "
-              >
-                Complete Vehicle Care
-              </h3>
-
-              <p
-                className="
-                  mt-5
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                From routine servicing and oil
-                changes to battery replacement,
-                brake repairs, engine diagnostics,
-                cooling system repairs and roadside
-                assistance, we provide complete
-                automotive solutions wherever your
-                vehicle is located.
-              </p>
-
-            </div>
-                        <div
-              className="
-                rounded-[32px]
-                border
-                border-white/10
-                bg-zinc-900/50
-                p-8
-              "
-            >
-
-              <h3
-                className="
-                  text-2xl
-                  font-bold
-                  text-white
-                "
-              >
-                Convenient & Reliable
-              </h3>
-
-              <p
-                className="
-                  mt-5
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Our goal is to save you time,
-                reduce stress and keep your
-                vehicle running safely without
-                requiring you to organise towing
-                or visit a workshop. Professional
-                mobile mechanic services are only
-                a phone call away.
-              </p>
-
-            </div>
-
           </div>
+        </section>
 
-        </div>
-
-      </section>
-            {/* Call To Action */}
-
-      <section
-        className="
-          relative
-          overflow-hidden
-          border-t
-          border-white/10
-          py-24
-        "
-      >
-
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-br
-            from-blue-600/10
-            via-transparent
-            to-blue-500/5
-          "
-        />
-
-        <div
-          className="
-            relative
-            z-10
-            mx-auto
-            max-w-6xl
-            px-6
-            lg:px-8
-          "
-        >
-
-          <div
-            className="
-              overflow-hidden
-              rounded-[40px]
-              border
-              border-blue-500/20
-              bg-gradient-to-br
-              from-zinc-900
-              to-[#050505]
-              p-10
-              md:p-16
-            "
-          >
-
-            <div className="mx-auto max-w-4xl text-center">
-
-              <span
-                className="
-                  inline-flex
-                  rounded-full
-                  border
-                  border-blue-500/20
-                  bg-blue-500/10
-                  px-5
-                  py-2
-                  text-sm
-                  font-medium
-                  text-blue-300
-                "
-              >
-                AVAILABLE 7 DAYS
+        {/* Additional coverage */}
+        <section className="border-t border-white/10 bg-zinc-900/30 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-start lg:px-8">
+            <div>
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                Nearby suburbs
               </span>
-
-              <h2
-                className="
-                  mt-8
-                  text-4xl
-                  font-bold
-                  leading-tight
-                  md:text-6xl
-                "
-              >
-                Need a Mobile Mechanic
-                Today?
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                Don&apos;t see your suburb?
               </h2>
+            </div>
 
-              <p
-                className="
-                  mx-auto
-                  mt-8
-                  max-w-3xl
-                  text-lg
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                Whether your vehicle won't
-                start, needs a battery
-                replacement, brake repairs,
-                diagnostics or scheduled
-                servicing, our experienced
-                mobile mechanics are ready
-                to come directly to your
-                location anywhere across
-                Melbourne.
+            <div className="space-y-6 text-base leading-8 text-zinc-300 sm:text-lg">
+              <p>
+                We also travel to Truganina, Laverton and other suburbs nearby.
+                Call {PHONE} with your suburb, and we will tell you on the spot
+                whether we can get to you and when.
               </p>
 
-              <div
-                className="
-                  mt-12
-                  flex
-                  flex-col
-                  justify-center
-                  gap-4
-                  sm:flex-row
-                "
+              <a
+                href={PHONE_LINK}
+                className="inline-flex items-center gap-2 font-semibold text-blue-300 underline decoration-blue-500/40 underline-offset-4 transition hover:text-blue-200"
               >
+                <Phone size={18} aria-hidden="true" />
+                Call {PHONE} to check your area
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Services at your address */}
+        <section className="border-t border-white/10 py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 to-[#080808] p-7 sm:p-10 lg:p-12">
+              <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div className="max-w-3xl">
+                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                    Mobile repairs and servicing
+                  </span>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                    What we can do at your address
+                  </h2>
+                  <p className="mt-5 text-base leading-8 text-zinc-300 sm:text-lg">
+                    Most servicing and repair work can be done where the car is
+                    parked. That covers general and logbook services, batteries,
+                    brakes, alternators, starter motors, cooling system repairs
+                    and pre-purchase inspections. See the full list with prices.
+                  </p>
+                </div>
 
                 <Link
-                  href="/book-service"
-                  className="
-                    rounded-2xl
-                    bg-blue-600
-                    px-10
-                    py-4
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:bg-blue-500
-                    hover:shadow-[0_0_40px_rgba(37,99,235,0.4)]
-                  "
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 lg:self-center"
                 >
-                  Book Mobile Mechanic
+                  View Services & Prices
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
-
-                <a
-                  href="tel:+61406396397"
-                  className="
-                    flex
-                    items-center
-                    justify-center
-                    gap-3
-                    rounded-2xl
-                    border
-                    border-white/10
-                    bg-white/5
-                    px-10
-                    py-4
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:bg-white/10
-                  "
-                >
-                  Call +61 406 396 397
-                </a>
-
               </div>
+            </div>
+          </div>
+        </section>
 
-              <div
-                className="
-                  mt-12
-                  grid
-                  gap-6
-                  text-left
-                  md:grid-cols-3
-                "
+        {/* FAQs */}
+        <section
+          id="location-faq"
+          aria-labelledby="location-faq-heading"
+          className="border-t border-white/10 py-16 sm:py-24"
+        >
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                Before you book
+              </span>
+              <h2
+                id="location-faq-heading"
+                className="mt-4 text-3xl font-bold sm:text-4xl"
               >
-
-                <div>
-
-                  <h3
-                    className="
-                      text-xl
-                      font-bold
-                      text-white
-                    "
-                  >
-                    Same-Day Service
-                  </h3>
-
-                  <p
-                    className="
-                      mt-3
-                      text-zinc-400
-                    "
-                  >
-                    Fast response across
-                    Melbourne and nearby
-                    suburbs.
-                  </p>
-
-                </div>
-
-                <div>
-
-                  <h3
-                    className="
-                      text-xl
-                      font-bold
-                      text-white
-                    "
-                  >
-                    Transparent Pricing
-                  </h3>
-
-                  <p
-                    className="
-                      mt-3
-                      text-zinc-400
-                    "
-                  >
-                    Honest quotes before
-                    work begins with no
-                    hidden surprises.
-                  </p>
-
-                </div>
-
-                <div>
-
-                  <h3
-                    className="
-                      text-xl
-                      font-bold
-                      text-white
-                    "
-                  >
-                    Trusted Mechanics
-                  </h3>
-
-                  <p
-                    className="
-                      mt-3
-                      text-zinc-400
-                    "
-                  >
-                    Reliable mobile
-                    mechanics delivering
-                    quality workmanship.
-                  </p>
-
-                </div>
-
-              </div>
-
+                Common questions about our service areas
+              </h2>
+              <p className="mt-5 text-base leading-8 text-zinc-400 sm:text-lg">
+                Need to know whether we can reach your car? Here are the
+                details that help you plan your visit.
+              </p>
             </div>
 
+            <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-zinc-900/40">
+              {locationFaqs.map((faq) => (
+                <details key={faq.question} className="group px-5 sm:px-7">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-base font-semibold text-white marker:hidden sm:text-lg">
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-2xl font-normal text-blue-400 transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-4xl pb-6 text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
+        </section>
 
-        </div>
+        {/* Final CTA */}
+        <section className="border-t border-white/10 py-16 sm:py-24">
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-zinc-900 px-6 py-10 text-center sm:px-12 sm:py-14">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-600/15 via-transparent to-transparent"
+              />
 
-      </section>
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300">
+                  <Clock size={16} aria-hidden="true" />
+                  7 days a week · 7 am–9 pm
+                </span>
 
-      {/* FAQ */}
-<section
-  id="location-faq"
-  aria-labelledby="location-faq-heading"
-  className="border-t border-white/10 bg-[#050505] py-24"
->
-  <div className="mx-auto max-w-5xl px-6 lg:px-8">
-    <div className="mx-auto max-w-3xl text-center">
-      <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-sm font-medium text-blue-300">
-        SERVICE AREA FAQ
-      </span>
+                <h2 className="mt-6 text-3xl font-bold sm:text-4xl">
+                  Tell us where the car is
+                </h2>
 
-      <h2
-        id="location-faq-heading"
-        className="mt-6 text-4xl font-bold md:text-6xl"
-      >
-        Mobile Mechanic Service Area FAQs
-      </h2>
+                <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+                  Call {PHONE} between 7 am and 9 pm, 7 days a week, or book
+                  online. Tell us your suburb and what the car needs so we can
+                  confirm availability before you commit.
+                </p>
 
-      <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-        Find answers to common questions about our mobile mechanic service
-        areas across Melbourne.
-      </p>
-    </div>
+                <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+                  <Link
+                    href="/book-service"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    Book a Mechanic
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
 
-    <div className="mt-14 divide-y divide-white/10 rounded-[32px] border border-white/10 bg-zinc-900/50">
-      {[
-        {
-          question: "What areas does Mechanic Near You service?",
-          answer:
-            "Mechanic Near You provides mobile mechanic services across Melbourne, including Wyndham Vale, Werribee, Tarneit, Point Cook, Hoppers Crossing, Eynesbury and surrounding suburbs.",
-        },
-        {
-          question: "Does the mobile mechanic come to my home?",
-          answer:
-            "Yes. Our mobile mechanics can come directly to your home, workplace or suitable roadside location within our service areas.",
-        },
-        {
-          question: "Do you provide same-day mobile mechanic services?",
-          answer:
-            "Same-day service may be available depending on your location, the type of repair required and mechanic availability. Contact us to check availability for your vehicle.",
-        },
-        {
-          question: "What mobile mechanic services are available?",
-          answer:
-            "Services include vehicle servicing, battery replacement, diagnostics, brake repairs, engine-related repairs, cooling system repairs and roadside assistance.",
-        },
-        {
-          question: "Do you service suburbs outside the listed locations?",
-          answer:
-            "We primarily service the Melbourne suburbs listed on this page. If your suburb is not listed, contact Mechanic Near You and we can confirm whether mobile assistance is available for your location.",
-        },
-        {
-          question: "How can I book a mobile mechanic?",
-          answer:
-            "You can book a mobile mechanic through the Book Service page or contact Mechanic Near You directly to discuss your vehicle and service requirements.",
-        },
-      ].map((item) => (
-        <details
-          key={item.question}
-          className="group px-6 md:px-8"
-        >
-          <summary className="cursor-pointer list-none py-6 text-lg font-semibold text-white marker:hidden">
-            <span className="flex items-center justify-between gap-6">
-              {item.question}
+                  <a
+                    href={PHONE_LINK}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    <Phone size={18} aria-hidden="true" />
+                    Call {PHONE}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <span className="text-blue-400 transition-transform duration-300 group-open:rotate-45">
-                +
-              </span>
-            </span>
-          </summary>
-
-          <p className="max-w-4xl pb-6 text-base leading-8 text-zinc-400">
-            {item.answer}
-          </p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
-            {/* Contact */}
-
-      <ContactSection />
-
-      <Footer />
-
-    </main>
-
+        <Footer />
+      </main>
     </>
   );
 }

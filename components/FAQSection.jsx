@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -109,12 +110,13 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
+      aria-labelledby="faq-heading"
       className="relative overflow-hidden py-24"
     >
       {/* Background Glow */}
-
       <div
         className="
+          pointer-events-none
           absolute
           left-0
           top-0
@@ -127,9 +129,8 @@ export default function FAQSection() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-5xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-5xl px-6 lg:px-8">
         {/* Header */}
-
         <div className="text-center">
           <span
             className="
@@ -149,6 +150,7 @@ export default function FAQSection() {
           </span>
 
           <h2
+            id="faq-heading"
             className="
               mt-6
               text-4xl
@@ -165,6 +167,7 @@ export default function FAQSection() {
               mx-auto
               mt-6
               max-w-2xl
+              leading-relaxed
               text-zinc-400
             "
           >
@@ -174,10 +177,10 @@ export default function FAQSection() {
         </div>
 
         {/* FAQ List */}
-
         <div className="mt-16 space-y-4">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
+            const answerId = `faq-answer-${index}`;
 
             return (
               <div
@@ -188,12 +191,15 @@ export default function FAQSection() {
                   border
                   border-white/10
                   bg-zinc-900/50
+                  transition-colors
+                  duration-300
+                  hover:border-white/20
                 "
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
+                  aria-controls={answerId}
                   onClick={() => toggleFAQ(index)}
                   className="
                     flex
@@ -201,18 +207,24 @@ export default function FAQSection() {
                     w-full
                     items-center
                     justify-between
+                    gap-4
                     p-6
                     text-left
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-inset
+                    focus-visible:ring-blue-400
                   "
                 >
                   <h3
                     className="
                       flex-1
-                      pr-5
-                      text-lg
+                      pr-2
+                      text-base
                       font-semibold
                       leading-relaxed
                       text-white
+                      md:text-lg
                     "
                   >
                     {faq.question}
@@ -235,7 +247,7 @@ export default function FAQSection() {
 
                 {isOpen && (
                   <div
-                    id={`faq-answer-${index}`}
+                    id={answerId}
                     className="
                       border-t
                       border-white/10
@@ -243,7 +255,7 @@ export default function FAQSection() {
                       py-5
                     "
                   >
-                    <p className="leading-relaxed text-zinc-400">
+                    <p className="leading-7 text-zinc-400">
                       {faq.answer}
                     </p>
                   </div>

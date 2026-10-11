@@ -1,3 +1,6 @@
+
+"use client";
+
 import React from "react";
 
 // ============================================================================
@@ -5,7 +8,7 @@ import React from "react";
 // ============================================================================
 
 const GOOGLE_RATING = 4.8;
-const TOTAL_REVIEWS = 77;
+const TOTAL_REVIEWS = 79;
 
 const GOOGLE_MAPS_URL_PRIMARY =
   "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw";
@@ -35,18 +38,18 @@ const FEATURED_REVIEWS = [
 ];
 
 const TRUST_BADGES = [
-  "Google Verified Business",
-  "Licensed Mobile Mechanic",
-  "Melbourne Coverage",
-  "Fast Response",
-  "Transparent Pricing",
+  "Melbourne West Coverage",
+  "Upfront Pricing",
+  "Mobile Service",
+  "Direct Mechanic Contact",
+  "Customer Reviews",
 ];
 
 // ============================================================================
 // SUB-COMPONENTS
 // ============================================================================
 
-function StarIcon({ className = "w-5 h-5" }) {
+function StarIcon({ className = "h-5 w-5" }) {
   return (
     <svg
       className={className}
@@ -64,7 +67,7 @@ function GoogleLogo() {
   return (
     <svg
       aria-hidden="true"
-      className="h-5 w-5"
+      className="h-5 w-5 shrink-0"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -72,44 +75,19 @@ function GoogleLogo() {
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
       />
-
       <path
         d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
         fill="#34A853"
       />
-
       <path
         d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
         fill="#FBBC05"
       />
-
       <path
         d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
         fill="#EA4335"
       />
     </svg>
-  );
-}
-
-function VerificationBadge() {
-  return (
-    <div
-      className="flex items-center gap-1 text-xs font-medium text-emerald-400"
-      aria-label="Verified Google Review"
-    >
-      <svg
-        className="h-3.5 w-3.5 fill-current"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path d="M6.267 3.455a.75.75 0 00-.708-.523.75.75 0 00-.51.213l-3.5 3.5a.75.75 0 000 1.06l3.5 3.5a.75.75 0 001.218-.53V8.75h4.25a3.75 3.75 0 013.75 3.75v1.25a.75.75 0 001.5 0v-1.25A5.25 5.25 0 0011 7.25H6.267v-3.8z" />
-
-        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" />
-      </svg>
-
-      <span>Verified</span>
-    </div>
   );
 }
 
@@ -120,23 +98,29 @@ function VerificationBadge() {
 export default function GoogleReviewsSection() {
   return (
     <section
-      className="w-full border-b border-t border-slate-900 bg-black py-16 font-sans text-white md:py-24"
+      id="google-reviews"
+      className="
+        w-full
+        border-y
+        border-slate-900
+        bg-black
+        py-16
+        font-sans
+        text-white
+        md:py-24
+      "
       aria-labelledby="reviews-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* HEADER */}
-
+        {/* Header */}
         <div className="mb-12 flex flex-col gap-8 md:mb-16 lg:flex-row lg:items-end lg:justify-between">
-
           <div className="max-w-2xl">
-
             <div
               className="mb-4 flex items-center gap-2 text-amber-400"
-              aria-label={`Rated ${GOOGLE_RATING} stars out of 5`}
+              aria-label={`Rated ${GOOGLE_RATING} out of 5`}
             >
               <div className="flex gap-0.5">
-                {[...Array(5)].map((_, index) => (
+                {Array.from({ length: 5 }, (_, index) => (
                   <StarIcon
                     key={index}
                     className="h-5 w-5 text-amber-400"
@@ -145,29 +129,33 @@ export default function GoogleReviewsSection() {
               </div>
 
               <span className="ml-2 text-sm font-semibold text-white">
-                {GOOGLE_RATING} Rating Overview
+                {GOOGLE_RATING} out of 5 on Google
               </span>
             </div>
 
             <h2
               id="reviews-heading"
-              className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="
+                mb-4
+                text-3xl
+                font-bold
+                tracking-tight
+                text-white
+                sm:text-4xl
+                lg:text-5xl
+              "
             >
-              Trusted By Melbourne Drivers
+              What Drivers in Melbourne’s West Say
             </h2>
 
             <p className="max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              See why customers across Melbourne trust Mechanic Near You
-              for honest, reliable and professional mobile mechanic
-              services.
+              Read feedback from customers who have used Mechanic Near You
+              for mobile car servicing and repairs.
             </p>
-
           </div>
 
-          {/* GOOGLE SCORE */}
-
+          {/* Google Rating */}
           <div className="flex items-center gap-4 self-start rounded-lg border border-slate-800 bg-[#111827] p-4 shadow-sm lg:self-auto">
-
             <GoogleLogo />
 
             <div>
@@ -176,123 +164,150 @@ export default function GoogleReviewsSection() {
                   {GOOGLE_RATING}
                 </span>
 
-                <span className="text-sm text-slate-500">
-                  / 5
-                </span>
+                <span className="text-sm text-slate-500">/ 5</span>
               </div>
 
               <p className="text-xs font-medium text-slate-400">
-                Based on {TOTAL_REVIEWS} Google Reviews
+                Based on {TOTAL_REVIEWS} Google reviews
               </p>
             </div>
-
           </div>
-
         </div>
 
-        {/* TRUST BADGES */}
-
-        <div className="mb-12 grid grid-cols-2 gap-3 md:mb-16 sm:grid-cols-3 lg:grid-cols-5">
-
+        {/* Trust Indicators */}
+        <div className="mb-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mb-16 lg:grid-cols-5">
           {TRUST_BADGES.map((badge) => (
             <div
               key={badge}
-              className="flex items-center justify-center gap-2 rounded-md border border-slate-900 bg-[#111827]/50 px-4 py-3 text-center"
+              className="
+                flex
+                items-center
+                justify-center
+                gap-2
+                rounded-md
+                border
+                border-slate-900
+                bg-[#111827]/50
+                px-4
+                py-3
+                text-center
+              "
             >
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"
+              />
 
               <span className="text-xs font-medium tracking-wide text-slate-300 sm:text-sm">
                 {badge}
               </span>
             </div>
           ))}
-
         </div>
 
-        {/* REVIEWS */}
-
+        {/* Featured Reviews */}
         <div className="mb-12 grid grid-cols-1 gap-6 md:mb-16 md:grid-cols-3">
-
           {FEATURED_REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="flex flex-col justify-between rounded-lg border border-slate-800 bg-[#111827] p-6 transition-all duration-300 hover:border-blue-600/40 lg:p-8"
+              className="
+                flex
+                flex-col
+                justify-between
+                rounded-lg
+                border
+                border-slate-800
+                bg-[#111827]
+                p-6
+                transition-colors
+                duration-300
+                hover:border-blue-600/40
+                lg:p-8
+              "
             >
-
               <div>
-
                 <div className="mb-4 flex items-center justify-between">
-
                   <div
                     className="flex gap-1 text-amber-400"
                     aria-label={`${review.rating} star rating`}
                   >
-                    {[...Array(review.rating)].map((_, index) => (
-                      <StarIcon
-                        key={index}
-                        className="h-4 w-4"
-                      />
-                    ))}
+                    {Array.from(
+                      { length: review.rating },
+                      (_, index) => (
+                        <StarIcon
+                          key={index}
+                          className="h-4 w-4"
+                        />
+                      )
+                    )}
                   </div>
 
                   <GoogleLogo />
-
                 </div>
 
                 <p className="mb-6 text-sm italic leading-relaxed text-slate-200 sm:text-base">
                   {review.text}
                 </p>
-
               </div>
 
-              <div className="mt-auto flex items-center justify-between border-t border-slate-800/60 pt-4">
-
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800/60 pt-4">
                 <div>
-
                   <h3 className="text-sm font-semibold tracking-wide text-white sm:text-base">
                     {review.author}
                   </h3>
 
-                  <span className="mt-0.5 block text-xs text-slate-500">
+                  <span className="mt-1 block text-xs text-slate-500">
                     {review.dateRelative}
                   </span>
-
                 </div>
 
-                <VerificationBadge />
-
+                <span className="shrink-0 text-xs font-medium text-emerald-400">
+                  Google Review
+                </span>
               </div>
-
             </article>
           ))}
-
         </div>
 
         {/* CTA */}
-
         <div className="mx-auto mb-16 flex max-w-md flex-col items-center justify-center">
-
           <a
             href={GOOGLE_MAPS_URL_PRIMARY}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full rounded bg-blue-600 px-6 py-3.5 text-center text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-[#0A0F18] sm:w-auto sm:text-base"
+            className="
+              w-full
+              rounded
+              bg-blue-600
+              px-6
+              py-3.5
+              text-center
+              text-sm
+              font-semibold
+              tracking-wide
+              text-white
+              transition-colors
+              duration-300
+              hover:bg-blue-700
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-blue-500
+              focus-visible:ring-offset-2
+              focus-visible:ring-offset-black
+              sm:w-auto
+              sm:text-base
+            "
           >
             View All Google Reviews
           </a>
-
         </div>
 
-        {/* BOTTOM TRUST STRIP */}
-
+        {/* Bottom Trust Strip */}
         <div className="border-t border-slate-900 pt-8 text-center">
-
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500 sm:text-sm">
-            Real Reviews. Real Customers. Trusted Across Melbourne.
+            Real Customer Feedback · Mechanic Near You
           </p>
-
         </div>
-
       </div>
     </section>
   );

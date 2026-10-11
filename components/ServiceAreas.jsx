@@ -1,24 +1,51 @@
+
 import Link from "next/link";
 import {
   MapPin,
-  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 
 import { serviceAreas } from "@/data/serviceAreas";
 
+const featuredSuburbs = [
+  "Wyndham Vale",
+  "Manor Lakes",
+  "Werribee",
+  "Hoppers Crossing",
+  "Tarneit",
+  "Point Cook",
+  "Williams Landing",
+  "Altona",
+  "Melton",
+  "Caroline Springs",
+  "Lara",
+  "Geelong",
+];
+
 export default function ServiceAreas() {
+  const featuredAreas = featuredSuburbs
+    .map((name) =>
+      serviceAreas.find(
+        (area) => area.name.toLowerCase() === name.toLowerCase()
+      )
+    )
+    .filter(Boolean);
+
+  const areasToShow = featuredAreas.length
+    ? featuredAreas.slice(0, 12)
+    : serviceAreas.slice(0, 12);
+
   return (
     <section
-      className="
-        relative
-        overflow-hidden
-        py-24
-      "
+      id="service-areas"
+      aria-labelledby="service-areas-heading"
+      className="relative overflow-hidden py-20 md:py-24"
     >
       {/* Background Glow */}
       <div
         aria-hidden="true"
         className="
+          pointer-events-none
           absolute
           left-0
           top-0
@@ -26,37 +53,33 @@ export default function ServiceAreas() {
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[40px]
+          blur-[60px]
         "
       />
 
       <div
         aria-hidden="true"
         className="
+          pointer-events-none
           absolute
-          right-0
           bottom-0
+          right-0
           h-80
           w-80
           rounded-full
           bg-blue-600/10
-          blur-[40px]
+          blur-[60px]
         "
       />
 
-      <div
-        className="
-          mx-auto
-          max-w-7xl
-          px-6
-          lg:px-8
-        "
-      >
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <span
             className="
               inline-flex
+              items-center
+              gap-2
               rounded-full
               border
               border-blue-500/20
@@ -68,127 +91,89 @@ export default function ServiceAreas() {
               text-blue-300
             "
           >
+            <MapPin size={15} aria-hidden="true" />
             SERVICE AREAS
           </span>
 
           <h2
+            id="service-areas-heading"
             className="
               mt-6
-              text-4xl
+              text-3xl
               font-bold
+              leading-tight
               text-white
-              md:text-6xl
+              sm:text-4xl
+              md:text-5xl
             "
           >
-            Areas We Serve
+            Where We Come to You
           </h2>
 
-          <p
-            className="
-              mx-auto
-              mt-6
-              max-w-2xl
-              text-zinc-400
-            "
-          >
-            Professional mobile mechanic
-            services delivered directly
-            to your home, workplace or
-            roadside location across
-            Melbourne West.
+          <p className="mx-auto mt-6 max-w-2xl leading-7 text-zinc-400">
+            Based in Wyndham Vale, Mechanic Near You provides mobile
+            car servicing and repairs across Melbourne’s west and down
+            to Geelong. We come to your home, workplace or a suitable
+            roadside location.
           </p>
         </div>
 
-        {/* Main Card */}
+        {/* Coverage Card */}
         <div
           className="
-            mt-16
+            mt-12
             overflow-hidden
-            rounded-[36px]
+            rounded-[32px]
             border
             border-white/10
             bg-zinc-900/50
-            p-8
-            md:p-12
+            p-6
+            md:mt-16
+            md:p-10
           "
         >
-          <div
-            className="
-              grid
-              gap-8
-              lg:grid-cols-[1.2fr_1fr]
-              lg:items-center
-            "
-          >
-            {/* Left */}
-            <div>
-              <h3
-                className="
-                  text-3xl
-                  font-bold
-                  text-white
-                "
-              >
-                Mobile Mechanic
-                Coverage Area
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+            {/* Introduction */}
+            <div className="lg:w-[35%]">
+              <h3 className="text-2xl font-bold leading-snug text-white md:text-3xl">
+                Mobile Mechanic Across Melbourne’s West
               </h3>
 
-              <p
-                className="
-                  mt-5
-                  leading-relaxed
-                  text-zinc-400
-                "
-              >
-                We proudly provide
-                professional mobile
-                mechanic services
-                throughout Melbourne
-                West with fast response
-                times and reliable
-                automotive support.
+              <p className="mt-5 leading-7 text-zinc-400">
+                Need a mechanic without taking your car to a workshop?
+                Explore our service areas to find your suburb and learn
+                more about local mobile mechanic services.
               </p>
 
-              <div
-                className="
-                  mt-8
-                  inline-flex
-                  items-center
-                  gap-3
-                  rounded-2xl
-                  border
-                  border-green-500/20
-                  bg-green-500/10
-                  px-5
-                  py-3
-                  text-green-300
-                "
-              >
-                <CheckCircle2
-                  size={18}
+              <div className="mt-7 flex items-start gap-3">
+                <MapPin
+                  size={20}
+                  className="mt-0.5 shrink-0 text-blue-400"
                   aria-hidden="true"
                 />
 
-                Same Day Service
-                Available
+                <div>
+                  <p className="font-semibold text-white">
+                    Based in Wyndham Vale
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-zinc-400">
+                    Servicing Melbourne’s west and Geelong, subject to
+                    location and appointment availability.
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right */}
-            <div
-              className="
-                grid
-                gap-4
-                sm:grid-cols-2
-              "
-            >
-              {serviceAreas.slice(0, 10).map((area) => (
+            {/* Featured Locations */}
+            <div className="grid flex-1 gap-3 sm:grid-cols-2">
+              {areasToShow.map((area) => (
                 <Link
                   key={area.slug}
                   href={`/locations/${area.slug}`}
                   className="
                     group
                     flex
+                    min-w-0
                     items-center
                     gap-3
                     rounded-2xl
@@ -198,12 +183,14 @@ export default function ServiceAreas() {
                     p-4
                     transition-all
                     duration-300
-                    hover:-translate-y-1
                     hover:border-blue-500/30
                     hover:bg-blue-500/5
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-blue-400
                   "
                 >
-                  <div
+                  <span
                     className="
                       flex
                       h-10
@@ -216,61 +203,69 @@ export default function ServiceAreas() {
                       text-blue-400
                     "
                   >
-                    <MapPin
-                      size={18}
-                      aria-hidden="true"
-                    />
-                  </div>
+                    <MapPin size={18} aria-hidden="true" />
+                  </span>
 
-                  <div>
-                    <h3 className="font-medium text-white">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium text-white">
                       {area.name}
-                    </h3>
+                    </span>
 
-                    <p className="text-xs text-zinc-500">
-                      View Location →
-                    </p>
-                  </div>
+                    <span className="mt-1 block text-xs text-zinc-500">
+                      View service area
+                    </span>
+                  </span>
+
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="
+                      shrink-0
+                      text-zinc-500
+                      transition-transform
+                      duration-300
+                      group-hover:translate-x-1
+                      group-hover:text-blue-400
+                    "
+                  />
                 </Link>
               ))}
             </div>
           </div>
 
           {/* CTA */}
-          <div
-            className="
-              mt-12
-              flex
-              flex-col
-              items-center
-              text-center
-            "
-          >
-            <p className="mb-5 max-w-2xl text-sm text-zinc-400">
-              Explore every suburb where our mobile mechanics
-              provide professional on-site repairs and servicing
-              across Melbourne West.
+          <div className="mt-10 border-t border-white/10 pt-8 text-center">
+            <p className="mx-auto mb-5 max-w-2xl text-sm leading-6 text-zinc-400">
+              Check the full list of locations we cover and find the
+              relevant service-area page for your suburb.
             </p>
 
             <Link
               href="/locations"
               className="
                 inline-flex
-                cursor-pointer
+                min-h-12
                 items-center
                 justify-center
+                gap-2
                 rounded-xl
                 bg-blue-600
-                px-8
-                py-4
+                px-7
+                py-3.5
                 font-semibold
                 text-white
-                transition-all
+                transition-colors
                 duration-300
                 hover:bg-blue-700
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-blue-400
+                focus-visible:ring-offset-2
+                focus-visible:ring-offset-black
               "
             >
-              View All Service Locations
+              See All Service Areas
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -26,6 +27,10 @@ export default function FeaturedServicesCarousel({ services }) {
     ]
   );
 
+  if (!services?.length) {
+    return null;
+  }
+
   const scrollPrev = () => {
     emblaApi?.scrollPrev();
   };
@@ -33,10 +38,6 @@ export default function FeaturedServicesCarousel({ services }) {
   const scrollNext = () => {
     emblaApi?.scrollNext();
   };
-
-  if (!services?.length) {
-    return null;
-  }
 
   return (
     <div className="relative">
@@ -59,6 +60,9 @@ export default function FeaturedServicesCarousel({ services }) {
           text-white
           transition
           hover:bg-blue-600
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-blue-400
         "
       >
         <ChevronLeft size={20} aria-hidden="true" />
@@ -83,122 +87,138 @@ export default function FeaturedServicesCarousel({ services }) {
           text-white
           transition
           hover:bg-blue-600
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-blue-400
         "
       >
         <ChevronRight size={20} aria-hidden="true" />
       </button>
 
       {/* Carousel */}
-      <div
-        ref={emblaRef}
-        className="overflow-hidden"
-      >
+      <div ref={emblaRef} className="overflow-hidden">
         <div className="flex">
-          {services.map((service) => (
-            <div
-              key={service.slug}
-              className="
-                min-w-[88%]
-                px-3
-                sm:min-w-[50%]
-                xl:min-w-[33.333%]
-              "
-            >
-              <Link
-                href={`/services/${service.slug}`}
+          {services.map((service) => {
+            const hasPrice =
+              service.startingPrice !== null &&
+              service.startingPrice !== undefined &&
+              service.startingPrice !== "";
+
+            const imageSrc =
+              service.featuredImage || "/placeholder.jpg";
+
+            return (
+              <div
+                key={service.slug}
                 className="
-                  group
-                  block
-                  overflow-hidden
-                  rounded-[32px]
-                  border
-                  border-white/10
-                  bg-zinc-900/50
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-blue-500/30
+                  min-w-0
+                  flex-[0_0_88%]
+                  px-3
+                  sm:flex-[0_0_50%]
+                  xl:flex-[0_0_33.333333%]
                 "
               >
-                {/* Service Image */}
-                <div className="relative h-60 overflow-hidden">
-                  <Image
-                    src={
-                      service.featuredImage ||
-                      "/placeholder.jpg"
-                    }
-                    alt={service.title}
-                    fill
-                    sizes="
-                      (max-width: 639px) 88vw,
-                      (max-width: 1279px) 50vw,
-                      33vw
-                    "
-                    quality={70}
-                    loading="lazy"
-                    className="
-                      object-cover
-                      transition-transform
-                      duration-500
-                      group-hover:scale-110
-                    "
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-7">
-                  <h3 className="text-2xl font-bold text-white">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-4 line-clamp-3 text-zinc-400">
-                    {service.shortDescription}
-                  </p>
-
-                  <div
-                    className="
-                      mt-8
-                      flex
-                      items-center
-                      justify-between
-                    "
-                  >
-                    <div>
-                      <p className="text-sm text-zinc-500">
-                        Starting From
-                      </p>
-
-                      <p className="mt-1 text-xl font-bold text-blue-400">
-                        ${service.startingPrice}
-                      </p>
-                    </div>
-
-                    <div
-                      className="
-                        flex
-                        items-center
-                        gap-2
-                        font-semibold
-                        text-blue-400
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="
+                    group
+                    block
+                    h-full
+                    overflow-hidden
+                    rounded-[32px]
+                    border
+                    border-white/10
+                    bg-zinc-900/50
+                    transition-all
+                    duration-300
+                    hover:-translate-y-2
+                    hover:border-blue-500/30
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-blue-400
+                  "
+                >
+                  {/* Service Image */}
+                  <div className="relative h-60 overflow-hidden">
+                    <Image
+                      src={imageSrc}
+                      alt={service.title}
+                      fill
+                      sizes="
+                        (max-width: 639px) 88vw,
+                        (max-width: 1279px) 50vw,
+                        33vw
                       "
-                    >
-                      View Service
+                      quality={70}
+                      className="
+                        object-cover
+                        transition-transform
+                        duration-500
+                        group-hover:scale-110
+                      "
+                    />
+                  </div>
 
-                      <ArrowRight
-                        size={18}
-                        aria-hidden="true"
+                  {/* Content */}
+                  <div className="flex h-[calc(100%-15rem)] flex-col p-7">
+                    <h3 className="text-2xl font-bold text-white">
+                      {service.title}
+                    </h3>
+
+                    <p className="mt-4 line-clamp-3 leading-relaxed text-zinc-400">
+                      {service.shortDescription}
+                    </p>
+
+                    <div className="mt-auto flex items-end justify-between gap-4 pt-8">
+                      <div>
+                        {hasPrice ? (
+                          <>
+                            <p className="text-sm text-zinc-500">
+                              Starting from
+                            </p>
+
+                            <p className="mt-1 text-xl font-bold text-blue-400">
+                              $
+                              {Number(
+                                service.startingPrice
+                              ).toLocaleString("en-AU")}
+                            </p>
+                          </>
+                        ) : (
+                          <p className="text-sm text-zinc-400">
+                            Request a quote
+                          </p>
+                        )}
+                      </div>
+
+                      <span
                         className="
-                          transition-transform
-                          duration-300
-                          group-hover:translate-x-2
+                          inline-flex
+                          shrink-0
+                          items-center
+                          gap-2
+                          font-semibold
+                          text-blue-400
                         "
-                      />
+                      >
+                        View Service
+
+                        <ArrowRight
+                          size={18}
+                          aria-hidden="true"
+                          className="
+                            transition-transform
+                            duration-300
+                            group-hover:translate-x-2
+                          "
+                        />
+                      </span>
                     </div>
                   </div>
-                </div>
-              </Link>
-            </div>
-          ))}
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
