@@ -485,13 +485,15 @@ Book {service.title}            </Link>
               "
             />
 
-      <div
+<div
   className="
     mt-10
     w-full
     max-w-full
+    min-w-0
     overflow-hidden
     break-normal
+    text-zinc-300
 
     [&_*]:max-w-full
     [&_*]:break-words
@@ -500,6 +502,7 @@ Book {service.title}            </Link>
     [&_img]:h-auto
     [&_img]:rounded-2xl
 
+    [&_pre]:max-w-full
     [&_pre]:overflow-x-auto
     [&_pre]:rounded-2xl
     [&_pre]:bg-black/40
@@ -507,7 +510,39 @@ Book {service.title}            </Link>
 
     [&_code]:break-words
 
-    text-zinc-300
+    [&_table]:w-full
+    [&_table]:max-w-full
+    [&_table]:border-collapse
+    [&_table]:border-spacing-0
+    [&_table]:my-8
+    [&_table]:text-left
+    [&_table]:text-sm
+    md:[&_table]:text-base
+
+    [&_thead]:bg-white/10
+    [&_th]:border
+    [&_th]:border-white/15
+    [&_th]:bg-white/10
+    [&_th]:px-3
+    [&_th]:py-3
+    md:[&_th]:px-5
+    md:[&_th]:py-4
+    [&_th]:font-bold
+    [&_th]:text-white
+    [&_th]:align-top
+
+    [&_td]:border
+    [&_td]:border-white/10
+    [&_td]:px-3
+    [&_td]:py-3
+    md:[&_td]:px-5
+    md:[&_td]:py-4
+    [&_td]:align-top
+    [&_td]:leading-7
+
+    [&_tbody_tr:nth-child(even)]:bg-white/[0.035]
+    [&_tbody_tr]:transition-colors
+    [&_tbody_tr:hover]:bg-white/[0.07]
 
     [&_h1]:text-3xl
     md:[&_h1]:text-5xl
@@ -533,18 +568,21 @@ Book {service.title}            </Link>
 
     [&_ul]:my-6
     [&_ol]:my-6
-
     [&_li]:mb-2
 
     [&_strong]:text-white
     [&_a]:text-blue-400
+    [&_a]:underline
+    [&_a]:underline-offset-4
+    [&_a:hover]:text-blue-300
   "
   dangerouslySetInnerHTML={{
     __html: (service.description || "").replace(/&nbsp;/g, " "),
   }}
->
+/>
+
              
-            </div>
+            
 
           </div>
 
