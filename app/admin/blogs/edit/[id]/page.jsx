@@ -49,7 +49,6 @@ const formats = [
   "code-block",
   "link",
   "image",
-  "alt",
   "video",
   "table",
 ];
@@ -78,9 +77,9 @@ export default function EditBlogPage() {
   const quillRef = useRef(null);
 
   // Content-image upload state: select file, enter alt text, then upload.
-  const [pendingImageFile, setPendingImageFile] = useState<File | null>(null);
+  const [pendingImageFile, setPendingImageFile] = useState(null);
   const [imageAltText, setImageAltText] = useState("");
-  const [imageInsertIndex, setImageInsertIndex] = useState<number | null>(null);
+  const [imageInsertIndex, setImageInsertIndex] = useState(null);
 
   /* =========================================================
      REGISTER TABLE PLUGIN
@@ -255,9 +254,9 @@ export default function EditBlogPage() {
       );
 
       editor.insertEmbed(insertIndex, "image", data.url, "user");
-      editor.formatText(insertIndex, 1, "alt", altText, "user");
 
-      // Keep the actual image DOM attribute synchronized as a safeguard.
+      // Store alt text directly on the image element. Alt is an HTML
+      // accessibility attribute, not a standalone Quill toolbar format.
       const [imageBlot] = editor.getLeaf(insertIndex);
 
       if (imageBlot?.domNode instanceof HTMLImageElement) {

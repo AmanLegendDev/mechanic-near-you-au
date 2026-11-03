@@ -73,6 +73,7 @@ const [selectedBlogAction,
 
   useEffect(() => {
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBlogs();
 
   }, []);
@@ -495,17 +496,22 @@ setSelectedBlogAction(
                 "
               >
 
-                <img
-                  src={
-                    blog.featuredImage
-                  }
-                  alt=""
-                  className="
-                    h-56
-                    w-full
-                    object-cover
-                  "
-                />
+                {blog.featuredImage?.trim() ? (
+                  <img
+                    src={blog.featuredImage.trim()}
+                    alt={blog.title || "Blog featured image"}
+                    loading="lazy"
+                    className="
+                      h-56
+                      w-full
+                      object-cover
+                    "
+                  />
+                ) : (
+                  <div className="flex h-56 w-full items-center justify-center bg-white/[0.04] text-sm text-zinc-500">
+                    No featured image
+                  </div>
+                )}
 
                 <div className="p-6">
 
@@ -763,18 +769,22 @@ setSelectedBlogAction(
                 ✕
               </button>
 
-              <img
-                src={
-                  selectedBlog.featuredImage
-                }
-                alt=""
-                className="
-                  h-[260px]
-                  md:h-[420px]
-                  w-full
-                  object-cover
-                "
-              />
+              {selectedBlog.featuredImage?.trim() ? (
+                <img
+                  src={selectedBlog.featuredImage.trim()}
+                  alt={selectedBlog.title || "Blog featured image"}
+                  className="
+                    h-[260px]
+                    md:h-[420px]
+                    w-full
+                    object-cover
+                  "
+                />
+              ) : (
+                <div className="flex h-[260px] w-full items-center justify-center bg-white/[0.04] text-sm text-zinc-500 md:h-[420px]">
+                  No featured image
+                </div>
+              )}
 
               <div
                 className="
