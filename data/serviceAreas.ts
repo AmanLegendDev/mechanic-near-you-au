@@ -1,5 +1,4 @@
 // data/serviceAreas.ts
-
 export interface ServiceArea {
   slug: string;
   value: string;
@@ -48,6 +47,59 @@ export interface ServiceArea {
     footer: string;
   };
 
+  /** Optional detailed sections used by the Wyndham Vale location content brief. */
+  pricingTable?: {
+    heading: string;
+    intro: string;
+    items: { service: string; priceFrom: string; usualTime: string; href?: string }[];
+    footer: string;
+    fullPriceListHref?: string;
+  };
+
+  logbookService?: {
+    heading: string;
+    paragraphs: string[];
+    includes: string[];
+    guideHref?: string;
+  };
+
+  breakdownGuide?: {
+    heading: string;
+    intro: string;
+    items: { symptom: string; likelyCause: string; action: string }[];
+    footer: string;
+    batteryGuideHref?: string;
+  };
+
+  bookingSteps?: {
+    heading: string;
+    intro: string;
+    steps: { title: string; description: string }[];
+    comparison: string;
+    comparisonGuideHref?: string;
+  };
+
+  localReviews?: {
+    heading: string;
+    rating: string;
+    reviewCount: number;
+    intro: string;
+    quotes: { quote: string; author: string; source: string }[];
+    reasons: { title: string; description: string }[];
+    allReviewsHref?: string;
+  };
+
+  internalLinks?: { label: string; href: string; type: "service" | "location" | "blog" | "booking" | "general" }[];
+
+  externalLinks?: { label: string; href: string }[];
+
+  schemaConfig?: {
+    faqPage: boolean;
+    service: boolean;
+    areaServed: string[];
+    preserveSitewideAutoRepair: boolean;
+  };
+
   faq?: {
     question: string;
     answer: string;
@@ -64,183 +116,215 @@ export const serviceAreas: ServiceArea[] = [
  {
   slug: "wyndham-vale",
   value: "WYNDHAM_VALE",
-
   name: "Wyndham Vale",
   state: "Victoria",
   country: "Australia",
 
   seo: {
-    metaTitle:
-      "Mobile Mechanic Wyndham Vale VIC 3024 | Same-Day Car Service",
-
+    metaTitle: "Mobile Mechanic Wyndham Vale | Based Locally, 7 Days",
     metaDescription:
-      "Need a mobile mechanic in Wyndham Vale? We come to your home, work or roadside for servicing, brakes, batteries and diagnostics. Same-day bookings, upfront pricing. Call 0406 396 397."
+      "Mechanic based in Wyndham Vale. Logbook service from $179, batteries and repairs at your home or work, 7 days 7am–9pm. Rated 4.8 on Google. Call now."
   },
 
   hero: {
-    title: "Mobile Mechanic Wyndham Vale, VIC 3024",
-
+    title: "Mobile Mechanic in Wyndham Vale, Based Right Here",
     description:
-      "If your car has broken down on Ballan Road, needs a logbook service before your next trip down the M1, or just won't start on a cold Wyndham Vale morning, you don't need to tow it anywhere. A fully equipped mobile mechanic can come straight to your driveway in Quandong, Iramoo or Manor Lakes and get the job done on the spot."
+      "Mechanic Near You is a mobile mechanic based in Wyndham Vale, VIC 3024. We service and repair cars in your driveway, at your workplace or at the roadside, 7 days a week from 7am to 9pm. Logbook services start from $179, batteries from $110 and jump starts from $70, and you get the price before any work starts."
   },
 
   introduction: [
-    "Wyndham Vale sits about 31 kilometres south-west of the Melbourne CBD, right next to Werribee, and it's one of the fastest-growing pockets of the City of Wyndham. With new estates going up around Wyndham Vale Station and along Ballan Road, more households than ever are relying on their cars every single day for the school run, the train park-and-ride, and the commute along the Princes Freeway.",
-
-    "When something goes wrong, waiting days for a workshop appointment simply isn't practical for most families here. That's where a local mobile mechanic makes the difference—no towing, no taxis and no wasted annual leave sitting in a waiting room."
+    "Searching \"mechanic near me\" from Wyndham Vale usually means one thing: your car needs attention and your day is already full. Because our van starts each day here, not across town, the mechanic who answers your call is often only minutes from your street.",
+    "Call 0406 396 397 to speak directly with the mechanic, or book online in two minutes."
   ],
 
   whyChooseWorkshop: {
-    heading:
-      "Why Wyndham Vale Locals Book a Mobile Mechanic Instead of a Workshop",
-
+    heading: "Why a Wyndham Vale Mechanic Gets to You Faster",
     paragraphs: [
-      "Ask anyone who lives around Wyndham Vale Station or the newer parts of Manor Lakes and Quandong, and they'll tell you the same thing: workshops in Werribee and Hoppers Crossing book out fast, especially on weekends. A mobile mechanic solves that problem by bringing the workshop to you.",
-
-      "Here's what that actually looks like in practice. You call or book online, describe the problem, and a qualified mechanic turns up at your home, your workplace car park, or wherever your car has stopped—often on the same day. There's no need to arrange a lift, take time off work to sit in a reception area, or pay for a loan car. You keep doing your day while your car gets sorted in your own driveway.",
-
-      "For a growing family suburb like Wyndham Vale, this matters. Parents doing school pickups from Wyndham Central College or the local primary schools don't have time to lose a car for two days. Tradies working out of Wyndham Vale need their ute back on the road, not sitting in a queue. And with V/Line and metro trains running through Wyndham Vale Station, plenty of residents rely on their car just to get to the platform and park—a flat battery on a Monday morning can throw off an entire week."
+      "A mobile mechanic based in Wyndham Vale spends less time driving and more time fixing your car. Services that cover all of Melbourne can have a long drive before they reach you. Ours starts and finishes in 3024.",
+      "Wyndham Vale sits about 31 km south-west of the Melbourne CBD, between Werribee, Tarneit, Eynesbury and Manor Lakes. It has grown fast since Wyndham Vale Station opened on the Regional Rail Link in June 2015, and the 2021 Census counted 20,518 residents. More households means more cars on Ballan Road, Armstrong Road and Manor Lakes Boulevard every morning, and more of them needing a service that fits around work and school.",
+      "No workshop drop-off. We come to your driveway, so nobody needs a lift to the station or back from a garage.",
+      "Faster help when you're stuck. A flat battery near the station car park or a warning light on Ballan Road is a local call, not a cross-town one.",
+      "The same mechanic every time. You speak directly to the person who works on your car, not a call centre.",
+      "Manor Lakes too. Manor Lakes was part of Wyndham Vale until 2016 and is still next door, so a mobile mechanic in Manor Lakes is the same short drive. See our Manor Lakes page."
     ]
   },
 
-  commonProblems: {
-    heading: "Common Car Problems We See Around Wyndham Vale",
-
-    intro:
-      "Every suburb has its own driving patterns, and Wyndham Vale is no exception. Being a newer growth corridor with a mix of freeway commuting and short local trips, we see a fairly consistent set of issues:",
-
+  pricingTable: {
+    heading: "Car Servicing and Repairs in Wyndham Vale: Prices",
+    intro: "These are the six jobs Wyndham Vale drivers book most, with starting prices. Your exact price depends on your car and parts, and we confirm it before we start.",
     items: [
-      "Flat and failing batteries — short stop-start trips to the station or shops don't give batteries enough time to recharge properly, which shortens their life.",
-
-      "Worn brake pads and rotors — regular freeway driving on the M1 combined with stop-start local traffic wears brakes faster than most drivers expect.",
-
-      "Punctured and damaged tyres — ongoing roadworks and construction traffic around the newer estates can leave debris on local roads.",
-
-      "Overdue logbook services — busy households often push servicing back a few weeks, which can turn a minor issue into an expensive repair.",
-
-      "Air conditioning and cooling system issues — Melbourne's hot summer stretches put real pressure on radiators, water pumps and coolant systems.",
-
-      "Warning lights and rough idling — often linked to sensors, filters or minor electrical faults that are quick to diagnose with the right equipment."
+      { service: "Mobile logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "General car service", priceFrom: "$149", usualTime: "About 1–2 hours", href: "/services/general-service" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes", href: "/services/engine-battery-replacement" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes", href: "/services/jump-start-car-battery-service-melbourne" },
+      { service: "Brake pads and rotors", priceFrom: "$149", usualTime: "About 1–2 hours", href: "/services/brake-rotor-replacement" },
+      { service: "Pre-purchase car inspection", priceFrom: "$199", usualTime: "About 1 hour", href: "/services/pre-purchase-car-inspection-melbourne" }
     ],
+    footer: "Searching for car repair near me rather than a service? Most repair jobs can be done on site, from alternators and starter motors to tyre punctures and window motors. See the full price list.",
+    fullPriceListHref: "/services"
+  },
 
-    footer:
-      "If any of this sounds familiar, it's worth booking a diagnostic check before a small issue turns into a breakdown on the Princes Freeway."
+  commonProblems: {
+    heading: "Car Won't Start in Wyndham Vale? What to Do First",
+    intro: "If your car won't start, call before you book a tow. Most no-start problems are a flat or failing battery, and a mobile mechanic can test and fix that where the car is. A jump start costs from $70 and a new battery from $110, usually in about 30 minutes.",
+    items: [
+      "Rapid clicking and dim dashboard lights — likely a flat or failed battery; we test it, jump start or replace it.",
+      "One loud click while the lights stay bright — may point to a starter motor; we test it and quote for a replacement if needed.",
+      "Starts with a jump, then dies later — the alternator may not be charging; we perform a charging test and quote for an alternator if required.",
+      "Cranks normally but won't fire — could be a fuel or ignition fault; we diagnose the cause on site."
+    ],
+    footer: "We also handle brake repairs, warning lights and other car repair jobs at your home or work. If you've broken down somewhere unsafe, such as a busy stretch of Ballan Road, move to safety first, then call 0406 396 397."
+  },
+
+  breakdownGuide: {
+    heading: "Car Won't Start in Wyndham Vale? What to Do First",
+    intro: "A no-start problem does not always mean you need a tow. The sound and behaviour of the car can help identify the next test, but proper diagnosis is needed before replacing parts.",
+    items: [
+      { symptom: "Rapid clicking, dim dash lights", likelyCause: "Flat or failed battery", action: "Test, jump start or replace" },
+      { symptom: "One loud click, lights stay bright", likelyCause: "Starter motor", action: "Test, then quote for a new starter" },
+      { symptom: "Starts with a jump, dies later", likelyCause: "Alternator not charging", action: "Charging test, quote for a new alternator" },
+      { symptom: "Cranks normally but won't fire", likelyCause: "Fuel or ignition fault", action: "Diagnose on the spot" }
+    ],
+    footer: "For more on batteries, read car battery replacement in Wyndham Vale.",
+    batteryGuideHref: "/blog/car-battery-replacement-wyndham-vale"
+  },
+
+  logbookService: {
+    heading: "Logbook Service in Wyndham Vale Without Losing Your Warranty",
+    paragraphs: [
+      "Yes, a mobile mechanic can do your logbook service in Wyndham Vale and keep your new-car warranty intact. The ACCC explains that you don't have to use the dealer for servicing. What matters is that the work follows the manufacturer's schedule and specifications and is done properly.",
+      "A logbook service in Wyndham Vale starts from $179 and takes about two hours in your driveway.",
+      "We tell you what needs doing now, what can wait until the next service, and what doesn't need replacing. Want the details for your kilometres? Read our guide to logbook servicing in Wyndham Vale."
+    ],
+    includes: [
+      "The items listed in your logbook for your car's kilometres or months.",
+      "Engine oil and filter to the manufacturer's grade.",
+      "Brake, tyre, steering and suspension checks.",
+      "Fluid top-ups, battery test and light check.",
+      "Your logbook stamped, with a written note of anything that needs attention later."
+    ],
+    guideHref: "/blog/logbook-service-wyndham-vale"
+  },
+
+  bookingSteps: {
+    heading: "How Our Mobile Car Service Works",
+    intro: "Booking a mobile mechanic in Wyndham Vale takes four steps, and you know the price before we start.",
+    steps: [
+      { title: "Tell us what's wrong", description: "Call or book online with your car, your street and the problem." },
+      { title: "Get your price and time", description: "We confirm the cost and a time that suits you before the mechanic sets off." },
+      { title: "We come to you", description: "Driveway, workplace car park or roadside. You need a safe, flat spot and the keys." },
+      { title: "We show you what we did", description: "You get a clear explanation, plus anything to watch before your next service." }
+    ],
+    comparison: "A mobile car service suits servicing, batteries, brakes, diagnostics and most bolt-on repairs. Jobs that need a hoist, such as clutches or major engine work, are better done in a workshop, and we'll tell you honestly if yours is one of them.",
+    comparisonGuideHref: "/blog/mobile-mechanic-vs-workshop"
   },
 
   services: {
-    heading:
-      "Mobile Mechanic Services Available in Wyndham Vale",
-
-    intro:
-      "Our mechanics carry the tools, parts and diagnostic equipment needed to handle most repairs on the spot, right where your car is parked.",
-
+    heading: "Mobile Mechanic Services Available in Wyndham Vale",
+    intro: "We handle servicing, batteries, brakes, diagnostics and most on-site repairs at your home, workplace or roadside.",
     items: [
-      "Minor and major logbook servicing",
-      "Battery testing and replacement",
-      "Alternator and starter motor checks",
-      "Brake pad and rotor replacement",
-      "Oil changes and fluid top-ups",
-      "Tyre puncture repairs",
-      "Air and cabin filter replacement",
-      "Wiper blade replacement",
-      "Water pump and cooling system repairs",
-      "Exhaust repairs",
-      "Catalytic converter repairs",
-      "O2 sensor replacement",
-      "Professional vehicle diagnostics",
-      "Roadside assistance"
+      "Mobile logbook service — from $179",
+      "General car service — from $149",
+      "Car battery replacement — from $110",
+      "Jump start — from $70",
+      "Brake pads and rotors — from $149",
+      "Pre-purchase car inspection — from $199"
     ],
-
-    footer:
-      "Every job comes with transparent, upfront pricing before we start, so there are no surprise call-out fees or inflated parts costs once the bonnet is up."
+    footer: "These are starting prices; the exact price depends on your vehicle and parts. We confirm the price before any work begins. See all services."
   },
 
   nearbyAreas: {
-    heading: "Areas We Cover Near Wyndham Vale",
+    heading: "Mobile Mechanic Near Me: Suburbs Around Wyndham Vale",
+    intro: "From our Wyndham Vale base we also cover the suburbs next door. If you're searching for a mobile mechanic near me from any of these areas, contact us to confirm coverage.",
+    areas: ["Manor Lakes", "Mambourin", "Werribee", "Tarneit", "Eynesbury", "Mount Cottrell", "Hoppers Crossing", "Point Cook"],
+    footer: "Not sure if we reach your street? Call 0406 396 397 and we'll tell you straight away."
+  },
 
-    intro:
-      "As a mobile service, we're not limited to a single postcode. Alongside Wyndham Vale, our mechanics regularly attend:",
-
-    areas: [
-      "Werribee",
-      "Hoppers Crossing",
-      "Tarneit",
-      "Point Cook",
-      "Eynesbury"
+  localReviews: {
+    heading: "What Local Drivers Say",
+    rating: "4.8 out of 5",
+    reviewCount: 81,
+    intro: "Mechanic Near You is rated 4.8 out of 5 from 81 Google reviews. Customers mention quick fixes, fair prices and clear explanations. Replace these general quotes with reviews that specifically mention Wyndham Vale when the owner has them.",
+    quotes: [
+      { quote: "Excellent, honest service for my hybrid vehicle. Fast turnaround, reasonable rates, and high-quality workmanship.", author: "Anshaj Dhingra", source: "Google review" },
+      { quote: "Ankit was very helpful with fixing our side mirror very quickly. Highly recommend.", author: "Rahul Radhakrishnan", source: "Google review" }
     ],
+    reasons: [
+      { title: "Price first", description: "We confirm the cost before any work, and quote again before anything extra." },
+      { title: "Cause, not guesswork", description: "We test before we replace, so you don't pay for parts you don't need." },
+      { title: "Honest advice", description: "We tell you what can wait, not just what we can sell." }
+    ],
+    allReviewsHref: "/#reviews"
+  },
 
-    footer:
-      "If you're anywhere between these suburbs and unsure whether you're in our coverage area, give us a call and chances are we can still get to you the same day."
+  internalLinks: [
+    { label: "Book service", href: "/book-service", type: "booking" },
+    { label: "All services", href: "/services", type: "general" },
+    { label: "Mobile logbook service Melbourne", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "General car service", href: "/services/general-service", type: "service" },
+    { label: "Car battery replacement", href: "/services/engine-battery-replacement", type: "service" },
+    { label: "Jump start car battery service Melbourne", href: "/services/jump-start-car-battery-service-melbourne", type: "service" },
+    { label: "Brake rotor replacement", href: "/services/brake-rotor-replacement", type: "service" },
+    { label: "Pre-purchase car inspection Melbourne", href: "/services/pre-purchase-car-inspection-melbourne", type: "service" },
+    { label: "Manor Lakes mobile mechanic", href: "/locations/manor-lakes", type: "location" },
+    { label: "Werribee mobile mechanic", href: "/locations/werribee", type: "location" },
+    { label: "Tarneit mobile mechanic", href: "/locations/tarneit", type: "location" },
+    { label: "Eynesbury mobile mechanic", href: "/locations/eynesbury", type: "location" },
+    { label: "Hoppers Crossing mobile mechanic", href: "/locations/hoppers-crossing", type: "location" },
+    { label: "Point Cook mobile mechanic", href: "/locations/point-cook", type: "location" },
+    { label: "Logbook service Wyndham Vale", href: "/blog/logbook-service-wyndham-vale", type: "blog" },
+    { label: "Brake replacement Wyndham Vale", href: "/blog/brake-replacement-wyndham-vale", type: "blog" },
+    { label: "Car battery replacement Wyndham Vale", href: "/blog/car-battery-replacement-wyndham-vale", type: "blog" },
+    { label: "Mobile mechanic vs workshop", href: "/blog/mobile-mechanic-vs-workshop", type: "blog" }
+  ],
+
+  externalLinks: [
+    { label: "ACCC — new and second-hand cars", href: "https://www.accc.gov.au/consumers/buying-products-and-services/buying-a-car" }
+  ],
+
+  schemaConfig: {
+    faqPage: true,
+    service: true,
+    areaServed: ["Wyndham Vale", "Manor Lakes"],
+    preserveSitewideAutoRepair: true
   },
 
   faq: [
     {
-      question:
-        "Does a mobile mechanic in Wyndham Vale cost more than a workshop?",
-
-      answer:
-        "No. In most cases, mobile mechanic pricing is comparable to or cheaper than a traditional workshop, once you factor in the time and cost saved by not towing your car or arranging alternative transport."
+      question: "Is there a car mechanic near me in Wyndham Vale who comes to my house?",
+      answer: "Yes. Mechanic Near You is a mobile mechanic based in Wyndham Vale. We service and repair cars at your home, work or roadside, 7 days a week from 7am to 9pm."
     },
-
     {
-      question:
-        "Can you come to my home in Wyndham Vale the same day?",
-
-      answer:
-        "Yes. We offer same-day availability across Wyndham Vale for servicing, diagnostics, battery replacement and most repairs, subject to booking times and parts availability."
+      question: "How much is a logbook service in Wyndham Vale?",
+      answer: "A mobile logbook service starts from $179. The final price depends on your car and its kilometres, and we confirm it before we start."
     },
-
     {
-      question:
-        "What if my car won't start at all?",
-
-      answer:
-        "We can come directly to your home, workplace or roadside, diagnose the issue and repair it on-site whenever possible."
+      question: "Will a mobile logbook service void my new-car warranty?",
+      answer: "No, as long as the service follows the manufacturer's schedule and specifications. We do that, and stamp your logbook."
     },
-
     {
-      question:
-        "Do you work on all makes and models?",
-
-      answer:
-        "Yes. We service petrol, diesel, hybrid, manual and automatic vehicles including hatchbacks, sedans, SUVs and utes."
+      question: "Can you come to Wyndham Vale Station car park or my workplace?",
+      answer: "Yes, if there's a safe, flat place to park and the car park allows it. Most servicing and battery jobs are fine in a car park."
     },
-
     {
-      question:
-        "Is my manufacturer warranty still valid after a mobile logbook service?",
-
-      answer:
-        "Yes. We follow manufacturer service schedules and use quality parts, helping maintain your warranty where applicable."
+      question: "Do you cover Manor Lakes?",
+      answer: "Yes. Manor Lakes is next door to our base, so a mobile mechanic in Manor Lakes is one of our shortest trips."
     },
-
     {
-      question:
-        "How do I book a mobile mechanic in Wyndham Vale?",
-
-      answer:
-        "Book online or call 0406 396 397. We'll ask a few questions about your vehicle and arrange a convenient visit."
+      question: "What car repairs can you do on site?",
+      answer: "Servicing, batteries, brakes, alternators, starter motors, cooling-system parts, tyre punctures and diagnostics. Jobs that need a hoist, such as a clutch, are better done in a workshop."
     }
   ],
 
   cta: {
-    heading:
-      "Book Your Wyndham Vale Mobile Mechanic Today",
-
-    description:
-      "Whether it's a routine service, a flat battery near Wyndham Vale Station, brake repairs or an unexpected breakdown, our experienced mobile mechanics are ready to help at your home, workplace or roadside.",
-
-    buttonText:
-      "Book Mobile Mechanic",
-
-    phone:
-      "0406 396 397"
+    heading: "Book Your Wyndham Vale Mechanic Today",
+    description: "Your mechanic is already in Wyndham Vale. Whether it's a logbook service, a flat battery before work or a brake noise you've been putting off, we'll give you the price first and come to you.",
+    buttonText: "Book online",
+    phone: "0406 396 397"
   }
 },
 
-
-
- {
+{
   slug: "werribee",
   value: "WERRIBEE",
 

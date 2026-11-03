@@ -60,6 +60,15 @@ export default function AddBlogPage() {
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
+  const [pendingImageFile, setPendingImageFile] =
+  useState(null);
+
+const [imageAltText, setImageAltText] =
+  useState("");
+
+const [imageInsertIndex, setImageInsertIndex] =
+  useState(null);
+
   /* =========================================================
      REGISTER QUILL TABLE
   ========================================================= */
@@ -76,6 +85,36 @@ export default function AddBlogPage() {
           ]);
 
         const Quill = quillModule.default;
+
+        // Preserve image alt text as a native Quill image format.
+        const BaseImage = Quill.import("formats/image");
+
+        class AltImage extends BaseImage {
+          static formats(domNode) {
+            const formats = super.formats(domNode) || {};
+            const alt = domNode.getAttribute("alt");
+
+            if (alt) formats.alt = alt;
+
+            return formats;
+          }
+
+          format(name, value) {
+            if (name === "alt") {
+              if (value) {
+                this.domNode.setAttribute("alt", value);
+              } else {
+                this.domNode.removeAttribute("alt");
+              }
+              return;
+            }
+
+            super.format(name, value);
+          }
+        }
+
+        Quill.register("formats/image", AltImage, true);
+
         const ResizableTable =
           tableModule.ResizableTable;
 
@@ -201,74 +240,108 @@ export default function AddBlogPage() {
      QUILL IMAGE UPLOAD
   ========================================================= */
 
-  const imageHandler = useCallback(() => {
+   const imageHandler = useCallback(() => {
+    const editor = quillRef.current?.getEditor();
+
+    if (!editor) return;
+
+    const range = editor.getSelection(true);
+
+    if (!range) {
+      alert("Please click inside the editor where you want to insert the image.");
+      return;
+    }
+
     const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
 
-    input.setAttribute("type", "file");
-    input.setAttribute("accept", "image/*");
-
-    input.click();
-
-    input.onchange = async () => {
+    input.onchange = () => {
       const file = input.files?.[0];
 
       if (!file) return;
 
-      try {
-        setUploading(true);
-
-        const form = new FormData();
-        form.append("file", file);
-
-        const res = await fetch("/api/upload", {
-          method: "POST",
-          body: form,
-        });
-
-        const data = await res.json();
-
-        if (!res.ok || !data.url) {
-          throw new Error(
-            data.error ||
-              "Image upload failed"
-          );
-        }
-
-        const editor =
-          quillRef.current?.getEditor();
-
-        if (!editor) return;
-
-        const range =
-          editor.getSelection(true);
-
-        if (!range) return;
-
-        editor.insertEmbed(
-          range.index,
-          "image",
-          data.url,
-          "user"
-        );
-
-        editor.setSelection(
-          range.index + 1
-        );
-      } catch (error) {
-        console.error(
-          "Image upload error:",
-          error
-        );
-
-        alert(
-          error?.message ||
-            "Image upload failed"
-        );
-      } finally {
-        setUploading(false);
-      }
+      // Select the image first. Upload waits until alt text is submitted.
+      setPendingImageFile(file);
+      setImageAltText("");
+      setImageInsertIndex(range.index);
     };
+
+    input.click();
   }, []);
+
+  const handleInsertContentImage = async () => {
+    if (!pendingImageFile || imageInsertIndex === null) return;
+
+    const altText = imageAltText.trim();
+
+    if (!altText) {
+      alert("Please enter image alt text.");
+      return;
+    }
+
+    try {
+      setUploading(true);
+
+      const form = new FormData();
+      form.append("file", pendingImageFile);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: form,
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || "Image upload failed");
+      }
+
+      const editor = quillRef.current?.getEditor();
+
+      if (!editor) {
+        throw new Error("The content editor is not available.");
+      }
+
+      const insertIndex = Math.min(
+        imageInsertIndex,
+        editor.getLength() - 1
+      );
+
+      editor.insertEmbed(insertIndex, "image", data.url, "user");
+      editor.formatText(insertIndex, 1, "alt", altText, "user");
+
+      const [imageBlot] = editor.getLeaf(insertIndex);
+
+      if (imageBlot?.domNode instanceof HTMLImageElement) {
+        imageBlot.domNode.setAttribute("alt", altText);
+      }
+
+      editor.setSelection(insertIndex + 1, 0, "user");
+
+      setFormData((prev) => ({
+        ...prev,
+        content: editor.root.innerHTML,
+      }));
+
+      setPendingImageFile(null);
+      setImageAltText("");
+      setImageInsertIndex(null);
+    } catch (error) {
+      console.error("Content image upload error:", error);
+      alert(error?.message || "Image upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleCancelContentImage = () => {
+    if (uploading) return;
+
+    setPendingImageFile(null);
+    setImageAltText("");
+    setImageInsertIndex(null);
+  };
 
   /* =========================================================
      QUILL MODULES
@@ -805,6 +878,87 @@ export default function AddBlogPage() {
 
         </div>
       </div>
+
+      {pendingImageFile && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="content-image-alt-title"
+            className="w-full max-w-lg rounded-3xl border border-white/10 bg-[#111827] p-6 shadow-2xl"
+          >
+            <h3
+              id="content-image-alt-title"
+              className="text-xl font-bold text-white"
+            >
+              Add Image Alt Text
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              Describe what this image shows. The image will upload only
+              after you click the button below.
+            </p>
+
+            <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3">
+              <p className="break-all text-sm font-medium text-white">
+                {pendingImageFile.name}
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                {(pendingImageFile.size / 1024).toFixed(1)} KB
+              </p>
+            </div>
+
+            <label
+              htmlFor="content-image-alt"
+              className="mb-2 mt-5 block text-sm font-medium text-zinc-300"
+            >
+              Image Alt Text *
+            </label>
+
+            <input
+              id="content-image-alt"
+              type="text"
+              value={imageAltText}
+              onChange={(e) => setImageAltText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && imageAltText.trim() && !uploading) {
+                  e.preventDefault();
+                  void handleInsertContentImage();
+                }
+              }}
+              placeholder="e.g. Mechanic inspecting a car battery in Melbourne"
+              maxLength={250}
+              autoFocus
+              disabled={uploading}
+              className="w-full rounded-xl border border-white/10 bg-[#0b0b0b] px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-blue-500 disabled:opacity-60"
+            />
+
+            <p className="mt-2 text-xs text-zinc-500">
+              Write a natural description of the image, not a list of keywords.
+            </p>
+
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                disabled={uploading}
+                onClick={handleCancelContentImage}
+                className="rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={uploading || !imageAltText.trim()}
+                onClick={handleInsertContentImage}
+                className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {uploading ? "Uploading..." : "Upload & Insert Image"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
