@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Mail, Phone } from "lucide-react";
 
 import Nav from "@/components/Nav";
 import BookingForm from "@/components/booking/BookingForm";
@@ -224,23 +225,42 @@ export default function BookServicePage() {
                   <div>✓ No unnecessary upselling</div>
                 </div>
 
-                <div className="mt-8 rounded-3xl border border-blue-500/20 bg-blue-500/10 p-5">
-                  <p className="text-sm text-slate-400">
-                    Need urgent assistance?
-                  </p>
+                
+<div className="mt-8 rounded-3xl border border-blue-500/20 bg-blue-500/10 p-5">
+  <p className="text-sm font-medium text-slate-400">
+    Need help with your booking?
+  </p>
 
-                  <p className="mt-2 text-2xl font-bold text-white">
-                    Call Now
-                  </p>
+  <p className="mt-2 text-2xl font-bold text-white">
+    We&apos;re Here to Help
+  </p>
 
-                  <a
-                    href="tel:+61406396397"
-                    aria-label="Call Mechanic Near You"
-                    className="mt-3 inline-block text-lg font-medium text-blue-400 transition hover:text-blue-300"
-                  >
-                    +61 406 396 397
-                  </a>
-                </div>
+  <div className="mt-4 flex flex-col gap-4">
+    <a
+      href="tel:+61406396397"
+      aria-label="Call Mechanic Near You on +61 406 396 397"
+      className="flex items-center gap-3 text-lg font-semibold text-blue-400 transition hover:text-blue-300"
+    >
+      <Phone size={19} />
+      +61 406 396 397
+    </a>
+
+    <a
+      href="mailto:booking@mechanicnearyou.com.au"
+      aria-label="Email Mechanic Near You booking team"
+      className="flex items-center gap-3 break-all text-sm font-medium text-blue-400 transition hover:text-blue-300"
+    >
+     
+      <Mail size={19} className="shrink-0" />
+      booking@mechanicnearyou.com.au
+    </a>
+  </div>
+
+  <p className="mt-4 text-xs leading-5 text-slate-400">
+    Contact us for booking enquiries, appointment updates or assistance.
+  </p>
+</div>
+
               </div>
             </aside>
           </div>

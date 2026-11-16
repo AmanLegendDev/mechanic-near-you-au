@@ -162,6 +162,32 @@ export default function Footer() {
                 <span>hello@mechanicnearyou.com.au</span>
               </a>
 
+                 <a
+  href="mailto:booking@mechanicnearyou.com.au"
+  aria-label="Email Mechanic Near You"
+  className="flex items-start gap-3 break-all text-zinc-400 transition-colors hover:text-blue-400"
+>
+                <Mail
+                  size={18}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0"
+                />
+                <span>booking@mechanicnearyou.com.au</span>
+              </a>
+
+                 <a
+  href="mailto:support@mechanicnearyou.com.au"
+  aria-label="Email Mechanic Near You"
+  className="flex items-start gap-3 break-all text-zinc-400 transition-colors hover:text-blue-400"
+>
+                <Mail
+                  size={18}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0"
+                />
+                <span>support@mechanicnearyou.com.au</span>
+              </a>
+
               {/* Social Media */}
               <div className="mt-8">
                 <p className="mb-4 text-sm font-medium text-zinc-400">
