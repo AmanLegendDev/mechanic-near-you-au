@@ -33,7 +33,7 @@ export default function LocationSchema({
 
     telephone: "+61406396397",
 
-    email: "infomechanicnearyou@gmail.com",
+    email: "hello@mechanicnearyou.com.au",
 
     priceRange: "$$",
 

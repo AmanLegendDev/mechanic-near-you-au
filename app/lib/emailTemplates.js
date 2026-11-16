@@ -284,8 +284,9 @@ our team is always here to help.
 
 <p style="margin-top:8px;font-size:13px;color:#9ca3af;text-align:center;">
 Need assistance? Contact us at
-<a href="mailto:infomechanicnearyou@gmail.com" style="color:#2563eb;text-decoration:none;">
-infomechanicnearyou@gmail.com
+<a href="mailto:support@mechanicnearyou.com.au"
+   style="color:#2563eb;text-decoration:none;">
+  support@mechanicnearyou.com.au
 </a>
 </p>
 
@@ -399,8 +400,9 @@ our support team will be happy to help you arrange another appointment.
 
 <p style="margin-top:8px;font-size:13px;color:#9ca3af;text-align:center;">
 Need assistance? Contact us at
-<a href="mailto:infomechanicnearyou@gmail.com" style="color:#2563eb;text-decoration:none;">
-infomechanicnearyou@gmail.com
+<a href="mailto:support@mechanicnearyou.com.au"
+   style="color:#2563eb;text-decoration:none;">
+  support@mechanicnearyou.com.au
 </a>
 </p>
 
@@ -550,16 +552,9 @@ text-align:center;
 
 Need assistance?
 
-<a
-href="mailto:infomechanicnearyou@gmail.com"
-style="
-color:#2563eb;
-text-decoration:none;
-"
->
-
-infomechanicnearyou@gmail.com
-
+<a href="mailto:support@mechanicnearyou.com.au"
+   style="color:#2563eb;text-decoration:none;">
+  support@mechanicnearyou.com.au
 </a>
 
 </p>

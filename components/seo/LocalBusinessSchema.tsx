@@ -20,7 +20,7 @@ export default function LocalBusinessSchema() {
 
     telephone: "+61406396397",
 
-    email: "infomechanicnearyou@gmail.com",
+    email: "hello@mechanicnearyou.com.au",
 
     priceRange: "$$",
 

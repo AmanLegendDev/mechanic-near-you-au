@@ -7,7 +7,7 @@ const content = `# Mechanic Near You
 ## Company Info
 - Business name: Mechanic Near You
 - Phone: +61 406 396 397
-- Email: infomechanicnearyou@gmail.com
+- Email: hello@mechanicnearyou.com.au
 - Address: 19 Wollahra Rise, Wyndham Vale VIC 3024, Australia
 - Hours: 7:00 AM – 9:00 PM, 7 days
 - Google rating: 4.7/5 (35 reviews)

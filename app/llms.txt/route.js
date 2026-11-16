@@ -13,7 +13,7 @@ const content = `# Mechanic Near You
 - Business name: Mechanic Near You (Google Maps listing name: "Mechanic near you auto services")
 - Business type: mobile mechanic / mobile car servicing and repairs. All work is done at the customer's location.
 - Phone: 0406 396 397 (international: +61 406 396 397). This is the only number for bookings and breakdowns.
-- Email: infomechanicnearyou@gmail.com
+- Primary Email: hello@mechanicnearyou.com.au
 - Base address: 19 Wollahra Rise, Wyndham Vale VIC 3024, Australia (mobile service base, not a customer workshop)
 - Hours: 7:00 AM to 9:00 PM, 7 days a week. The business does not advertise 24-hour service.
 - Online booking: https://www.mechanicnearyou.com.au/book-service

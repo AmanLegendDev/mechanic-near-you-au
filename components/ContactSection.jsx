@@ -186,7 +186,7 @@ export default function ContactSection() {
 
           {/* Email */}
           <a
-            href="mailto:infomechanicnearyou@gmail.com"
+            href="mailto:support@mechanicnearyou.com.au"
             aria-label="Email Mechanic Near You"
             className="
               group
@@ -250,7 +250,7 @@ export default function ContactSection() {
                 text-blue-400
               "
             >
-              infomechanicnearyou@gmail.com
+              support@mechanicnearyou.com.au
 
               <ArrowRight
                 size={18}

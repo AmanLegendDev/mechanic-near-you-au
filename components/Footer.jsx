@@ -149,17 +149,17 @@ export default function Footer() {
                 <span>+61 406 396 397</span>
               </a>
 
-              <a
-                href="mailto:infomechanicnearyou@gmail.com"
-                aria-label="Email Mechanic Near You"
-                className="flex items-start gap-3 break-all text-zinc-400 transition-colors hover:text-blue-400"
-              >
+             <a
+  href="mailto:hello@mechanicnearyou.com.au"
+  aria-label="Email Mechanic Near You"
+  className="flex items-start gap-3 break-all text-zinc-400 transition-colors hover:text-blue-400"
+>
                 <Mail
                   size={18}
                   aria-hidden="true"
                   className="mt-1 shrink-0"
                 />
-                <span>infomechanicnearyou@gmail.com</span>
+                <span>hello@mechanicnearyou.com.au</span>
               </a>
 
               {/* Social Media */}
