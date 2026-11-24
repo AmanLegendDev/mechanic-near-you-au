@@ -11,7 +11,7 @@ export const metadata = {
 
   alternates: {
     canonical:
-      "https://mechanicnearyou.com.au/review-booking",
+      "https://www.mechanicnearyou.com.au/review-booking",
   },
 
   robots: {
@@ -26,22 +26,22 @@ export default function Page() {
       <WebPageSchema
         title="Review Booking | Mechanic Near You"
         description="Review your booking details before submitting your booking request."
-        url="https://mechanicnearyou.com.au/review-booking"
+        url="https://www.mechanicnearyou.com.au/review-booking"
       />
 
       <BreadcrumbSchema
         items={[
           {
             name: "Home",
-            url: "https://mechanicnearyou.com.au",
+            url: "https://www.mechanicnearyou.com.au",
           },
           {
             name: "Book Service",
-            url: "https://mechanicnearyou.com.au/book-service",
+            url: "https://www.mechanicnearyou.com.au/book-service",
           },
           {
             name: "Review Booking",
-            url: "https://mechanicnearyou.com.au/review-booking",
+            url: "https://www.mechanicnearyou.com.au/review-booking",
           },
         ]}
       />

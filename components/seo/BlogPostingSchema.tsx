@@ -15,7 +15,7 @@ export default function BlogPostingSchema({
   publishedAt,
   updatedAt,
 }: BlogPostingSchemaProps) {
-  const url = `https://mechanicnearyou.com.au/blogs/${slug}`;
+  const url = `https://www.mechanicnearyou.com.au/blogs/${slug}`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -44,12 +44,12 @@ export default function BlogPostingSchema({
 
     author: {
       "@type": "Organization",
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
 
     publisher: {
       "@type": "Organization",
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
   };
 

@@ -55,7 +55,7 @@ description:
   area.description,
 
     alternates: {
-      canonical: `https://mechanicnearyou.com.au/locations/${area.slug}`,
+      canonical: `https://www.mechanicnearyou.com.au/locations/${area.slug}`,
     },
 
     openGraph: {
@@ -67,11 +67,11 @@ description:
   area.seo?.metaDescription ??
   area.description,
 
-      url: `https://mechanicnearyou.com.au/locations/${area.slug}`,
+      url: `https://www.mechanicnearyou.com.au/locations/${area.slug}`,
 
       images: [
         {
-          url: "https://mechanicnearyou.com.au/og-image.jpg",
+          url: "https://www.mechanicnearyou.com.au/og-image.jpg",
           width: 1200,
           height: 630,
           alt: area.title,
@@ -91,7 +91,7 @@ description:
   area.description,
 
       images: [
-        "https://mechanicnearyou.com.au/og-image.jpg",
+        "https://www.mechanicnearyou.com.au/og-image.jpg",
       ],
     },
   };
@@ -110,7 +110,7 @@ export default async function LocationPage({
     notFound();
   }
 
-  const pageUrl = `https://mechanicnearyou.com.au/locations/${area.slug}`;
+  const pageUrl = `https://www.mechanicnearyou.com.au/locations/${area.slug}`;
 
   const faqItems = area.faq ?? [];
 
@@ -150,11 +150,11 @@ const services = await Service.find({
   items={[
     {
       name: "Home",
-      url: "https://mechanicnearyou.com.au",
+      url: "https://www.mechanicnearyou.com.au",
     },
     {
       name: "Locations",
-      url: "https://mechanicnearyou.com.au/locations",
+      url: "https://www.mechanicnearyou.com.au/locations",
     },
     {
       name: area.name,

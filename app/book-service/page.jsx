@@ -16,7 +16,7 @@ export const metadata = {
     "Book a trusted mobile mechanic across Melbourne and the Wyndham region. Schedule car servicing, diagnostics, brake repairs, battery replacement and roadside assistance at your location.",
 
   alternates: {
-    canonical: "https://mechanicnearyou.com.au/book-service",
+    canonical: "https://www.mechanicnearyou.com.au/book-service",
   },
 
   robots: {
@@ -26,7 +26,7 @@ export const metadata = {
 
   openGraph: {
     type: "website",
-    url: "https://mechanicnearyou.com.au/book-service",
+    url: "https://www.mechanicnearyou.com.au/book-service",
     title: "Book Mobile Mechanic Melbourne | Mechanic Near You",
 
     description:
@@ -75,17 +75,17 @@ const webPageSchema = {
   title: "Book Mobile Mechanic Melbourne | Mechanic Near You",
   description:
     "Book a trusted mobile mechanic online across Melbourne and the Wyndham region.",
-  url: "https://mechanicnearyou.com.au/book-service",
+  url: "https://www.mechanicnearyou.com.au/book-service",
 };
 
 const breadcrumbItems = [
   {
     name: "Home",
-    url: "https://mechanicnearyou.com.au",
+    url: "https://www.mechanicnearyou.com.au",
   },
   {
     name: "Book Service",
-    url: "https://mechanicnearyou.com.au/book-service",
+    url: "https://www.mechanicnearyou.com.au/book-service",
   },
 ];
 

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
 
   alternates: {
-    canonical: "https://mechanicnearyou.com.au",
+    canonical: "https://www.mechanicnearyou.com.au/",
   },
 
   openGraph: {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 
     description: HOME_DESCRIPTION,
 
-    url: "https://mechanicnearyou.com.au",
+    url: "https://www.mechanicnearyou.com.au/",
 
     images: [
       {
@@ -182,7 +182,7 @@ export default async function Home() {
       <WebPageSchema
         title={HOME_TITLE}
         description={HOME_DESCRIPTION}
-        url="https://mechanicnearyou.com.au"
+        url="https://www.mechanicnearyou.com.au/"
       />
 
       <FAQSchema faqs={HOME_FAQS} />

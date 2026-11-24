@@ -7,7 +7,7 @@ interface BreadcrumbSchemaProps {
   items: BreadcrumbItem[];
 }
 
-const SITE_URL = "https://mechanicnearyou.com.au";
+const SITE_URL = "https://www.mechanicnearyou.com.au/";
 
 export default function BreadcrumbSchema({
   items,

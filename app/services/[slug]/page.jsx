@@ -50,13 +50,13 @@ export async function generateMetadata({ params }) {
     description,
 
     alternates: {
-      canonical: `https://mechanicnearyou.com.au/services/${service.slug}`,
+      canonical: `https://www.mechanicnearyou.com.au/services/${service.slug}`,
     },
 
     openGraph: {
       title: `${service.title} Melbourne | Mechanic Near You`,
       description,
-      url: `https://mechanicnearyou.com.au/services/${service.slug}`,
+      url: `https://www.mechanicnearyou.com.au/services/${service.slug}`,
       images: service.featuredImage
         ? [
             {
@@ -129,7 +129,7 @@ export default async function ServiceDetailsPage({
   <WebPageSchema
     title={`${service.title} Melbourne`}
     description={service.shortDescription}
-    url={`https://mechanicnearyou.com.au/services/${service.slug}`}
+    url={`https://www.mechanicnearyou.com.au/services/${service.slug}`}
   />
 
   <ServiceSchema
@@ -143,15 +143,15 @@ export default async function ServiceDetailsPage({
     items={[
       {
         name: "Home",
-        url: "https://mechanicnearyou.com.au",
+        url: "https://www.mechanicnearyou.com.au",
       },
       {
         name: "Services",
-        url: "https://mechanicnearyou.com.au/services",
+        url: "https://www.mechanicnearyou.com.au/services",
       },
       {
         name: service.title,
-        url: `https://mechanicnearyou.com.au/services/${service.slug}`,
+        url: `https://www.mechanicnearyou.com.au/services/${service.slug}`,
       },
     ]}
   />

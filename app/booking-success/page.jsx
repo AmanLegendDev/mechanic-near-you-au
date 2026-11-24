@@ -10,7 +10,7 @@ export const metadata = {
 
   alternates: {
     canonical:
-      "https://mechanicnearyou.com.au/booking-success",
+      "https://www.mechanicnearyou.com.au/booking-success",
   },
 
   robots: {
@@ -25,7 +25,7 @@ export default function Page() {
       <WebPageSchema
         title="Booking Submitted | Mechanic Near You"
         description="Your booking request has been successfully submitted."
-        url="https://mechanicnearyou.com.au/booking-success"
+        url="https://www.mechanicnearyou.com.au/booking-success"
       />
 
       <BookingSuccessPage />

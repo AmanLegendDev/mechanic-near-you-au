@@ -26,20 +26,20 @@ export default function WebPageSchema({
     inLanguage: "en-AU",
 
     isPartOf: {
-      "@id": "https://mechanicnearyou.com.au/#website",
+      "@id": "https://www.mechanicnearyou.com.au/#website",
     },
 
     about: {
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
 
     publisher: {
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
 
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: "https://mechanicnearyou.com.au/og-image.jpg",
+      url: "https://www.mechanicnearyou.com.au/og-image.jpg",
     },
   };
 

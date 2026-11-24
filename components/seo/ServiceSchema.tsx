@@ -15,7 +15,7 @@ export default function ServiceSchema({
   image,
   slug,
 }: ServiceSchemaProps) {
-  const url = `https://mechanicnearyou.com.au/services/${slug}`;
+  const url = `https://www.mechanicnearyou.com.au/services/${slug}`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@ export default function ServiceSchema({
     image,
 
     provider: {
-      "@id": "https://mechanicnearyou.com.au/#organization",
+      "@id": "https://www.mechanicnearyou.com.au/#organization",
     },
 
     areaServed: serviceAreas.map((area) => ({

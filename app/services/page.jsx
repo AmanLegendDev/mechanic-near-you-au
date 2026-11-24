@@ -14,7 +14,7 @@ import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://mechanicnearyou.com.au";
+const SITE_URL = "https://www.mechanicnearyou.com.au/";
 const PAGE_URL = `${SITE_URL}/services`;
 const PHONE = "0406 396 397";
 const PHONE_LINK = "tel:+61406396397";

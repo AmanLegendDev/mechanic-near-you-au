@@ -18,7 +18,7 @@ export default function LocationFAQSchema({
     "@context": "https://schema.org",
     "@type": "FAQPage",
 
-    "@id": `https://mechanicnearyou.com.au/locations/${location}#faq`,
+    "@id": `https://www.mechanicnearyou.com.au/locations/${location}#faq`,
 
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",

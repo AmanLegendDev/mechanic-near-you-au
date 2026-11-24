@@ -13,7 +13,7 @@ export default function LocationSchema({
   latitude,
   longitude,
 }: LocationSchemaProps) {
-  const url = `https://mechanicnearyou.com.au/locations/${slug}`;
+  const url = `https://www.mechanicnearyou.com.au/locations/${slug}`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -25,9 +25,9 @@ export default function LocationSchema({
 
     url,
 
-    image: "https://mechanicnearyou.com.au/logo.png",
+    image: "https://www.mechanicnearyou.com.au/logo.png",
 
-    logo: "https://mechanicnearyou.com.au/logo.png",
+    logo: "https://www.mechanicnearyou.com.au/logo.png",
 
     description,
 

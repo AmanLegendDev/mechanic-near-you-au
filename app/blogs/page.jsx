@@ -88,7 +88,7 @@ export async function generateMetadata() {
       "Expert car maintenance tips, servicing guides and repair advice from Melbourne's mobile mechanics. Learn what to check before you book.",
 
     alternates: {
-      canonical: "https://mechanicnearyou.com.au/blogs",
+      canonical: "https://www.mechanicnearyou.com.au/",
     },
 
     robots: {
@@ -98,7 +98,7 @@ export async function generateMetadata() {
 
     openGraph: {
       type: "website",
-      url: "https://mechanicnearyou.com.au/blogs",
+      url: "https://www.mechanicnearyou.com.au/blogs",
 
       title: "Automotive Blog Melbourne | Mechanic Near You",
 
@@ -136,18 +136,18 @@ export default async function Page() {
       <WebPageSchema
         title="Automotive Blog Melbourne | Mechanic Near You"
         description="Expert automotive guides, maintenance tips and repair advice."
-        url="https://mechanicnearyou.com.au/blogs"
+        url="https://www.mechanicnearyou.com.au/blogs"
       />
 
       <BreadcrumbSchema
         items={[
           {
             name: "Home",
-            url: "https://mechanicnearyou.com.au",
+            url: "https://www.mechanicnearyou.com.au",
           },
           {
             name: "Blogs",
-            url: "https://mechanicnearyou.com.au/blogs",
+            url: "https://www.mechanicnearyou.com.au/blogs",
           },
         ]}
       />

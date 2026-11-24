@@ -67,13 +67,13 @@ export async function generateMetadata({ params }) {
     description: blog.shortDescription,
 
     alternates: {
-      canonical: `https://mechanicnearyou.com.au/blogs/${blog.slug}`,
+      canonical: `https://www.mechanicnearyou.com.au/blogs/${blog.slug}`,
     },
 
     openGraph: {
       title: pageTitle,
       description: blog.shortDescription,
-      url: `https://mechanicnearyou.com.au/blogs/${blog.slug}`,
+      url: `https://www.mechanicnearyou.com.au/blogs/${blog.slug}`,
 
       type: "article",
 
@@ -188,7 +188,7 @@ const faqs =
       <WebPageSchema
         title={blog.title}
         description={blog.shortDescription}
-        url={`https://mechanicnearyou.com.au/blogs/${blog.slug}`}
+        url={`https://www.mechanicnearyou.com.au/blogs/${blog.slug}`}
       />
 
       <BlogPostingSchema
@@ -206,15 +206,15 @@ const faqs =
         items={[
           {
             name: "Home",
-            url: "https://mechanicnearyou.com.au",
+            url: "https://www.mechanicnearyou.com.au/",
           },
           {
             name: "Blogs",
-            url: "https://mechanicnearyou.com.au/blogs",
+            url: "https://www.mechanicnearyou.com.au/blogs",
           },
           {
             name: blog.title,
-            url: `https://mechanicnearyou.com.au/blogs/${blog.slug}`,
+            url: `https://www.mechanicnearyou.com.au/blogs/${blog.slug}`,
           },
         ]}
       />

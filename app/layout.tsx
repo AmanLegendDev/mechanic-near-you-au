@@ -9,6 +9,7 @@ import { spaceGrotesk, manrope, ebGaramond } from "./fonts";
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
+import CallTracking from "@/components/CallTracking";
 
 const siteUrl = "https://www.mechanicnearyou.com.au";
 
@@ -141,7 +142,7 @@ export default function RootLayout({
         <OrganizationSchema />
         <LocalBusinessSchema />
         <WebsiteSchema />
-
+        <CallTracking />
         {children}
 
         <FloatingCallButton />

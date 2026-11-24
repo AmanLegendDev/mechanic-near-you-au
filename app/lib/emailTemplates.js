@@ -261,7 +261,7 @@ our team is always here to help.
 
 <div style="text-align:center;margin:35px 0;">
   <a
-    href="https://mechanicnearyou.com.au/book-service"
+    href="https://www.mechanicnearyou.com.au/book-service"
     style="
       display:inline-block;
       background:#16a34a;
@@ -378,7 +378,7 @@ our support team will be happy to help you arrange another appointment.
 
 <div style="text-align:center;margin:35px 0;">
   <a
-    href="https://mechanicnearyou.com.au/book-service"
+    href="https://www.mechanicnearyou.com.au/book-service"
     style="
       display:inline-block;
       background:#dc2626;
@@ -509,7 +509,7 @@ If you need to make any changes, simply reply to this email or contact our suppo
 <div style="text-align:center;margin:35px 0;">
 
 <a
-href="https://mechanicnearyou.com.au"
+href="https://www.mechanicnearyou.com.au"
 style="
 display:inline-block;
 background:#2563eb;
