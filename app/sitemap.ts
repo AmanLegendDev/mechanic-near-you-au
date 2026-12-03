@@ -5,7 +5,14 @@ import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 import Blog from "@/models/Blog";
 
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+
 const siteUrl = "https://www.mechanicnearyou.com.au";
+
+
 
 // Old service slugs that now redirect to the new Melbourne URLs.
 // Do not include redirecting URLs in the sitemap.
