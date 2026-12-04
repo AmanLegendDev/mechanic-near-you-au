@@ -1,6 +1,7 @@
 
 /** @type {import('next').NextConfig} */
 
+// Legacy service URLs -> New Melbourne service URLs
 const serviceSlugs = [
   "engine-battery-replacement",
   "tyre-puncture-repair",
@@ -45,34 +46,35 @@ const nextConfig = {
 
   async redirects() {
     return [
-      // Old service URLs -> New Melbourne service URLs
+      // Legacy service URLs -> New Melbourne service URLs
       ...serviceSlugs.map((slug) => ({
         source: `/services/${slug}`,
         destination: `/services/${slug}-melbourne`,
         permanent: true,
       })),
 
-      // Old oil change URL
+      // Old Logbook Service URL
+      {
+        source: "/services/logbook-service",
+        destination: "/services/mobile-logbook-service-melbourne",
+        permanent: true,
+      },
+
+      // Old Major Service URL
+      {
+        source: "/services/major-service",
+        destination: "/services/mobile-logbook-service-melbourne",
+        permanent: true,
+      },
+
+      // Old Oil Change URL
       {
         source: "/services/oil-change",
         destination: "/services/oil-change-service-melbourne",
         permanent: true,
       },
 
-      // Wrong Fuel Rescue page is currently missing.
-      // Temporary redirects until the actual page is restored.
-      {
-        source: "/services/wrong-fuel-rescue",
-        destination: "/services",
-        permanent: false,
-      },
-      {
-        source: "/services/wrong-fuel-rescue-melbourne",
-        destination: "/services",
-        permanent: false,
-      },
-
-      // Old contact URL
+      // Old Contact URL
       {
         source: "/contact",
         destination: "/book-service",
