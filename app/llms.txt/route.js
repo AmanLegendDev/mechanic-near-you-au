@@ -69,6 +69,15 @@ const content = `# Mechanic Near You
 - [Mirror Replacement](https://www.mechanicnearyou.com.au/services/mirror-replacement): From $149, about 1 hour. Side mirror replacement.
 - [Bumper Repair](https://www.mechanicnearyou.com.au/services/bumper-repair): From $149, about 2 hours. Repair of minor bumper damage.
 - [Body Trim Repair](https://www.mechanicnearyou.com.au/services/body-trim-repair): From $179, about 1 hour. Exterior trim repair.
+- [Engine Mount Replacement](https://www.mechanicnearyou.com.au/services/engine-mount-replacement-melbourne): From $199 plus parts, about 2 hours.
+- [Control Arm Replacement](https://www.mechanicnearyou.com.au/services/control-arm-replacement-melbourne): From $179 per arm plus parts, about 2 hours.
+- [Shock Absorber Replacement](https://www.mechanicnearyou.com.au/services/shock-absorber-replacement-melbourne): From $199 per pair plus parts, about 2 hours.
+- [Rocker Cover Gasket Replacement](https://www.mechanicnearyou.com.au/services/rocker-cover-gasket-replacement-melbourne): From $149 plus parts, about 2 hours.
+- [Spark Plug Replacement](https://www.mechanicnearyou.com.au/services/spark-plug-replacement-melbourne): From $119 plus plugs, about 1 hour.
+- [Ignition Coil Replacement](https://www.mechanicnearyou.com.au/services/ignition-coil-replacement-melbourne): From $99 plus parts, about 1 hour.
+- [Glow Plug Replacement](https://www.mechanicnearyou.com.au/services/glow-plug-replacement-melbourne): From $149 plus parts, about 2 hours. Diesel cars, utes and vans.
+- [Thermostat Replacement](https://www.mechanicnearyou.com.au/services/thermostat-replacement-melbourne): From $149 plus parts, about 2 hours.
+- [Brake Inspection](https://www.mechanicnearyou.com.au/services/brake-inspection-melbourne): From $69, 30 to 45 minutes.
 
 ## Pre-purchase car inspections
 
@@ -83,6 +92,9 @@ const content = `# Mechanic Near You
 - [Tarneit VIC 3029](https://www.mechanicnearyou.com.au/locations/tarneit): Mobile mechanic in Tarneit.
 - [Point Cook VIC 3030](https://www.mechanicnearyou.com.au/locations/point-cook): Mobile mechanic in Point Cook.
 - [Williams Landing VIC 3027](https://www.mechanicnearyou.com.au/locations/williams-landing): Mobile mechanic in Williams Landing.
+- [Truganina VIC 3029](https://www.mechanicnearyou.com.au/locations/truganina): Mobile mechanic in Truganina.
+- [Laverton VIC 3028](https://www.mechanicnearyou.com.au/locations/laverton): Mobile mechanic in Laverton.
+- [Rockbank VIC 3335](https://www.mechanicnearyou.com.au/locations/rockbank): Mobile mechanic in Rockbank, Aintree, Fraser Rise and Bonnie Brook.
 - [Eynesbury VIC 3338](https://www.mechanicnearyou.com.au/locations/eynesbury): Mobile mechanic in Eynesbury.
 - [Melton VIC 3337](https://www.mechanicnearyou.com.au/locations/melton): Mobile mechanic in Melton.
 - [Caroline Springs VIC 3023](https://www.mechanicnearyou.com.au/locations/caroline-springs): Mobile mechanic in Caroline Springs.

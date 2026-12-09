@@ -3703,5 +3703,365 @@ export const serviceAreas: ServiceArea[] = [
     phone: "0406 396 397"
   }
 },
+{
+  slug: "truganina",
+  value: "TRUGANINA",
+
+  name: "Truganina",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Truganina | Car Service at Home 7 Days",
+    metaDescription:
+      "Mobile mechanic in Truganina who comes to your home or work. Car service from $149, logbook from $179, batteries from $110. 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Truganina Who Comes to You",
+    description:
+      "Need a mechanic in Truganina but can't lose a day without the car? We come to you. Mechanic Near You is a mobile mechanic from nearby Wyndham Vale. We do car services, logbook services, batteries, brakes and warning light checks in your driveway or work car park, 7 days a week from 7am to 9pm. Car services start from $149 and logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Truganina is full of young families and busy workers. Lots of homes are new, lots of people work long shifts in the big warehouses around Dohertys Road and Boundary Road, and nearly everyone needs the car every single day.",
+    "So when the car needs a service, or won't start on a cold morning, it can feel like your whole week falls apart. That's why we bring the workshop to your street instead. You keep your day. We fix the car."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Truganina Drivers Choose a Mechanic Who Comes to Them",
+    paragraphs: [
+      "There is no train station in Truganina, so most families can't just drop the car off and catch a train to work. A mobile mechanic saves you that trip.",
+      "Shift workers can book us for early mornings, evenings or weekends. We work 7 days, from 7am to 9pm.",
+      "You talk to the mechanic who does the job. We tell you what's wrong in plain words, show you worn parts, and give you the price before we start.",
+      "We're honest about what we can't do. Wheel alignments, tyre fitting and clutches need a workshop, and we'll tell you straight away if your car needs one."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Truganina: Our Starting Prices",
+    intro: "These are the jobs Truganina drivers book most. The final price depends on your car and parts, and we always confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes" }
+    ],
+    footer: "Not sure what your car needs? Tell us what you hear, see or smell, and we'll point you to the right job."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Truganina",
+    intro: "New estates, long shifts and lots of stop-start driving give us a familiar list:",
+    items: [
+      "Flat batteries after night shifts, when the car sat in the cold all day or night",
+      "Tyre punctures from screws and building rubbish on new estate roads",
+      "Brake wear from stop-start trips on Leakes Road, Dohertys Road and Boundary Road",
+      "First logbook services on cars bought new, where owners think they must go back to the dealer (you don't)",
+      "Warning lights that need a proper scan instead of a guess",
+      "Utes and vans used for work that are overdue for a service"
+    ],
+    footer: "A small fix now is always cheaper than a tow truck later."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Truganina",
+    intro: "Our van carries scan tools and common parts, so most jobs are done in one visit:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, brake pads, rotors and calipers",
+      "Tyre puncture repair",
+      "Diagnostic scans for warning lights",
+      "Spark plug and ignition coil replacement",
+      "Pre-purchase inspections"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Truganina",
+    intro: "We work across all of Truganina, from the newer estates near Leakes Road to the streets near Williams Landing. We also cover:",
+    areas: ["Tarneit", "Williams Landing", "Laverton", "Hoppers Crossing", "Deer Park", "Point Cook"],
+    footer: "If your estate is brand new and your street isn't on the map yet, send us the address and we'll confirm it."
+  },
+
+  internalLinks: [
+    { label: "General car service at your home", href: "/services/general-service-melbourne", type: "service" },
+    { label: "Logbook service that keeps your warranty", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Car battery replacement", href: "/services/engine-battery-replacement-melbourne", type: "service" },
+    { label: "Mobile mechanic in Tarneit", href: "/locations/tarneit", type: "location" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Is there a mobile mechanic near me in Truganina?",
+      answer: "Yes. We're based in nearby Wyndham Vale and work at homes and workplaces across Truganina, 7 days a week from 7am to 9pm."
+    },
+    {
+      question: "How much does a car service cost in Truganina?",
+      answer: "A general car service starts from $149 and a logbook service from $179. The final price depends on your car, and we confirm it before we start."
+    },
+    {
+      question: "Can you service my car at work in Truganina?",
+      answer: "Yes, if your workplace is happy for us to use the car park and there's a flat, safe spot. Many shift workers book us while they're on the job."
+    },
+    {
+      question: "My car won't start. Can you come today?",
+      answer: "Often, yes. Call us and tell us what happens when you turn the key. A jump start starts from $70, and we test the battery so you know if it needs replacing."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Truganina Mechanic Who Comes to You",
+    description: "Tell us your car, your street and what's going on. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
+{
+  slug: "laverton",
+  value: "LAVERTON",
+
+  name: "Laverton",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Laverton | Car Service at Your Door",
+    metaDescription:
+      "Mobile mechanic in Laverton who comes to your home or work. Car service from $149, logbook from $179, brakes and batteries. 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Laverton, at Your Home or Work",
+    description:
+      "Car playing up in Laverton? You don't need to find a workshop and wait around. Mechanic Near You comes to your home, your work or the station car park. We do car services, logbook services, batteries, brakes and warning light checks 7 days a week, from 7am to 9pm. Car services start from $149, logbook services from $179, and you always get the price first."
+  },
+
+  introduction: [
+    "Laverton has a bit of everything: older family homes, new units, busy workplaces in Laverton North and the RAAF Williams base, and quick access to the Princes Freeway and the Western Ring Road.",
+    "Many cars here are a few years old and work hard every day. When something goes wrong, you just want someone honest to look at it, tell you what it really needs, and fix it without a fuss. That's what we do, right where your car is parked."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Laverton Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "You don't lose half a day. We come to you, so you can keep working, look after the kids, or catch the train from Laverton Station.",
+      "You see what we see. We show you worn parts and explain them in plain words.",
+      "No surprise bill. We give you the price before we start, and we ask before doing anything extra.",
+      "We're honest about limits. Wheel alignments, tyre fitting and clutches need a workshop, and we'll tell you if that's what your car needs."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Laverton: Our Starting Prices",
+    intro: "These are some of our most common jobs in Laverton. We confirm the final price for your car before we start.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Oil change", priceFrom: "$119", usualTime: "About 1 hour" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Pre-purchase car inspection", priceFrom: "$199", usualTime: "About 2 hours" }
+    ],
+    footer: "Older car? A general service and brake check once a year keeps small problems small."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Laverton",
+    intro: "Freeway driving, work vans and cars with plenty of kilometres give us jobs like these:",
+    items: [
+      "Squealing or grinding brakes on cars that do lots of freeway and stop-start driving",
+      "Batteries that die after sitting in the station car park all day in winter",
+      "Oil leaks and burning oil smells on older engines",
+      "Misfires and rough idle from worn spark plugs or ignition coils",
+      "Work utes and vans from Laverton North that are overdue for a service",
+      "Used cars that need a check before you buy"
+    ],
+    footer: "If a warning light comes on, book a scan early. It's usually a cheaper fix the sooner it's found."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Laverton",
+    intro: "Most jobs are finished in one visit, in your driveway or car park:",
+    items: [
+      "General car service and logbook service",
+      "Oil change",
+      "Brake inspection, pads, rotors and calipers",
+      "Battery testing, replacement and jump starts",
+      "Spark plug and ignition coil replacement",
+      "Rocker cover gasket replacement for oil leaks",
+      "Pre-purchase inspections"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Laverton",
+    intro: "We work across Laverton and the streets around Laverton Station. We also cover:",
+    areas: ["Williams Landing", "Point Cook", "Altona", "Altona North", "Truganina", "Hoppers Crossing"],
+    footer: "Not sure if we cover your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "General car service at your home", href: "/services/general-service-melbourne", type: "service" },
+    { label: "Brake inspection", href: "/services/brake-inspection-melbourne", type: "service" },
+    { label: "Spark plug replacement", href: "/services/spark-plug-replacement-melbourne", type: "service" },
+    { label: "Mobile mechanic in Point Cook", href: "/locations/point-cook", type: "location" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Is there a mobile mechanic in Laverton?",
+      answer: "Yes. We come to homes and workplaces across Laverton, 7 days a week from 7am to 9pm."
+    },
+    {
+      question: "How much is a car service in Laverton?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price for your car before we start."
+    },
+    {
+      question: "Can you fix my car in the Laverton Station car park?",
+      answer: "For quick jobs like a jump start, battery or puncture repair, usually yes, if there's a safe spot to work. For a full service, home or work is better."
+    },
+    {
+      question: "Do you service work utes and vans in Laverton North?",
+      answer: "Yes. We service utes and vans at workplaces, as long as your employer is happy and there's a flat, safe spot."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Laverton Mobile Mechanic",
+    description: "Tell us about your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
+{
+  slug: "rockbank",
+  value: "ROCKBANK",
+
+  name: "Rockbank",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Rockbank | Aintree & Fraser Rise",
+    metaDescription:
+      "Mobile mechanic for Rockbank, Aintree, Fraser Rise and Bonnie Brook. Car service from $149, logbook from $179, batteries from $110. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Rockbank, Aintree and Fraser Rise",
+    description:
+      "Living in one of Rockbank's new estates and still looking for a mechanic? We come to you. Mechanic Near You services and repairs cars in your driveway across Rockbank, Aintree, Fraser Rise, Bonnie Brook and Thornhill Park, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you always know the price before we start."
+  },
+
+  introduction: [
+    "Rockbank and the new suburbs around it have grown very fast. New streets, new houses, new families, and often no local mechanic close by yet.",
+    "When your car needs a service, the last thing you want is a long drive to a workshop and a long wait. So we bring the mechanic to your front door. You stay home with the family, and your car gets looked after properly."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Families in Rockbank Use a Mobile Mechanic",
+    paragraphs: [
+      "There aren't many workshops close by yet, so a mobile mechanic saves you the drive.",
+      "We do the job in your driveway while you get on with your day.",
+      "You get the price first, and we ask before doing anything extra.",
+      "If your car needs something we can't do on site, like a wheel alignment or a clutch, we'll tell you honestly."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Rockbank: Our Starting Prices",
+    intro: "These are the jobs families in Rockbank and nearby estates book most. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes" },
+      { service: "Pre-purchase car inspection", priceFrom: "$199", usualTime: "About 2 hours" }
+    ],
+    footer: "Bought your car new? You can keep your warranty with a logbook service at home. You don't have to go back to the dealer."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Rockbank",
+    intro: "New estates and long drives on the Western Freeway mean we often see:",
+    items: [
+      "Tyre punctures from nails and screws on roads near building sites",
+      "First logbook services on cars bought new",
+      "Flat batteries on second cars that only do short trips",
+      "Brake wear and noise from freeway and stop-start driving",
+      "Diesel utes that are hard to start on cold mornings",
+      "Warning lights that need a proper scan"
+    ],
+    footer: "A quick check today can stop a breakdown on the freeway tomorrow."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Rockbank",
+    intro: "Our van carries the tools and common parts, so most jobs are finished in one visit:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Tyre puncture repair",
+      "Brake inspection, pads and rotors",
+      "Glow plug replacement for diesel utes",
+      "Diagnostic scans for warning lights",
+      "Pre-purchase inspections"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Rockbank",
+    intro: "We cover Rockbank and the new suburbs around it, including Aintree, Fraser Rise, Bonnie Brook, Thornhill Park and Deanside. We also cover:",
+    areas: ["Melton", "Caroline Springs", "Deer Park", "Eynesbury", "Truganina", "Tarneit"],
+    footer: "If your street is so new it isn't on the map yet, send us the address and we'll confirm it."
+  },
+
+  internalLinks: [
+    { label: "Logbook service at home", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Tyre puncture repair", href: "/services/tyre-puncture-repair-melbourne", type: "service" },
+    { label: "Glow plug replacement for diesels", href: "/services/glow-plug-replacement-melbourne", type: "service" },
+    { label: "Mobile mechanic in Melton", href: "/locations/melton", type: "location" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you cover Aintree, Fraser Rise and Bonnie Brook?",
+      answer: "Yes. We cover Rockbank and the new suburbs around it, including Aintree, Fraser Rise, Bonnie Brook, Thornhill Park and Deanside."
+    },
+    {
+      question: "How much does a car service cost in Rockbank?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price for your car before we start."
+    },
+    {
+      question: "Can I keep my new-car warranty with a mobile mechanic?",
+      answer: "Yes. As long as the service follows your car maker's schedule with the right parts and oil, your warranty stays safe. We follow the schedule and stamp your logbook."
+    },
+    {
+      question: "Do you work on weekends?",
+      answer: "Yes. We work 7 days a week, from 7am to 9pm, including public holidays."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Rockbank Mechanic Who Comes to You",
+    description: "Tell us your car and your street. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
 ];
 
