@@ -134,14 +134,19 @@ export default async function LocationPage({
     .limit(6)
     .lean();
 
-  const newestBlogs = await Blog.find({
-    status: "published",
-    _id: { $nin: areaBlogs.map((blog) => blog._id) },
-  })
-    .select("title slug featuredImage shortDescription createdAt")
-    .sort({ createdAt: -1 })
-    .limit(Math.max(0, 6 - areaBlogs.length))
-    .lean();
+  // Note: Mongo treats limit(0) as "no limit", so skip the query when
+  // the suburb already has 6 posts.
+  const newestBlogs =
+    areaBlogs.length >= 6
+      ? []
+      : await Blog.find({
+          status: "published",
+          _id: { $nin: areaBlogs.map((blog) => blog._id) },
+        })
+          .select("title slug featuredImage shortDescription createdAt")
+          .sort({ createdAt: -1 })
+          .limit(6 - areaBlogs.length)
+          .lean();
 
   const latestBlogs = [...areaBlogs, ...newestBlogs];
 
