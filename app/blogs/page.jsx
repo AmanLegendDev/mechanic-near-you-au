@@ -82,13 +82,13 @@ const getPublishedBlogs = unstable_cache(
 
 export async function generateMetadata() {
   return {
-    title: "A Car Maintenance Tips & Guides | Mechanic Near You",
+    title: "Car Maintenance Tips & Guides | Mechanic Near You",
 
     description:
       "Expert car maintenance tips, servicing guides and repair advice from Melbourne's mobile mechanics. Learn what to check before you book.",
 
     alternates: {
-      canonical: "https://www.mechanicnearyou.com.au/",
+      canonical: "https://www.mechanicnearyou.com.au/blogs",
     },
 
     robots: {

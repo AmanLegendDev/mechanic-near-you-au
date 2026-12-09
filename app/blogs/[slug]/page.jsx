@@ -4,6 +4,7 @@ import WebPageSchema from "@/components/seo/WebPageSchema";
 import BlogPostingSchema from "@/components/seo/BlogPostingSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import BlogFAQSchema from "@/components/seo/BlogFAQSchema";
+import { extractFaqsFromContent } from "@/app/lib/extractFaqs";
 
 import { connectDB } from "@/app/lib/db";
 import Blog from "@/models/Blog";
@@ -13,33 +14,38 @@ import BlogDetails from "./BlogDetails";
 
 function getPageTitle(title) {
   const suffix = " | Mechanic Near You";
-  const maxLength = 60;
-  const maxTitleLength = maxLength - suffix.length;
+  const maxLength = 65;
 
-  let cleanTitle = title.trim();
-
-  /*
-   * If the complete title is too long,
-   * remove the descriptive part after ":".
-   *
-   * Example:
-   * Car Service Price List Melbourne 2026: Costs by Car Type
-   *
-   * becomes:
-   * Car Service Price List Melbourne 2026
-   */
-  if (cleanTitle.length + suffix.length > maxLength) {
-    cleanTitle = cleanTitle.split(":")[0].trim();
-  }
+  const cleanTitle = title.trim();
 
   /*
-   * Final safety limit.
+   * 1. Full title + brand suffix when it fits.
+   * 2. Full title without the suffix when only that fits.
+   * 3. Otherwise the part before ":" (+ suffix if it fits).
+   * 4. Final safety limit, cut at a word boundary.
    */
-  if (cleanTitle.length > maxTitleLength) {
-    cleanTitle = cleanTitle.slice(0, maxTitleLength).trim();
+  if (cleanTitle.length + suffix.length <= maxLength) {
+    return `${cleanTitle}${suffix}`;
   }
 
-  return `${cleanTitle}${suffix}`;
+  if (cleanTitle.length <= maxLength) {
+    return cleanTitle;
+  }
+
+  const beforeColon = cleanTitle.split(":")[0].trim();
+
+  if (beforeColon.length + suffix.length <= maxLength) {
+    return `${beforeColon}${suffix}`;
+  }
+
+  if (beforeColon.length <= maxLength) {
+    return beforeColon;
+  }
+
+  const cut = beforeColon.slice(0, maxLength);
+  const lastSpace = cut.lastIndexOf(" ");
+
+  return (lastSpace > 30 ? cut.slice(0, lastSpace) : cut).trim();
 }
 
 
@@ -90,6 +96,13 @@ export async function generateMetadata({ params }) {
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
 
     twitter: {
@@ -180,7 +193,7 @@ const faqs =
               "Australian consumers can generally choose an independent repairer, provided servicing is carried out according to the manufacturer's requirements. The important point is that the required service standards and documentation should be followed.",
           },
         ]
-      : [];
+      : extractFaqsFromContent(blog.content);
 
 
   return (

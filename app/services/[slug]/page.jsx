@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
       : metaDescription;
 
   return {
-    title: `${service.title} | Mobile Mechanic Melbourne`,
+    title: `${service.title} | Mechanic Near You`,
     description,
 
     alternates: {
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }) {
     },
 
     openGraph: {
-      title: `${service.title} Melbourne | Mechanic Near You`,
+      title: `${service.title} | Mechanic Near You`,
       description,
       url: `https://www.mechanicnearyou.com.au/services/${service.slug}`,
       images: service.featuredImage
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
 
     twitter: {
       card: "summary_large_image",
-      title: `${service.title} Melbourne`,
+      title: service.title,
       description,
       ...(service.featuredImage
         ? { images: [service.featuredImage] }
