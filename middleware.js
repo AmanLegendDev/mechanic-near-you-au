@@ -1,5 +1,5 @@
-
 import { NextResponse } from "next/server";
+import { verifyAdminToken, isPublicApiRequest } from "@/app/lib/adminAuth";
 
 // Services that are permanently discontinued
 const gonePaths = new Set([
@@ -7,7 +7,7 @@ const gonePaths = new Set([
   "/services/wrong-fuel-rescue-melbourne",
 ]);
 
-export function middleware(req) {
+export async function middleware(req) {
   const path = req.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
   // Return 410 Gone for discontinued services
@@ -21,17 +21,32 @@ export function middleware(req) {
     });
   }
 
-  // Existing admin authentication
-  const token = req.cookies.get("adminToken");
+  const token = req.cookies.get("adminToken")?.value;
 
-  if (
-    path.startsWith("/admin") &&
-    path !== "/admin/login"
-  ) {
-    if (!token) {
-      return NextResponse.redirect(
-        new URL("/login", req.url)
+  // Admin API routes: require a valid admin login
+  if (path.startsWith("/api/")) {
+    if (isPublicApiRequest(path, req.method)) {
+      return NextResponse.next();
+    }
+
+    const isAdmin = await verifyAdminToken(token, process.env.JWT_SECRET);
+
+    if (!isAdmin) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
       );
+    }
+
+    return NextResponse.next();
+  }
+
+  // Admin pages: require a valid admin login
+  if (path.startsWith("/admin") && path !== "/admin/login") {
+    const isAdmin = await verifyAdminToken(token, process.env.JWT_SECRET);
+
+    if (!isAdmin) {
+      return NextResponse.redirect(new URL("/login", req.url));
     }
   }
 
@@ -41,6 +56,7 @@ export function middleware(req) {
 export const config = {
   matcher: [
     "/admin/:path*",
+    "/api/:path*",
     "/services/wrong-fuel-rescue",
     "/services/wrong-fuel-rescue-melbourne",
   ],

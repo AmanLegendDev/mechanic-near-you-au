@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/db";
 
 import Service from "@/models/Service";
+import { pingIndexNow } from "@/app/lib/indexNow";
 
 export async function GET(
   req,
@@ -96,6 +97,10 @@ export async function PATCH(
           status: 404,
         }
       );
+    }
+
+    if (service.slug) {
+      await pingIndexNow([`/services/${service.slug}`]);
     }
 
     return NextResponse.json({

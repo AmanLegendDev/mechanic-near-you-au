@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/db";
 import Blog from "@/models/Blog";
+import { pingIndexNow } from "@/app/lib/indexNow";
 
 export async function PATCH(
   req,
@@ -38,6 +39,10 @@ export async function PATCH(
         }
       );
 
+    }
+
+    if (blog.status === "published") {
+      await pingIndexNow([`/blogs/${blog.slug}`, "/blogs"]);
     }
 
     return NextResponse.json(

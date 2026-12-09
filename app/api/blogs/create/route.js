@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/db";
 import Blog from "@/models/Blog";
+import { pingIndexNow } from "@/app/lib/indexNow";
 
 export async function POST(req) {
 
@@ -12,6 +13,10 @@ export async function POST(req) {
 
     const blog =
       await Blog.create(body);
+
+    if (blog.status === "published") {
+      await pingIndexNow([`/blogs/${blog.slug}`, "/blogs"]);
+    }
 
     return NextResponse.json(
       blog,
