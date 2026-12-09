@@ -1,41 +1,26 @@
 
 "use client";
 
-import React from "react";
+import { useCallback, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import {
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT as TOTAL_REVIEWS,
+  googleReviews,
+} from "@/data/googleReviews";
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
-const GOOGLE_RATING = 4.8;
-const TOTAL_REVIEWS = 79;
-
 const GOOGLE_MAPS_URL_PRIMARY =
   "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw";
 
-const FEATURED_REVIEWS = [
-  {
-    id: "rev-1",
-    author: "Rahul Radhakrishnan",
-    rating: 5,
-    text: '"Ankit was very helpful with fixing our side mirror very quickly. Highly recommend."',
-    dateRelative: "1 week ago",
-  },
-  {
-    id: "rev-2",
-    author: "Anshaj Dhingra",
-    rating: 5,
-    text: '"Excellent, honest service for my hybrid vehicle. Fast turnaround, reasonable rates, and high-quality workmanship. I appreciate the clear communication and professional approach. Will be returning for future maintenance."',
-    dateRelative: "3 weeks ago",
-  },
-  {
-    id: "rev-3",
-    author: "Kashif Ch.",
-    rating: 5,
-    text: '"Ankit is excellent, does the job keenly and prices are good."',
-    dateRelative: "1 month ago",
-  },
-];
+// Reviews longer than this get a "Read more" button
+const LONG_REVIEW_CHARS = 220;
 
 const TRUST_BADGES = [
   "Melbourne West Coverage",
@@ -88,6 +73,159 @@ function GoogleLogo() {
         fill="#EA4335"
       />
     </svg>
+  );
+}
+
+function ReviewCard({
+  author,
+  rating,
+  text,
+}: {
+  author: string;
+  rating: number;
+  text: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = text.length > LONG_REVIEW_CHARS;
+
+  return (
+    <article
+      className="
+        flex
+        h-full
+        flex-col
+        justify-between
+        rounded-lg
+        border
+        border-slate-800
+        bg-[#111827]
+        p-6
+        transition-colors
+        duration-300
+        hover:border-blue-600/40
+        lg:p-8
+      "
+    >
+      <div>
+        <div className="mb-4 flex items-center justify-between">
+          <div
+            className="flex gap-1 text-amber-400"
+            aria-label={`${rating} star rating`}
+          >
+            {Array.from({ length: rating }, (_, index) => (
+              <StarIcon key={index} className="h-4 w-4" />
+            ))}
+          </div>
+
+          <GoogleLogo />
+        </div>
+
+        <p
+          className={`text-sm italic leading-relaxed text-slate-200 sm:text-base ${
+            isLong && !expanded ? "line-clamp-5" : ""
+          }`}
+        >
+          &ldquo;{text}&rdquo;
+        </p>
+
+        {isLong && (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            className="mt-2 text-xs font-semibold text-blue-400 hover:text-blue-300"
+            aria-expanded={expanded}
+          >
+            {expanded ? "Show less" : "Read more"}
+          </button>
+        )}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-800/60 pt-4">
+        <h3 className="text-sm font-semibold tracking-wide text-white sm:text-base">
+          {author}
+        </h3>
+
+        <span className="shrink-0 text-xs font-medium text-emerald-400">
+          Google Review
+        </span>
+      </div>
+    </article>
+  );
+}
+
+function ReviewsSlider() {
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: "start",
+    },
+    [
+      Autoplay({
+        delay: 5000,
+        stopOnInteraction: true,
+        stopOnMouseEnter: true,
+      }),
+    ]
+  );
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  return (
+    <div
+      className="relative mb-12 md:mb-16"
+      aria-roledescription="carousel"
+      aria-label={`${googleReviews.length} five-star Google reviews`}
+    >
+      <div ref={emblaRef} className="overflow-hidden">
+        <div className="-ml-6 flex">
+          {googleReviews.map((review, index) => (
+            <div
+              key={review.id}
+              className="
+                min-w-0
+                flex-[0_0_88%]
+                pl-6
+                sm:flex-[0_0_50%]
+                lg:flex-[0_0_33.333333%]
+              "
+              aria-roledescription="slide"
+              aria-label={`Review ${index + 1} of ${googleReviews.length}`}
+            >
+              <ReviewCard
+                author={review.author}
+                rating={review.rating}
+                text={review.text}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={scrollPrev}
+          aria-label="Previous reviews"
+          className="rounded-full border border-white/10 bg-[#111827] p-3 text-white transition hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        >
+          <ChevronLeft size={20} aria-hidden="true" />
+        </button>
+
+        <span className="text-xs font-medium text-slate-400 sm:text-sm">
+          {googleReviews.length} five-star reviews
+        </span>
+
+        <button
+          type="button"
+          onClick={scrollNext}
+          aria-label="Next reviews"
+          className="rounded-full border border-white/10 bg-[#111827] p-3 text-white transition hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        >
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -205,69 +343,8 @@ export default function GoogleReviewsSection() {
           ))}
         </div>
 
-        {/* Featured Reviews */}
-        <div className="mb-12 grid grid-cols-1 gap-6 md:mb-16 md:grid-cols-3">
-          {FEATURED_REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="
-                flex
-                flex-col
-                justify-between
-                rounded-lg
-                border
-                border-slate-800
-                bg-[#111827]
-                p-6
-                transition-colors
-                duration-300
-                hover:border-blue-600/40
-                lg:p-8
-              "
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <div
-                    className="flex gap-1 text-amber-400"
-                    aria-label={`${review.rating} star rating`}
-                  >
-                    {Array.from(
-                      { length: review.rating },
-                      (_, index) => (
-                        <StarIcon
-                          key={index}
-                          className="h-4 w-4"
-                        />
-                      )
-                    )}
-                  </div>
-
-                  <GoogleLogo />
-                </div>
-
-                <p className="mb-6 text-sm italic leading-relaxed text-slate-200 sm:text-base">
-                  {review.text}
-                </p>
-              </div>
-
-              <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800/60 pt-4">
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-white sm:text-base">
-                    {review.author}
-                  </h3>
-
-                  <span className="mt-1 block text-xs text-slate-500">
-                    {review.dateRelative}
-                  </span>
-                </div>
-
-                <span className="shrink-0 text-xs font-medium text-emerald-400">
-                  Google Review
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
+        {/* Reviews slider */}
+        <ReviewsSlider />
 
         {/* CTA */}
         <div className="mx-auto mb-16 flex max-w-md flex-col items-center justify-center">
