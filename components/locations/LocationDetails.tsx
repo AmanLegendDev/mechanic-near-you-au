@@ -11,6 +11,15 @@ import type { ServiceArea } from "@/data/serviceAreas";
 
 // Matches a price-table row to its service page when the row has no href
 const SERVICE_LINKS: [RegExp, string][] = [
+  [/brake inspection/i, "/services/brake-inspection-melbourne"],
+  [/engine mount/i, "/services/engine-mount-replacement-melbourne"],
+  [/control arm/i, "/services/control-arm-replacement-melbourne"],
+  [/shock absorber/i, "/services/shock-absorber-replacement-melbourne"],
+  [/rocker cover/i, "/services/rocker-cover-gasket-replacement-melbourne"],
+  [/spark plug/i, "/services/spark-plug-replacement-melbourne"],
+  [/ignition coil/i, "/services/ignition-coil-replacement-melbourne"],
+  [/glow plug/i, "/services/glow-plug-replacement-melbourne"],
+  [/thermostat/i, "/services/thermostat-replacement-melbourne"],
   [/logbook/i, "/services/mobile-logbook-service-melbourne"],
   [/jump/i, "/services/jump-start-car-battery-service-melbourne"],
   [/battery/i, "/services/engine-battery-replacement-melbourne"],
