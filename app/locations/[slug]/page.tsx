@@ -18,6 +18,7 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 import { serviceAreas } from "@/data/serviceAreas";
 import Blog from "@/models/Blog";
+import LocationDetails from "@/components/locations/LocationDetails";
 interface PageProps {
   params: Promise<{
     slug: string;
@@ -117,14 +118,36 @@ export default async function LocationPage({
   await connectDB();
 
 
-  const latestBlogs = await Blog.find({
-  status: "published",
-})
-  .sort({
-    createdAt: -1,
+  // Blogs about this suburb first, then the newest posts
+  const escapeRegex = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const areaBlogs = await Blog.find({
+    status: "published",
+    $or: [
+      { title: { $regex: escapeRegex(area.name), $options: "i" } },
+      { slug: { $regex: escapeRegex(area.slug) } },
+    ],
   })
-  .limit(6)
-  .lean();
+    .select("title slug featuredImage shortDescription createdAt")
+    .sort({ createdAt: -1 })
+    .limit(6)
+    .lean();
+
+  const newestBlogs = await Blog.find({
+    status: "published",
+    _id: { $nin: areaBlogs.map((blog) => blog._id) },
+  })
+    .select("title slug featuredImage shortDescription createdAt")
+    .sort({ createdAt: -1 })
+    .limit(Math.max(0, 6 - areaBlogs.length))
+    .lean();
+
+  const latestBlogs = [...areaBlogs, ...newestBlogs];
+
+  const areaSlugByName = new Map(
+    serviceAreas.map((item) => [item.name.toLowerCase(), item.slug])
+  );
 
 const services = await Service.find({
   status: "active",
@@ -527,6 +550,14 @@ const services = await Service.find({
       </section>
 
 
+      <LocationDetails
+        area={area}
+        relatedBlogs={areaBlogs.map((blog) => ({
+          title: String(blog.title),
+          slug: String(blog.slug),
+        }))}
+      />
+
       {/* Common Problems */}
 <section
   className="
@@ -831,10 +862,9 @@ const services = await Service.find({
 
     <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-      {area.nearbyAreas?.areas?.map((location, index) => (
-        <div
-          key={index}
-          className="
+      {area.nearbyAreas?.areas?.map((location, index) => {
+        const nearbySlug = areaSlugByName.get(location.toLowerCase());
+        const tileClass = `
             rounded-2xl
             border
             border-white/10
@@ -843,11 +873,22 @@ const services = await Service.find({
             text-center
             font-medium
             text-white
-          "
-        >
-          {location}
-        </div>
-      ))}
+          `;
+
+        return nearbySlug ? (
+          <Link
+            key={index}
+            href={`/locations/${nearbySlug}`}
+            className={`${tileClass} transition hover:border-blue-500/40 hover:text-blue-300`}
+          >
+            Mobile mechanic {location}
+          </Link>
+        ) : (
+          <div key={index} className={tileClass}>
+            {location}
+          </div>
+        );
+      })}
 
     </div>
 
