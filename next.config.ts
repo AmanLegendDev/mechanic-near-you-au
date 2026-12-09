@@ -35,7 +35,9 @@ const serviceSlugs = [
 
 const nextConfig = {
   images: {
-    unoptimized: true,
+    // Cloudinary resizes and compresses images (see app/lib/cloudinaryLoader.js)
+    loader: "custom",
+    loaderFile: "./app/lib/cloudinaryLoader.js",
     remotePatterns: [
       {
         protocol: "https",

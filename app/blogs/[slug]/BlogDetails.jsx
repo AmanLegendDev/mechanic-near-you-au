@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { optimiseCloudinaryUrl } from "@/app/lib/cloudinaryLoader";
 
 import {
   useEffect,
@@ -190,6 +191,8 @@ export default function BlogDetailsPage({ blog }) {
 alt={`${blog.title} | Mechanic Near You Melbourne`}
   fill
   priority
+  fetchPriority="high"
+  sizes="100vw"
   className="
     object-cover
   "
@@ -428,7 +431,10 @@ md:p-12
   __html: (blog.content || "")
     .replace(/&nbsp;/g, " ")
     .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
-    .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, ""),
+    .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, "")
+    .replace(/<img\b([^>]*?)src="([^"]+)"([^>]*)>/gi, (tag, before, src, after) =>
+      `<img${before}src="${optimiseCloudinaryUrl(src)}"${after.includes("loading=") ? "" : ' loading="lazy" decoding="async"'}${after}>`
+    ),
 }}
 />
 
