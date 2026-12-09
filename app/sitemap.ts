@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ).lean(),
 
     Blog.find(
-      { status: "published" },
+      { status: "published"},
       {
         slug: 1,
         updatedAt: 1,
