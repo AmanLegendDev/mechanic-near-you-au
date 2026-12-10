@@ -66,14 +66,28 @@ export async function PUT(
     const body =
       await req.json();
 
+    // Once a post has been published, its URL must not change: editing the
+    // title used to regenerate the slug, which broke the old URL (404) and
+    // lost its Google ranking. Keep the published slug unless the post was
+    // never published.
+    const existingBlog =
+      await Blog.findById(id).select("slug status").lean();
+
+    const wasPublished =
+      existingBlog?.status === "published";
+
+    const slug =
+      wasPublished && existingBlog?.slug
+        ? existingBlog.slug
+        : body.slug;
+
     const updatedBlog =
       await Blog.findByIdAndUpdate(
         id,
         {
           title:
             body.title,
-          slug:
-            body.slug,
+          slug,
           featuredImage:
             body.featuredImage,
           shortDescription:

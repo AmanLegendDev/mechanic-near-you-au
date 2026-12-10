@@ -15,6 +15,7 @@ import HowItWorks from "@/components/HowItWorks";
 import LatestBlogs from "@/components/LatestBlogs";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import ServiceAreas from "@/components/ServiceAreas";
+import HomePriceList from "@/components/HomePriceList";
 import EmergencyAssistance from "@/components/EmergencyAssistance";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
@@ -136,7 +137,7 @@ const HOME_FAQS = [
 export default async function Home() {
   await connectDB();
 
-  const [featuredServices, latestBlogs] = await Promise.all([
+  const [featuredServices, latestBlogs, allServices] = await Promise.all([
     Service.find({
       featured: true,
       status: "active",
@@ -156,7 +157,20 @@ export default async function Home() {
       .sort({ createdAt: -1 })
       .limit(3)
       .lean(),
+
+    Service.find({
+      status: "active",
+    })
+      .select("slug title startingPrice")
+      .sort({ displayOrder: 1 })
+      .lean(),
   ]);
+
+  const priceList = allServices.map((service) => ({
+    slug: String(service.slug),
+    title: String(service.title),
+    startingPrice: service.startingPrice ? String(service.startingPrice) : undefined,
+  }));
 
   // Convert database documents into plain objects for client components.
 
@@ -202,6 +216,10 @@ export default async function Home() {
       {/* HOW IT WORKS */}
 
       <HowItWorks />
+
+      {/* PRICE LIST AND SUBURBS */}
+
+      <HomePriceList services={priceList} />
 
       {/* LATEST BLOGS */}
 
