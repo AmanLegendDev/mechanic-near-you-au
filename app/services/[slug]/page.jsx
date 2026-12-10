@@ -127,7 +127,7 @@ export default async function ServiceDetailsPage({
   return (
    <>
   <WebPageSchema
-    title={`${service.title} Melbourne`}
+    title={/melbourne$/i.test(service.title) ? service.title : `${service.title} Melbourne`}
     description={service.shortDescription}
     url={`https://www.mechanicnearyou.com.au/services/${service.slug}`}
   />

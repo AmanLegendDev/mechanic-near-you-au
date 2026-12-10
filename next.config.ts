@@ -76,6 +76,33 @@ const nextConfig = {
         permanent: true,
       },
 
+      // Merged duplicate blog posts (10 Dec 2026): each pair now points to the stronger post
+      {
+        source: "/blogs/how-much-does-a-full-car-service-cost-in-werribee-tarneit-point-cook",
+        destination: "/blogs/full-car-service-cost-werribee-tarneit-point-cook",
+        permanent: true,
+      },
+      {
+        source: "/blogs/catalytic-converter-replacement-cost-australia",
+        destination: "/blogs/catalytic-converter-replacement-cost-melbourne",
+        permanent: true,
+      },
+      {
+        source: "/blogs/fuel-pump-replacement-cost-melbourne",
+        destination: "/blogs/fuel-pump-replacement-cost-six-warning-signs",
+        permanent: true,
+      },
+      {
+        source: "/blogs/can-a-mobile-mechanic-service-a-hybrid-toyota-hybrid-servicing",
+        destination: "/blogs/hybrid-car-servicing-mobile-mechanic",
+        permanent: true,
+      },
+      {
+        source: "/blogs/toyota-hilux-service-cost-2027-395-capped-price-6-month-intervals-and-problems",
+        destination: "/blogs/toyota-hilux-service-cost-schedule-common-problems",
+        permanent: true,
+      },
+
       // Old Contact URL
       {
         source: "/contact",
