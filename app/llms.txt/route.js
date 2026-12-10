@@ -95,6 +95,10 @@ const content = `# Mechanic Near You
 - [Truganina VIC 3029](https://www.mechanicnearyou.com.au/locations/truganina): Mobile mechanic in Truganina.
 - [Laverton VIC 3028](https://www.mechanicnearyou.com.au/locations/laverton): Mobile mechanic in Laverton.
 - [Rockbank VIC 3335](https://www.mechanicnearyou.com.au/locations/rockbank): Mobile mechanic in Rockbank, Aintree, Fraser Rise and Bonnie Brook.
+- [Mambourin VIC 3024](https://www.mechanicnearyou.com.au/locations/mambourin): Mobile mechanic in Mambourin, next to the Wyndham Vale base.
+- [Werribee South VIC 3030](https://www.mechanicnearyou.com.au/locations/werribee-south): Mobile mechanic in Werribee South.
+- [Altona Meadows VIC 3028](https://www.mechanicnearyou.com.au/locations/altona-meadows): Mobile mechanic in Altona Meadows.
+- [Norlane VIC 3214](https://www.mechanicnearyou.com.au/locations/norlane): Mobile mechanic in Norlane.
 - [Eynesbury VIC 3338](https://www.mechanicnearyou.com.au/locations/eynesbury): Mobile mechanic in Eynesbury.
 - [Melton VIC 3337](https://www.mechanicnearyou.com.au/locations/melton): Mobile mechanic in Melton.
 - [Caroline Springs VIC 3023](https://www.mechanicnearyou.com.au/locations/caroline-springs): Mobile mechanic in Caroline Springs.

@@ -18,7 +18,7 @@ const PHONE_LINK = "tel:+61406396397";
 export const metadata = {
   title: "Mobile Mechanic Service Areas | Melbourne West & Geelong",
   description:
-    "Mobile mechanic based in Wyndham Vale, covering Werribee, Tarneit, Point Cook, Hoppers Crossing, Melton, Geelong and 16 more areas. Call 0406 396 397.",
+    "Mobile mechanic based in Wyndham Vale, covering Werribee, Tarneit, Point Cook, Hoppers Crossing, Melton, Geelong and 20 more areas. Call 0406 396 397.",
   alternates: {
     canonical: `${SITE_URL}/locations`,
   },
@@ -61,6 +61,14 @@ const areaDescriptions = {
     "Mobile servicing and repairs across Point Cook, from Sanctuary Lakes to the newer estates.",
   "williams-landing":
     "Flat battery in the station car park, or a service at home. We come to you in Williams Landing.",
+  mambourin:
+    "Right next door to our Wyndham Vale base, so same-day visits are often possible.",
+  "werribee-south":
+    "Servicing and repairs at homes and farms in Werribee South, with no tow into town.",
+  "altona-meadows":
+    "Honest servicing and repairs for family cars at your home in Altona Meadows.",
+  norlane:
+    "Mobile servicing, batteries and brakes at homes and workplaces in Norlane.",
   truganina:
     "Servicing and repairs in your Truganina driveway or work car park, booked around long shifts.",
   laverton:
@@ -98,13 +106,16 @@ const areaDescriptions = {
 const areaOrder = [
   "wyndham-vale",
   "manor-lakes",
+  "mambourin",
   "werribee",
+  "werribee-south",
   "hoppers-crossing",
   "tarneit",
   "point-cook",
   "williams-landing",
   "truganina",
   "laverton",
+  "altona-meadows",
   "little-river",
   "altona",
   "altona-north",
@@ -116,6 +127,7 @@ const areaOrder = [
   "rockbank",
   "lara",
   "corio",
+  "norlane",
   "geelong",
   "point-wilson",
   "melbourne",
