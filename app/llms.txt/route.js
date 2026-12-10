@@ -69,14 +69,14 @@ const content = `# Mechanic Near You
 - [Mirror Replacement](https://www.mechanicnearyou.com.au/services/mirror-replacement): From $149, about 1 hour. Side mirror replacement.
 - [Bumper Repair](https://www.mechanicnearyou.com.au/services/bumper-repair): From $149, about 2 hours. Repair of minor bumper damage.
 - [Body Trim Repair](https://www.mechanicnearyou.com.au/services/body-trim-repair): From $179, about 1 hour. Exterior trim repair.
-- [Engine Mount Replacement](https://www.mechanicnearyou.com.au/services/engine-mount-replacement-melbourne): From $199 plus parts, about 2 hours.
-- [Control Arm Replacement](https://www.mechanicnearyou.com.au/services/control-arm-replacement-melbourne): From $179 per arm plus parts, about 2 hours.
-- [Shock Absorber Replacement](https://www.mechanicnearyou.com.au/services/shock-absorber-replacement-melbourne): From $199 per pair plus parts, about 2 hours.
-- [Rocker Cover Gasket Replacement](https://www.mechanicnearyou.com.au/services/rocker-cover-gasket-replacement-melbourne): From $149 plus parts, about 2 hours.
-- [Spark Plug Replacement](https://www.mechanicnearyou.com.au/services/spark-plug-replacement-melbourne): From $119 plus plugs, about 1 hour.
-- [Ignition Coil Replacement](https://www.mechanicnearyou.com.au/services/ignition-coil-replacement-melbourne): From $99 plus parts, about 1 hour.
-- [Glow Plug Replacement](https://www.mechanicnearyou.com.au/services/glow-plug-replacement-melbourne): From $149 plus parts, about 2 hours. Diesel cars, utes and vans.
-- [Thermostat Replacement](https://www.mechanicnearyou.com.au/services/thermostat-replacement-melbourne): From $149 plus parts, about 2 hours.
+- [Engine Mount Replacement](https://www.mechanicnearyou.com.au/services/engine-mount-replacement-melbourne): From $249 including a standard mount, about 2 hours.
+- [Control Arm Replacement](https://www.mechanicnearyou.com.au/services/control-arm-replacement-melbourne): From $349 per arm including the part, about 2 hours.
+- [Shock Absorber Replacement](https://www.mechanicnearyou.com.au/services/shock-absorber-replacement-melbourne): From $399 per pair including standard shocks, about 2 hours.
+- [Rocker Cover Gasket Replacement](https://www.mechanicnearyou.com.au/services/rocker-cover-gasket-replacement-melbourne): From $199 including the gasket, about 2 hours.
+- [Spark Plug Replacement](https://www.mechanicnearyou.com.au/services/spark-plug-replacement-melbourne): From $189 including standard plugs, about 1 hour.
+- [Ignition Coil Replacement](https://www.mechanicnearyou.com.au/services/ignition-coil-replacement-melbourne): From $99 including one standard coil, about 1 hour.
+- [Glow Plug Replacement](https://www.mechanicnearyou.com.au/services/glow-plug-replacement-melbourne): From $259 including standard glow plugs, about 2 hours. Diesel cars, utes and vans.
+- [Thermostat Replacement](https://www.mechanicnearyou.com.au/services/thermostat-replacement-melbourne): From $299 including the thermostat, about 2 hours.
 - [Brake Inspection](https://www.mechanicnearyou.com.au/services/brake-inspection-melbourne): From $69, 30 to 45 minutes.
 
 ## Pre-purchase car inspections
