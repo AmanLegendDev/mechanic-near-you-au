@@ -4063,5 +4063,461 @@ export const serviceAreas: ServiceArea[] = [
   }
 },
 
+{
+  slug: "mambourin",
+  value: "MAMBOURIN",
+
+  name: "Mambourin",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Mambourin | Next Door in Wyndham Vale",
+    metaDescription:
+      "Mobile mechanic for Mambourin, based right next door in Wyndham Vale. Car service from $149, logbook from $179, batteries from $110. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Mambourin, Just Around the Corner",
+    description:
+      "We're based in Wyndham Vale, right next to Mambourin, so we're often only minutes away. Mechanic Near You does car services, logbook services, batteries, brakes and warning light checks in your driveway, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Mambourin is one of the newest suburbs in Wyndham. New streets, new homes, and lots of young families who are still finding their local tradies, doctor and mechanic.",
+    "Good news: your mechanic can live just down the road. Because our base is next door, we can often come the same day, fix the car while you're home, and be gone before the school pick-up."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Mambourin Families Book a Mechanic Who Comes to Them",
+    paragraphs: [
+      "No drive to a workshop and no waiting room. We fix the car in your driveway.",
+      "We're close by, so same-day visits are often possible.",
+      "You get the price before we start, and we ask before doing anything extra.",
+      "We tell you straight if a job needs a workshop, like a wheel alignment or a clutch."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Mambourin: Our Starting Prices",
+    intro: "These are the jobs families in Mambourin book most. The final price depends on your car, and we always confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" }
+    ],
+    footer: "Bought your car new? A logbook service at home keeps your warranty safe. You don't have to go back to the dealer."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Mambourin",
+    intro: "New estates and busy family life mean we often see:",
+    items: [
+      "Tyre punctures from nails and screws near building sites",
+      "First logbook services on cars bought new",
+      "Flat batteries on second cars that sit for days",
+      "Warning lights on newer cars that need a proper scan",
+      "Brake noise from stop-start school and shopping trips"
+    ],
+    footer: "Small problems are cheaper to fix early, so call us when something feels or sounds different."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Mambourin",
+    intro: "Most jobs are done in one visit, in your driveway:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Tyre puncture repair",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Pre-purchase inspections"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Mambourin",
+    intro: "We cover every street in Mambourin, including the newest ones. We also cover:",
+    areas: ["Wyndham Vale", "Manor Lakes", "Werribee", "Tarneit", "Eynesbury", "Melton"],
+    footer: "If your street is too new for the map, send us the address and we'll find you."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Wyndham Vale", href: "/locations/wyndham-vale", type: "location" },
+    { label: "Logbook service at home", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Tyre puncture repair", href: "/services/tyre-puncture-repair-melbourne", type: "service" },
+    { label: "Car battery replacement", href: "/services/engine-battery-replacement-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Is there a mobile mechanic near me in Mambourin?",
+      answer: "Yes. We're based in Wyndham Vale, right next to Mambourin, and work 7 days a week from 7am to 9pm."
+    },
+    {
+      question: "Can you come the same day?",
+      answer: "Often, yes, because we're so close. Call us in the morning and we'll tell you the earliest time we can get to you."
+    },
+    {
+      question: "How much does a car service cost in Mambourin?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Mambourin Mechanic Who Lives Nearby",
+    description: "Tell us your car and what's going on. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
+{
+  slug: "werribee-south",
+  value: "WERRIBEE SOUTH",
+
+  name: "Werribee South",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Werribee South | We Come to You",
+    metaDescription:
+      "Mobile mechanic in Werribee South for homes, farms and the foreshore. Car service from $149, logbook from $179, batteries from $110. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Werribee South",
+    description:
+      "In Werribee South, the nearest workshop can feel a long way off. We come to you instead, at home, on the farm or near the foreshore. Mechanic Near You does car services, logbook services, batteries, brakes and breakdown help 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price first."
+  },
+
+  introduction: [
+    "Werribee South is a quiet, open part of Wyndham, with market gardens, the beach and boat ramp, and the Werribee Park area. Lots of people here rely on a car or ute every day, and some rely on a few.",
+    "When one breaks down, you don't want to tow it into town and wait. We bring the tools to you and fix it where it's parked."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Werribee South Drivers Use a Mobile Mechanic",
+    paragraphs: [
+      "No tow into town for small jobs. We fix it where it sits.",
+      "Farm utes and work cars can be serviced on site, so you lose less time.",
+      "You get the price before we start, and we ask before doing anything extra.",
+      "If the car needs a workshop, we'll tell you honestly."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Werribee South: Our Starting Prices",
+    intro: "Common jobs in Werribee South. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Oil change", priceFrom: "$119", usualTime: "About 1 hour" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" }
+    ],
+    footer: "Got a few vehicles? We can service more than one in the same visit."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Werribee South",
+    intro: "Salty air, dusty roads and hard-working utes mean we often see:",
+    items: [
+      "Corroded battery terminals and flat batteries",
+      "Utes and work cars overdue for a service",
+      "Brake wear and noise on vehicles that carry loads",
+      "Dirty air filters from dusty farm roads",
+      "Cars that won't start after sitting for a while"
+    ],
+    footer: "Living near the water? A quick battery and terminal check once a year can save a no-start morning."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Werribee South",
+    intro: "Most jobs are done in one visit, wherever the car is parked:",
+    items: [
+      "General car service and logbook service",
+      "Oil change",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Air and cabin filter replacement",
+      "Glow plug replacement for diesel utes"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Werribee South",
+    intro: "We cover all of Werribee South, from the farms to the foreshore. We also cover:",
+    areas: ["Werribee", "Point Cook", "Hoppers Crossing", "Wyndham Vale", "Little River", "Manor Lakes"],
+    footer: "Out on a farm road? Send us a pin or directions and we'll find you."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Werribee", href: "/locations/werribee", type: "location" },
+    { label: "Car battery replacement", href: "/services/engine-battery-replacement-melbourne", type: "service" },
+    { label: "Oil change at home", href: "/services/oil-change-service-melbourne", type: "service" },
+    { label: "Glow plug replacement for diesels", href: "/services/glow-plug-replacement-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come out to farms in Werribee South?",
+      answer: "Yes. We service and repair cars, utes and vans at homes and farms across Werribee South, as long as there's a safe, level spot to work."
+    },
+    {
+      question: "How much does a car service cost in Werribee South?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "My car won't start at the beach car park. Can you help?",
+      answer: "Yes. A jump start starts from $70, and we test the battery so you know if it needs replacing. Call 0406 396 397 and tell us where you are."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Werribee South Mechanic Who Comes to You",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
+{
+  slug: "altona-meadows",
+  value: "ALTONA MEADOWS",
+
+  name: "Altona Meadows",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Altona Meadows | Car Service at Home",
+    metaDescription:
+      "Mobile mechanic in Altona Meadows who comes to your home or work. Car service from $149, logbook from $179, brakes and batteries. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Altona Meadows",
+    description:
+      "Need your car fixed in Altona Meadows without losing your day? We come to you. Mechanic Near You does car services, logbook services, batteries, brakes and warning light checks at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Altona Meadows is a settled, family suburb between Point Cook and Laverton. Many cars here have done plenty of kilometres on the freeway and the school run.",
+    "Older cars need a bit more care, and that's fine. We tell you what really needs doing now, what can wait, and what doesn't need doing at all, so you can plan your money."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Altona Meadows Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and pick-up. We fix the car where it's parked.",
+      "Honest advice on older cars, in plain words.",
+      "The price comes first, and we ask before doing anything extra.",
+      "If a job needs a workshop, we'll say so."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Altona Meadows: Our Starting Prices",
+    intro: "Common jobs in Altona Meadows. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Oil change", priceFrom: "$119", usualTime: "About 1 hour" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Spark plug replacement", priceFrom: "$189", usualTime: "About 1 hour" }
+    ],
+    footer: "Older car running rough? Worn spark plugs are a common and cheap fix."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Altona Meadows",
+    intro: "Older cars and lots of freeway driving mean we often see:",
+    items: [
+      "Squealing or grinding brakes",
+      "Rough idle and misfires from worn spark plugs or coils",
+      "Oil leaks and burning oil smells",
+      "Flat batteries in winter",
+      "Clunks over bumps from worn suspension parts"
+    ],
+    footer: "Hear a new noise? It's usually cheaper to check it early."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Altona Meadows",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Brake inspection, pads, rotors and calipers",
+      "Spark plug and ignition coil replacement",
+      "Rocker cover gasket replacement for oil leaks",
+      "Shock absorber and control arm replacement",
+      "Battery testing, replacement and jump starts"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Altona Meadows",
+    intro: "We cover all of Altona Meadows. We also cover:",
+    areas: ["Point Cook", "Laverton", "Altona", "Williams Landing", "Altona North", "Truganina"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Brake inspection", href: "/services/brake-inspection-melbourne", type: "service" },
+    { label: "Spark plug replacement", href: "/services/spark-plug-replacement-melbourne", type: "service" },
+    { label: "Shock absorber replacement", href: "/services/shock-absorber-replacement-melbourne", type: "service" },
+    { label: "Mobile mechanic in Point Cook", href: "/locations/point-cook", type: "location" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Is there a mobile mechanic in Altona Meadows?",
+      answer: "Yes. We come to homes and workplaces across Altona Meadows, 7 days a week from 7am to 9pm."
+    },
+    {
+      question: "How much is a car service in Altona Meadows?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Is my older car worth fixing?",
+      answer: "Often, yes. We'll tell you honestly what it needs and roughly what it will cost, so you can decide if it's worth it."
+    }
+  ],
+
+  cta: {
+    heading: "Book an Altona Meadows Mobile Mechanic",
+    description: "Tell us your car and what's going on. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
+{
+  slug: "norlane",
+  value: "NORLANE",
+
+  name: "Norlane",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Norlane | Car Service at Your Home",
+    metaDescription:
+      "Mobile mechanic in Norlane and North Geelong areas. Car service from $149, logbook from $179, batteries from $110, at your home or work. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Norlane, at Your Home or Work",
+    description:
+      "Car trouble in Norlane? We bring the mechanic to you. Mechanic Near You services and repairs cars at homes and workplaces across Norlane and Geelong's northern suburbs, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Norlane sits in Geelong's north, close to Corio, the freeway and lots of local workplaces. Plenty of people here need their car every single day to get to work.",
+    "When the car stops, the money stops too. That's why we try to fix it fast, at a fair price, right where it's parked."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Norlane Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No need to find a lift to a workshop. We come to your home or work.",
+      "Fair, upfront prices. You know the cost before we start.",
+      "We tell you what's urgent and what can wait, so you can plan your money.",
+      "If the car needs a workshop, we'll say so straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Norlane: Our Starting Prices",
+    intro: "Common jobs in Norlane. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes" }
+    ],
+    footer: "For Geelong suburbs, call first so we can confirm a time that suits you."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Norlane",
+    intro: "Daily work trips and older cars mean we often see:",
+    items: [
+      "Cars that won't start on cold mornings",
+      "Squealing or grinding brakes",
+      "Overdue services and old engine oil",
+      "Warning lights that need a proper scan",
+      "Overheating from coolant leaks or a stuck thermostat"
+    ],
+    footer: "Engine running hot? Stop driving and call us, because overheating can cause expensive damage."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Norlane",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Thermostat and cooling system repairs",
+      "Diagnostic scans for warning lights",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Norlane",
+    intro: "We cover all of Norlane. We also cover:",
+    areas: ["Corio", "Geelong", "Lara", "Little River"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Geelong", href: "/locations/geelong", type: "location" },
+    { label: "Mobile mechanic in Corio", href: "/locations/corio", type: "location" },
+    { label: "Thermostat replacement", href: "/services/thermostat-replacement-melbourne", type: "service" },
+    { label: "Jump start and battery help", href: "/services/jump-start-car-battery-service-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Norlane?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Norlane, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Norlane?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Can you fix my car at work?",
+      answer: "Yes, if your workplace is happy for us to use the car park and there's a flat, safe spot."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Norlane Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
 ];
 
