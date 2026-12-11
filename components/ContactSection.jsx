@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Phone,
   Mail,
@@ -310,9 +311,15 @@ export default function ContactSection() {
                 text-zinc-400
               "
             >
-              Wyndham Vale, Werribee,
-              Hoppers Crossing, Tarneit,
-              Point Cook & Eynesbury.
+              Wyndham Vale, Werribee, Hoppers Crossing, Tarneit,
+              Truganina, Point Cook, Manor Lakes, Laverton,
+              Altona, Melton, Lara, Geelong and more.{" "}
+              <Link
+                href="/locations"
+                className="text-blue-400 underline-offset-4 hover:underline"
+              >
+                See all suburbs we cover
+              </Link>
             </p>
 
             <div

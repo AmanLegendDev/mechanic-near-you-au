@@ -17,7 +17,7 @@ const content = `# Mechanic Near You
 - Base address: 19 Wollahra Rise, Wyndham Vale VIC 3024, Australia (mobile service base, not a customer workshop)
 - Hours: 7:00 AM to 9:00 PM, 7 days a week. The business does not advertise 24-hour service.
 - Online booking: https://www.mechanicnearyou.com.au/book-service
-- Google rating: 4.8 out of 5 from 61 Google reviews (as displayed on the website, October 2026)
+- Google rating: 4.8 out of 5 from 102 Google reviews (December 2026)
 - Vehicles serviced: most petrol, diesel and hybrid vehicles, including SUVs, 4WDs, utes, vans and light commercial vehicles. For fully electric cars, call first.
 - Currency: all prices are in Australian dollars (AUD).
 

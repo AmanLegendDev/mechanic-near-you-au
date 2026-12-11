@@ -175,7 +175,7 @@ function ReviewsSlider() {
     <div
       className="relative mb-12 md:mb-16"
       aria-roledescription="carousel"
-      aria-label={`${googleReviews.length} five-star Google reviews`}
+      aria-label="Selected five-star Google reviews"
     >
       <div ref={emblaRef} className="overflow-hidden">
         <div className="-ml-6 flex">

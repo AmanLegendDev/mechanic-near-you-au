@@ -1,4 +1,5 @@
 import { serviceAreas } from "@/data/serviceAreas";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 
 export default function LocalBusinessSchema() {
   const schema = {
@@ -8,6 +9,8 @@ export default function LocalBusinessSchema() {
     "@id": "https://www.mechanicnearyou.com.au/#localbusiness",
 
     name: "Mechanic Near You",
+
+    alternateName: "Mechanic near you auto services",
 
     url: "https://www.mechanicnearyou.com.au/",
 
@@ -23,6 +26,14 @@ export default function LocalBusinessSchema() {
     email: "hello@mechanicnearyou.com.au",
 
     priceRange: "$$",
+
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: GOOGLE_RATING,
+      reviewCount: GOOGLE_REVIEW_COUNT,
+      bestRating: 5,
+      worstRating: 1,
+    },
 
     description:
       "Fully mobile mechanic servicing Melbourne's western suburbs and the Geelong corridor, including car servicing, logbook servicing, repairs, battery replacement, breakdown assistance and pre-purchase vehicle inspections at the customer's location.",

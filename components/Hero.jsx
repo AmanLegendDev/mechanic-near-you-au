@@ -11,6 +11,7 @@ import {
 
 import Nav from "./Nav";
 import { cinzel } from "@/app/fonts";
+import { GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 
 const trustPoints = [
   "Price agreed before work starts",
@@ -176,10 +177,10 @@ export default function Hero() {
                 xl:text-[4.5rem]
               `}
             >
-              Mobile Mechanic
+              Mobile Mechanic{" "}
               <span className="mt-1 block text-blue-400">
                 in Melbourne&apos;s West.
-              </span>
+              </span>{" "}
               <span className="mt-1 block">
                 We Come to You.
               </span>
@@ -388,7 +389,7 @@ export default function Hero() {
                   </span>
                 </span>
                 <span className="mt-0.5 block text-xs text-zinc-400">
-                  Based on 79 Google reviews
+                  Based on {GOOGLE_REVIEW_COUNT} Google reviews
                 </span>
               </span>
 
