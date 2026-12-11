@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Wrench, Home, ArrowLeft, CalendarCheck } from "lucide-react";
 
+export const metadata = {
+  title: { absolute: "Page not found | Mechanic Near You" },
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <main className="min-h-screen bg-black text-white flex items-center justify-center px-5">
@@ -21,7 +26,7 @@ export default function NotFound() {
         <p className="mt-6 text-lg leading-8 text-zinc-400 max-w-2xl mx-auto">
           Sorry, the page you are looking for doesn't exist, may have been
           moved or the URL is incorrect. You can continue browsing our
-          professional mobile mechanic services across Melbourne .
+          professional mobile mechanic services across Melbourne's west and Geelong.
         </p>
 
         <div className="mt-12 flex flex-wrap justify-center gap-4">
