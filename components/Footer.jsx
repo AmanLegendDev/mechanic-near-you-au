@@ -15,19 +15,19 @@ const footerLinks = [
 const popularServices = [
   {
     label: "Battery Replacement",
-    href: "/services/engine-battery-replacement",
+    href: "/services/engine-battery-replacement-melbourne",
   },
   {
     label: "Brake Repairs",
-    href: "/services/brake-rotor-replacement",
+    href: "/services/brake-rotor-replacement-melbourne",
   },
   {
     label: "Oil Change Service",
-    href: "/services/oil-change",
+    href: "/services/oil-change-service-melbourne",
   },
   {
     label: "Fuel Pump Replacement",
-    href: "/services/fuel-pump-replacement",
+    href: "/services/fuel-pump-replacement-melbourne",
   },
 ];
 
