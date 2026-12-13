@@ -14,7 +14,7 @@ import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://www.mechanicnearyou.com.au/";
+const SITE_URL = "https://www.mechanicnearyou.com.au";
 const PAGE_URL = `${SITE_URL}/services`;
 const PHONE = "0406 396 397";
 const PHONE_LINK = "tel:+61406396397";
@@ -237,7 +237,7 @@ export default async function ServicesPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-zinc-400 sm:text-lg">
-              Mechanic Near You carries out 28 services at your home,
+              Mechanic Near You carries out {services.length} services at your home,
               workplace or roadside across Melbourne&apos;s west. Each one is
               listed below with its starting price and the time it usually
               takes. Your exact price is confirmed before we start.
