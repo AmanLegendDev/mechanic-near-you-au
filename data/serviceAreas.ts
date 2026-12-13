@@ -127,7 +127,7 @@ export const serviceAreas: ServiceArea[] = [
   },
 
   hero: {
-    title: "Your Wyndham Vale Mechanic Starts the Day Here",
+    title: "Mobile Mechanic in Wyndham Vale, Just a Few Streets Away",
     description:
       "Mechanic Near You is a mobile mechanic based in Wyndham Vale, VIC 3024. When you call, the mechanic is usually only a few streets away, not on the other side of Melbourne. We service and repair cars in driveways, workplace car parks and at the roadside, 7 days a week from 7am to 9pm. A car service starts from $149, a logbook service from $179 and a new battery from $110, and you'll know the price before any work starts."
   },
