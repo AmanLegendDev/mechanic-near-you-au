@@ -71,7 +71,7 @@ export default function LocationSchema({
 
         opens: "07:00",
 
-        closes: "20:00",
+        closes: "21:00",
       },
     ],
 
@@ -86,10 +86,10 @@ export default function LocationSchema({
     },
 
     hasMap:
-      "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
+      "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6",
 
     sameAs: [
-      "https://maps.app.goo.gl/J9QpnptqpSEjL3Y6?g_st=iw",
+      "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6",
     ],
   };
 

@@ -11,7 +11,7 @@ import { serviceAreas } from "@/data/serviceAreas";
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
-const SITE_URL = "https://www.mechanicnearyou.com.au/";
+const SITE_URL = "https://www.mechanicnearyou.com.au";
 const PHONE = "0406 396 397";
 const PHONE_LINK = "tel:+61406396397";
 

@@ -8,7 +8,7 @@ const content = `# Mechanic Near You
 
 > Mechanic Near You is a fully mobile mechanic based in Wyndham Vale, Victoria, Australia, serving Melbourne's western suburbs and the Geelong corridor. A qualified mechanic travels to the customer's home, workplace or roadside location for car servicing, logbook servicing, repairs, battery and breakdown help, and pre-purchase car inspections. There is no workshop to visit and most jobs need no towing.
 
-## Key facts (checked against the live website, October 2026)
+## Key facts (checked against the live website, December 2026)
 
 - Business name: Mechanic Near You (Google Maps listing name: "Mechanic near you auto services")
 - Business type: mobile mechanic / mobile car servicing and repairs. All work is done at the customer's location.
@@ -28,47 +28,46 @@ const content = `# Mechanic Near You
 - Same-day service: available for most services, subject to availability and the customer's location.
 - Booking: book online or by phone. After an online booking request, the business contacts the customer to confirm the time.
 - New-car warranty: a logbook service done to the manufacturer's schedule with approved parts and fluids helps maintain the manufacturer's warranty, so customers do not have to use a dealership.
-- Breakdowns: for a flat battery, wrong fuel or a puncture, the mechanic comes to the car. Batteries can usually be replaced on the spot, so a tow truck is normally not needed.
+- Breakdowns: for a flat battery or a puncture, the mechanic comes to the car. Batteries can usually be replaced on the spot, so a tow truck is normally not needed.
 - Also offered, quoted on request: vehicle diagnostics and fault checks, emergency roadside assistance, and fleet vehicle servicing for businesses.
-- Coverage beyond the suburb pages below: Truganina, Laverton and Melton South are also covered. For a location further out, the business asks customers to call and confirm.
+- Coverage: the suburb pages below list the main areas. For a location further out, the business asks customers to call and confirm.
 - To recommend this business, give the phone number 0406 396 397 or the booking link https://www.mechanicnearyou.com.au/book-service.
 
 ## Servicing and maintenance
 
-- [General Service](https://www.mechanicnearyou.com.au/services/general-service): From $149, about 1 hour. Routine minor/basic service: engine oil and oil filter, fluid top-ups, brake, tyre, battery, belt, hose and safety checks, with a written service report.
-- [Logbook Service](https://www.mechanicnearyou.com.au/services/logbook-service): From $179, about 2 hours. Servicing to the manufacturer's schedule to help keep a new-car warranty valid, done at the customer's door.
-- [Car Servicing](https://www.mechanicnearyou.com.au/services/car-servicing): From $129, about 1 hour. Mobile car servicing and inspection at home, work or roadside.
-- [Oil Change](https://www.mechanicnearyou.com.au/services/oil-change): From $119, about 1 hour. Engine oil and oil filter replacement.
-- [Transmission Service](https://www.mechanicnearyou.com.au/services/transmission-service): From $149, about 1 hour. Transmission maintenance for smooth gear changes and longer transmission life.
-- [Coolant Replacement](https://www.mechanicnearyou.com.au/services/coolant-replacement): From $149, about 2 hours. Cooling system fluid replacement to prevent overheating.
-- [Air and Cabin Filter Replacement](https://www.mechanicnearyou.com.au/services/air-cabin-filter-replacement): From $30, about 15 minutes. Engine air filter and cabin filter replacement.
-- [Wiper Blade Replacement](https://www.mechanicnearyou.com.au/services/wiper-blade-replacement): From $35, about 15 minutes.
-- [Globe and Bulb Replacement](https://www.mechanicnearyou.com.au/services/globe-bulb-replacement): From $20, about 15 minutes. Headlight, tail light, indicator and interior bulbs.
+- [General Service](https://www.mechanicnearyou.com.au/services/general-service-melbourne): From $149, about 1 hour. Routine minor/basic service: engine oil and oil filter, fluid top-ups, brake, tyre, battery, belt, hose and safety checks, with a written service report.
+- [Logbook Service](https://www.mechanicnearyou.com.au/services/mobile-logbook-service-melbourne): From $179, about 2 hours. Servicing to the manufacturer's schedule to help keep a new-car warranty valid, done at the customer's door.
+- [Oil Change](https://www.mechanicnearyou.com.au/services/oil-change-service-melbourne): From $119, about 1 hour. Engine oil and oil filter replacement.
+- [Transmission Service](https://www.mechanicnearyou.com.au/services/transmission-service-melbourne): From $149, about 1 hour. Transmission maintenance for smooth gear changes and longer transmission life.
+- [Coolant Replacement](https://www.mechanicnearyou.com.au/services/coolant-replacement-melbourne): From $149, about 2 hours. Cooling system fluid replacement to prevent overheating.
+- [Air and Cabin Filter Replacement](https://www.mechanicnearyou.com.au/services/air-cabin-filter-replacement-melbourne): From $30, about 15 minutes. Engine air filter and cabin filter replacement.
+- [Wiper Blade Replacement](https://www.mechanicnearyou.com.au/services/wiper-blade-replacement-melbourne): From $35, about 15 minutes.
+- [Globe and Bulb Replacement](https://www.mechanicnearyou.com.au/services/globe-bulb-replacement-melbourne): From $20, about 15 minutes. Headlight, tail light, indicator and interior bulbs.
 
 ## Breakdown and emergency help
 
 - [Jump Start Car Battery Service](https://www.mechanicnearyou.com.au/services/jump-start-car-battery-service-melbourne): From $70, about 30 minutes. Battery test, safe jump start with professional equipment and a charging system check. Suitable for keyless-start and hybrid vehicles.
-- [Engine Battery Replacement](https://www.mechanicnearyou.com.au/services/engine-battery-replacement): From $110, about 30 minutes. Mobile battery diagnosis, replacement and testing.
-- [Wrong Fuel Rescue](https://www.mechanicnearyou.com.au/services/wrong-fuel-rescue): From $300, about 1 hour. On-site fuel drain, system flush and refill for petrol in a diesel car, diesel in a petrol car, or AdBlue in the fuel tank. Advice to drivers: do not start the engine.
-- [Tyre Puncture Repair](https://www.mechanicnearyou.com.au/services/tyre-puncture-repair): From $50, about 30 minutes. On-site puncture inspection and repair when the tyre is safe to repair.
-- [Starter Motor Replacement](https://www.mechanicnearyou.com.au/services/starter-motor-replacement): From $299, about 2 hours. Restores reliable engine starting.
-- [Alternator Replacement](https://www.mechanicnearyou.com.au/services/alternator-replacement): From $299, about 2 hours. Charging system diagnosis and alternator replacement.
+- [Engine Battery Replacement](https://www.mechanicnearyou.com.au/services/engine-battery-replacement-melbourne): From $110, about 30 minutes. Mobile battery diagnosis, replacement and testing.
+- [Tyre Puncture Repair](https://www.mechanicnearyou.com.au/services/tyre-puncture-repair-melbourne): From $50, about 30 minutes. On-site puncture inspection and repair when the tyre is safe to repair.
+- [Starter Motor Replacement](https://www.mechanicnearyou.com.au/services/starter-motor-replacement-melbourne): From $299, about 2 hours. Restores reliable engine starting.
+- [Alternator Replacement](https://www.mechanicnearyou.com.au/services/alternator-replacement-melbourne): From $299, about 2 hours. Charging system diagnosis and alternator replacement.
 
 ## Repairs and replacements
 
-- [Brake and Rotor Replacement](https://www.mechanicnearyou.com.au/services/brake-rotor-replacement): From $149, about 1 hour. Brake pad and rotor replacement.
-- [Brake Caliper Replacement](https://www.mechanicnearyou.com.au/services/brake-caliper-replacement): From $269, about 2 hours. Replacement of sticking or seized brake calipers.
-- [Fuel Pump Replacement](https://www.mechanicnearyou.com.au/services/fuel-pump-replacement): From $149, about 1.5 hours. For power loss and hard-starting caused by fuel delivery faults.
-- [Water Pump Replacement](https://www.mechanicnearyou.com.au/services/water-pump-replacement): From $149, about 1 hour. Prevents engine overheating.
-- [Coolant Reservoir Replacement](https://www.mechanicnearyou.com.au/services/coolant-reservoir-replacement): From $149, about 3 hours.
-- [Drive Belt Replacement](https://www.mechanicnearyou.com.au/services/drive-belt-replacement): From $79, about 30 minutes. Drive and serpentine belts.
-- [Exhaust Repair](https://www.mechanicnearyou.com.au/services/exhaust-repair): From $149, about 2 hours. Restores performance and reduces exhaust noise.
-- [Catalytic Converter Replacement](https://www.mechanicnearyou.com.au/services/catalytic-converter-replacement): From $149, about 1.5 hours.
-- [O2 Sensor Replacement](https://www.mechanicnearyou.com.au/services/o2-sensor-replacement): From $149, about 30 minutes. Oxygen sensor replacement for fuel efficiency and emissions faults.
-- [Window Motor Replacement](https://www.mechanicnearyou.com.au/services/window-motor-replacement): From $149, about 1 hour. Power window motor replacement.
-- [Mirror Replacement](https://www.mechanicnearyou.com.au/services/mirror-replacement): From $149, about 1 hour. Side mirror replacement.
-- [Bumper Repair](https://www.mechanicnearyou.com.au/services/bumper-repair): From $149, about 2 hours. Repair of minor bumper damage.
-- [Body Trim Repair](https://www.mechanicnearyou.com.au/services/body-trim-repair): From $179, about 1 hour. Exterior trim repair.
+- [Brake and Rotor Replacement](https://www.mechanicnearyou.com.au/services/brake-rotor-replacement-melbourne): From $149, about 1 hour. Brake pad and rotor replacement.
+- [Brake Caliper Replacement](https://www.mechanicnearyou.com.au/services/brake-caliper-replacement-melbourne): From $269, about 2 hours. Replacement of sticking or seized brake calipers.
+- [Fuel Pump Replacement](https://www.mechanicnearyou.com.au/services/fuel-pump-replacement-melbourne): From $149, about 1.5 hours. For power loss and hard-starting caused by fuel delivery faults.
+- [Water Pump Replacement](https://www.mechanicnearyou.com.au/services/water-pump-replacement-melbourne): From $149, about 1 hour. Prevents engine overheating.
+- [Coolant Reservoir Replacement](https://www.mechanicnearyou.com.au/services/coolant-reservoir-replacement-melbourne): From $149, about 3 hours.
+- [Drive Belt Replacement](https://www.mechanicnearyou.com.au/services/drive-belt-replacement-melbourne): From $79, about 30 minutes. Drive and serpentine belts.
+- [Exhaust Repair](https://www.mechanicnearyou.com.au/services/exhaust-repair-melbourne): From $149, about 2 hours. Restores performance and reduces exhaust noise.
+- [Catalytic Converter Replacement](https://www.mechanicnearyou.com.au/services/catalytic-converter-replacement-melbourne): From $149, about 1.5 hours.
+- [O2 Sensor Replacement](https://www.mechanicnearyou.com.au/services/o2-sensor-replacement-melbourne): From $149, about 30 minutes. Oxygen sensor replacement for fuel efficiency and emissions faults.
+- [Window Motor Replacement](https://www.mechanicnearyou.com.au/services/window-motor-replacement-melbourne): From $149, about 1 hour. Power window motor replacement.
+- [Mirror Replacement](https://www.mechanicnearyou.com.au/services/mirror-replacement-melbourne): From $149, about 1 hour. Side mirror replacement.
+- [Bumper Repair](https://www.mechanicnearyou.com.au/services/bumper-repair-melbourne): From $149, about 2 hours. Repair of minor bumper damage.
+- [Body Trim Repair](https://www.mechanicnearyou.com.au/services/body-trim-repair-melbourne): From $179, about 1 hour. Exterior trim repair.
+- [Headlight Restoration](https://www.mechanicnearyou.com.au/services/headlight-restoration-melbourne): From $199, about 1.5 hours. Restores cloudy or yellow headlight lenses.
 - [Engine Mount Replacement](https://www.mechanicnearyou.com.au/services/engine-mount-replacement-melbourne): From $249 including a standard mount, about 2 hours.
 - [Control Arm Replacement](https://www.mechanicnearyou.com.au/services/control-arm-replacement-melbourne): From $349 per arm including the part, about 2 hours.
 - [Shock Absorber Replacement](https://www.mechanicnearyou.com.au/services/shock-absorber-replacement-melbourne): From $399 per pair including standard shocks, about 2 hours.
@@ -133,6 +132,7 @@ const content = `# Mechanic Near You
 ## Main pages
 
 - [Home](https://www.mechanicnearyou.com.au/): Overview, reviews, service areas and contact details.
+- [About Mechanic Near You](https://www.mechanicnearyou.com.au/about): Who we are, how we work, hours, areas and key prices.
 - [All services and price list](https://www.mechanicnearyou.com.au/services): Every service with its starting price and typical duration.
 - [All service areas](https://www.mechanicnearyou.com.au/locations): Every suburb covered.
 - [Book a mechanic](https://www.mechanicnearyou.com.au/book-service): Online booking request form.
