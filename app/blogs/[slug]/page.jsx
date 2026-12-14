@@ -11,6 +11,8 @@ import Blog from "@/models/Blog";
 
 import BlogDetails from "./BlogDetails";
 
+export const dynamic = "force-dynamic";
+
 
 function getPageTitle(title) {
   const suffix = " | Mechanic Near You";

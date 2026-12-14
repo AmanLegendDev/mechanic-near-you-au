@@ -8,7 +8,7 @@ import BlogsPage from "./BlogsPage";
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const FAQ_ITEMS = [
   {
