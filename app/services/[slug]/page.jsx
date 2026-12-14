@@ -16,6 +16,8 @@ import FAQSchema from "@/components/seo/FAQSchema";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 
+export const dynamic = "force-dynamic";
+
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
