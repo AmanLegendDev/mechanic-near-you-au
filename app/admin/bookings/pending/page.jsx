@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BookingVideo from "@/components/booking/BookingVideo";
 import {
   formatBookingDate,
 } from "@/app/lib/formatBookingDate";
@@ -881,22 +882,7 @@ Video
 
 </h4>
 
-<video
-controls
-preload="metadata"
-className="
-w-full
-rounded-2xl
-border
-border-white/10
-"
->
-
-<source
-src={selectedBooking.video}
-/>
-
-</video>
+<BookingVideo src={selectedBooking.video} className="aspect-video w-full rounded-2xl border border-white/10" />
 
 </div>
 
