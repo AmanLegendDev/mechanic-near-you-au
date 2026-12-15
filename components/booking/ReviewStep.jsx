@@ -1,3 +1,4 @@
+import BookingVideo from "./BookingVideo";
 export default function ReviewStep({
   formData,
   prevStep,
@@ -583,23 +584,7 @@ Video
 
 </h4>
 
-<video
-controls
-preload="metadata"
-className="
-w-full
-overflow-hidden
-rounded-2xl
-border
-border-white/10
-"
->
-
-<source
-src={formData.video}
-/>
-
-</video>
+<BookingVideo src={formData.video} className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10" />
 
 </div>
 
