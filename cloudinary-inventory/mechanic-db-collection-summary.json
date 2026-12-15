@@ -1,0 +1,37 @@
+[
+  {
+    "collection": "blockedtimeslots",
+    "documents": 0,
+    "cloudinaryUrlReferences": 0
+  },
+  {
+    "collection": "blockeddates",
+    "documents": 0,
+    "cloudinaryUrlReferences": 0
+  },
+  {
+    "collection": "counters",
+    "documents": 1,
+    "cloudinaryUrlReferences": 0
+  },
+  {
+    "collection": "bookings",
+    "documents": 34,
+    "cloudinaryUrlReferences": 11
+  },
+  {
+    "collection": "services",
+    "documents": 37,
+    "cloudinaryUrlReferences": 78
+  },
+  {
+    "collection": "blogs",
+    "documents": 239,
+    "cloudinaryUrlReferences": 477
+  },
+  {
+    "collection": "admins",
+    "documents": 1,
+    "cloudinaryUrlReferences": 0
+  }
+]
