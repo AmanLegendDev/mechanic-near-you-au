@@ -35,13 +35,17 @@ const serviceSlugs = [
 
 const nextConfig = {
   images: {
-    // Cloudinary resizes and compresses images (see app/lib/cloudinaryLoader.js)
+    // Keep Cloudinary enabled for legacy content while new media uses Bunny CDN.
     loader: "custom",
     loaderFile: "./app/lib/cloudinaryLoader.js",
     remotePatterns: [
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "mechanic-near-you-media-au.b-cdn.net",
       },
     ],
   },

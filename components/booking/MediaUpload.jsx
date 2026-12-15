@@ -2,9 +2,6 @@
 
 import { useRef, useState } from "react";
 
-const CLOUDINARY_CLOUD_NAME = "du8kmbwz1";
-const UPLOAD_PRESET = "mechanic-bookings";
-
 const MAX_IMAGES = 5;
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
 
@@ -30,37 +27,102 @@ export default function MediaUpload({ formData, setFormData }) {
 
   const [uploadingImages, setUploadingImages] = useState(false);
   const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
 
   const images = formData?.images || [];
   const video = formData?.video || "";
 
-  const uploadFile = async (file, type) => {
+  const uploadImage = async (file) => {
     const data = new FormData();
-
     data.append("file", file);
-    data.append("upload_preset", UPLOAD_PRESET);
 
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`,
-      {
-        method: "POST",
-        body: data,
-      }
-    );
-
+    const response = await fetch("/api/booking-media/image", {
+      method: "POST",
+      body: data,
+    });
     const result = await response.json();
 
-    if (!response.ok) {
-      throw new Error(
-        result?.error?.message || "Upload failed"
-      );
+    if (!response.ok || !result?.url) {
+      throw new Error(result?.error || "Image upload failed.");
     }
 
-    if (!result?.secure_url) {
-      throw new Error("Upload completed but no URL was returned.");
+    return result.url;
+  };
+
+  const encodeMetadata = (value) => {
+    const bytes = new TextEncoder().encode(value);
+    let binary = "";
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    return btoa(binary);
+  };
+
+  const uploadVideo = async (file) => {
+    const authResponse = await fetch("/api/booking-media/video-upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: file.name, fileType: file.type }),
+    });
+    const credentials = await authResponse.json();
+
+    if (!authResponse.ok) {
+      throw new Error(credentials?.error || "Could not prepare video upload.");
     }
 
-    return result.secure_url;
+    const endpoint = "https://video.bunnycdn.com/tusupload";
+    const authHeaders = {
+      "Tus-Resumable": "1.0.0",
+      AuthorizationSignature: credentials.signature,
+      AuthorizationExpire: String(credentials.expirationTime),
+      LibraryId: String(credentials.libraryId),
+      VideoId: credentials.videoId,
+    };
+
+    const createResponse = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        ...authHeaders,
+        "Upload-Length": String(file.size),
+        "Upload-Metadata": `filetype ${encodeMetadata(file.type)},title ${encodeMetadata(file.name)}`,
+      },
+    });
+
+    if (createResponse.status !== 201) {
+      throw new Error("Bunny Stream could not start the video upload.");
+    }
+
+    const uploadLocation = createResponse.headers.get("Location");
+    if (!uploadLocation) {
+      throw new Error("Bunny Stream did not return an upload location.");
+    }
+
+    const uploadUrl = new URL(uploadLocation, endpoint).toString();
+    const chunkSize = 5 * 1024 * 1024;
+    let offset = 0;
+
+    while (offset < file.size) {
+      const chunk = file.slice(offset, Math.min(offset + chunkSize, file.size));
+      const patchResponse = await fetch(uploadUrl, {
+        method: "PATCH",
+        headers: {
+          ...authHeaders,
+          "Upload-Offset": String(offset),
+          "Content-Type": "application/offset+octet-stream",
+        },
+        body: chunk,
+      });
+
+      if (patchResponse.status !== 204) {
+        throw new Error("Video upload was interrupted. Please try again.");
+      }
+
+      const nextOffset = Number(patchResponse.headers.get("Upload-Offset"));
+      offset = Number.isFinite(nextOffset) && nextOffset > offset
+        ? nextOffset
+        : offset + chunk.size;
+      setVideoProgress(Math.min(100, Math.round((offset / file.size) * 100)));
+    }
+
+    return credentials.embedUrl;
   };
 
   const handleImages = async (e) => {
@@ -100,7 +162,7 @@ export default function MediaUpload({ formData, setFormData }) {
       setUploadingImages(true);
 
       const uploadedUrls = await Promise.all(
-        files.map((file) => uploadFile(file, "image"))
+        files.map(uploadImage)
       );
 
       setFormData((previous) => ({
@@ -155,11 +217,9 @@ export default function MediaUpload({ formData, setFormData }) {
 
     try {
       setUploadingVideo(true);
+      setVideoProgress(0);
 
-      const uploadedUrl = await uploadFile(
-        file,
-        "video"
-      );
+      const uploadedUrl = await uploadVideo(file);
 
       setFormData((previous) => ({
         ...previous,
@@ -323,7 +383,7 @@ export default function MediaUpload({ formData, setFormData }) {
         <div className="mb-3 flex items-center justify-between gap-3">
           <h4 className="font-medium text-white">
             {uploadingVideo
-              ? "Uploading video..."
+              ? `Uploading video... ${videoProgress}%`
               : "🎥 Vehicle Video"}
           </h4>
 
@@ -361,7 +421,7 @@ export default function MediaUpload({ formData, setFormData }) {
         >
           <div className="text-lg font-semibold text-white">
             {uploadingVideo
-              ? "Uploading..."
+              ? `Uploading... ${videoProgress}%`
               : video
               ? "🎥 Replace Video"
               : "🎥 Select Video"}

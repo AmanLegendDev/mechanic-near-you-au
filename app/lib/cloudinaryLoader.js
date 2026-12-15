@@ -13,8 +13,8 @@ export default function cloudinaryLoader({ src, width, quality }) {
     return src.replace("/upload/", `/upload/${params}/`);
   }
 
-  // Local or other images: unchanged (width param keeps Next.js happy)
-  return `${src}${src.includes("?") ? "&" : "?"}w=${width}`;
+  // Bunny CDN and local public assets are served without Cloudinary transformations.
+  return src;
 }
 
 /*
