@@ -21,6 +21,8 @@ import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
+export const dynamic = "force-dynamic";
+
 // ============================================================================
 // HOMEPAGE SEO METADATA
 // ============================================================================
