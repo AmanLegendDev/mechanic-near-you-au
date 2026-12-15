@@ -7,6 +7,7 @@ import {
 } from "@/app/lib/formatBookingDate";
 
 import EditBookingModal from "@/app/admin/EditBookingModal";
+import BookingVideo from "@/components/booking/BookingVideo";
 import {
   ClipboardList,
   Clock3,
@@ -1210,22 +1211,7 @@ Video
 
 </h4>
 
-<video
-controls
-preload="metadata"
-className="
-w-full
-rounded-2xl
-border
-border-white/10
-"
->
-
-<source
-src={selectedBooking.video}
-/>
-
-</video>
+<BookingVideo src={selectedBooking.video} className="aspect-video w-full rounded-2xl border border-white/10" />
 
 </div>
 
