@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { optimiseCloudinaryUrl } from "@/app/lib/cloudinaryLoader";
 
 import {
   useEffect,
@@ -433,7 +432,7 @@ md:p-12
     .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
     .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, "")
     .replace(/<img\b([^>]*?)src="([^"]+)"([^>]*)>/gi, (tag, before, src, after) =>
-      `<img${before}src="${optimiseCloudinaryUrl(src)}"${after.includes("loading=") ? "" : ' loading="lazy" decoding="async"'}${after}>`
+      `<img${before}src="${src}"${after.includes("loading=") ? "" : ' loading="lazy" decoding="async"'}${after}>`
     ),
 }}
 />
