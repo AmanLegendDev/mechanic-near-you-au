@@ -85,6 +85,13 @@ export default function ReviewBookingPage() {
         );
       }
 
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "booking_submitted", {
+          service: String(formData?.serviceName || "").slice(0, 100),
+          transport_type: "beacon",
+        });
+      }
+
       sessionStorage.removeItem("bookingData");
       sessionStorage.removeItem("bookingStep");
 
