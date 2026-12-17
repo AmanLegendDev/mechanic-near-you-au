@@ -73,6 +73,7 @@ export default function ReviewBookingPage() {
       if (!response.ok || !data?.success) {
         throw new Error(
           data?.message ||
+            data?.error ||
             "Unable to create your booking. Please try again."
         );
       }

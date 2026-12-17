@@ -361,6 +361,17 @@ export default function LocationStep({
           <p className="mt-2 text-sm text-slate-400">
             Select a date and an available time slot.
           </p>
+
+          <p className="mt-2 text-sm text-slate-300">
+            Online bookings start from tomorrow. Need a mechanic today?{" "}
+            <a
+              href="tel:0406396397"
+              className="font-semibold text-blue-400 underline underline-offset-2"
+            >
+              Call 0406 396 397
+            </a>{" "}
+            (7am to 9pm, 7 days).
+          </p>
         </div>
 
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
