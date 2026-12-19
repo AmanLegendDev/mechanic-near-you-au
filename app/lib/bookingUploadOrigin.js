@@ -11,7 +11,9 @@ const DEVELOPMENT_UPLOAD_ORIGINS = new Set([
 /**
  * Validate browser upload requests against explicit trusted origins.
  *
- * Do not compare Origin with new URL(req.url).origin: behind a reverse proxy,
+ * Do not compare Origin with new URL
+ * 
+ * (req.url).origin: behind a reverse proxy,
  * Next.js may see the internal upstream URL rather than the public HTTPS URL.
  */
 export function isAllowedBookingUploadOrigin(req) {
