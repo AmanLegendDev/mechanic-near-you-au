@@ -1,15 +1,11 @@
 import { createHash } from "node:crypto";
+import { isAllowedBookingUploadOrigin } from "@/app/lib/bookingUploadOrigin";
 
 export const runtime = "nodejs";
 
 const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
 const recentRequests = new Map();
 const MAX_REQUESTS_PER_HOUR = 8;
-
-function isSameOrigin(req) {
-  const origin = req.headers.get("origin");
-  return !origin || origin === new URL(req.url).origin;
-}
 
 function allowRequest(req) {
   const forwarded = req.headers.get("x-forwarded-for");
@@ -29,7 +25,7 @@ function allowRequest(req) {
 
 export async function POST(req) {
   try {
-    if (!isSameOrigin(req)) {
+    if (!isAllowedBookingUploadOrigin(req)) {
       return Response.json({ error: "Invalid upload origin." }, { status: 403 });
     }
 
