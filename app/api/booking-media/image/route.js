@@ -1,4 +1,5 @@
 import { uploadImageToBunny } from "@/app/lib/bunnyStorage";
+import { isAllowedBookingUploadOrigin } from "@/app/lib/bookingUploadOrigin";
 
 export const runtime = "nodejs";
 
@@ -22,10 +23,7 @@ function allowImageUpload(req) {
 
 export async function POST(req) {
   try {
-    const origin = req.headers.get("origin");
-    const requestOrigin = new URL(req.url).origin;
-
-    if (origin && origin !== requestOrigin) {
+    if (!isAllowedBookingUploadOrigin(req)) {
       return Response.json({ error: "Invalid upload origin." }, { status: 403 });
     }
 
