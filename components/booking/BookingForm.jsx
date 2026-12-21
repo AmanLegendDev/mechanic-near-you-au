@@ -304,10 +304,7 @@ export default function BookingForm() {
         "Vehicle model is required";
     }
 
-    if (!formData.vehicleYear.trim()) {
-      newErrors.vehicleYear =
-        "Vehicle year is required";
-    }
+    // Vehicle year is optional: the mechanic can confirm it on the call.
 
     setErrors(newErrors);
 

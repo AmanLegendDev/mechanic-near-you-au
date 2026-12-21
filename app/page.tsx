@@ -20,6 +20,7 @@ import EmergencyAssistance from "@/components/EmergencyAssistance";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import QuickCallbackForm from "@/components/QuickCallbackForm";
 
 export const dynamic = "force-dynamic";
 
@@ -206,6 +207,10 @@ export default async function Home() {
       {/* HERO */}
 
       <Hero />
+
+      {/* QUICK CALL-BACK FORM */}
+
+      <QuickCallbackForm />
 
       {/* FEATURED SERVICES */}
 
