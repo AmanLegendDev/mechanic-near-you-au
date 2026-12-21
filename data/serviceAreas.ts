@@ -121,7 +121,7 @@ export const serviceAreas: ServiceArea[] = [
   country: "Australia",
 
   seo: {
-    metaTitle: "Mechanic Wyndham Vale | Local Mobile Mechanic 3024",
+    metaTitle: "Mechanic Wyndham Vale | Mobile Car Service & Repairs",
     metaDescription:
       "Mechanic based in Wyndham Vale. Car service from $149, logbook from $179, batteries from $110, at your home or the station car park. 7 days. 0406 396 397."
   },
@@ -323,7 +323,7 @@ export const serviceAreas: ServiceArea[] = [
   country: "Australia",
 
   seo: {
-    metaTitle: "Car Service Werribee | Mobile Mechanic & Roadside Help",
+    metaTitle: "Mobile Mechanic Werribee | Car Service & Repairs at Home",
     metaDescription:
       "Car service in Werribee from $149, at home, at work or roadside. Jump starts from $70, batteries from $110. Werribee mobile mechanic, 7 days. 0406 396 397."
   },
@@ -482,7 +482,7 @@ export const serviceAreas: ServiceArea[] = [
   country: "Australia",
 
   seo: {
-    metaTitle: "Car Service Hoppers Crossing | Mobile Mechanic 3029",
+    metaTitle: "Car Service & Mechanic Hoppers Crossing | We Come to You",
     metaDescription:
       "Car service in Hoppers Crossing at your home or work. General service from $149, logbook from $179, brakes from $149. Mobile mechanic, 7 days. 0406 396 397."
   },

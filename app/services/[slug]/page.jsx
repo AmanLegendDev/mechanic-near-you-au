@@ -48,8 +48,26 @@ export async function generateMetadata({ params }) {
       ? `${metaDescription.slice(0, 152).trimEnd()}...`
       : metaDescription;
 
+  // Put the starting price in the search title: it matches "cost" and
+  // "price" searches and gives people a reason to click.
+  const price = Number(service.startingPrice);
+  // Battery replacement price excludes the battery itself, so say so.
+  const isBatteryReplacement = service.slug.includes("battery-replacement");
+  const pricedTitles = !price
+    ? []
+    : isBatteryReplacement
+    ? [`${service.title} | From $${price} + Battery`]
+    : [
+        `${service.title} | From $${price}, We Come to You`,
+        `${service.title} | From $${price}, Mobile`,
+        `${service.title} | From $${price}`,
+      ];
+  const seoTitle =
+    pricedTitles.find((t) => t.length <= 60) ||
+    `${service.title} | Mechanic Near You`;
+
   return {
-    title: `${service.title} | Mechanic Near You`,
+    title: seoTitle,
     description,
 
     alternates: {
@@ -57,7 +75,7 @@ export async function generateMetadata({ params }) {
     },
 
     openGraph: {
-      title: `${service.title} | Mechanic Near You`,
+      title: seoTitle,
       description,
       url: `https://www.mechanicnearyou.com.au/services/${service.slug}`,
       images: service.featuredImage
