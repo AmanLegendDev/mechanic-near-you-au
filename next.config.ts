@@ -35,9 +35,11 @@ const serviceSlugs = [
 
 const nextConfig = {
   images: {
-    // Keep Cloudinary enabled for legacy content while new media uses Bunny CDN.
-    loader: "custom",
-    loaderFile: "./app/lib/cloudinaryLoader.js",
+    // Use Next.js' built-in optimizer for every image (Bunny CDN, Cloudinary
+    // legacy uploads and /public). It resizes and serves WebP/AVIF, so phones
+    // no longer download multi-megabyte originals.
+    formats: ["image/avif", "image/webp"],
+    qualities: [70, 75, 85],
     remotePatterns: [
       {
         protocol: "https",

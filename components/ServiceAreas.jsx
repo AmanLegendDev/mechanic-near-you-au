@@ -211,7 +211,7 @@ export default function ServiceAreas() {
                       {area.name}
                     </span>
 
-                    <span className="mt-1 block text-xs text-zinc-500">
+                    <span className="mt-1 block text-xs text-zinc-400">
                       View service area
                     </span>
                   </span>
@@ -221,7 +221,7 @@ export default function ServiceAreas() {
                     aria-hidden="true"
                     className="
                       shrink-0
-                      text-zinc-500
+                      text-zinc-400
                       transition-transform
                       duration-300
                       group-hover:translate-x-1

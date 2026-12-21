@@ -173,7 +173,7 @@ export default function FeaturedServicesCarousel({ services }) {
                       <div>
                         {hasPrice ? (
                           <>
-                            <p className="text-sm text-zinc-500">
+                            <p className="text-sm text-zinc-400">
                               Starting from
                             </p>
 

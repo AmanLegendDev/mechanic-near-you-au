@@ -13,7 +13,7 @@ export const metadata = {
   title: "Book Mobile Mechanic Melbourne",
 
   description:
-    "Book a trusted mobile mechanic across Melbourne and the Wyndham region. Schedule car servicing, diagnostics, brake repairs, battery replacement and roadside assistance at your location.",
+    "Book a mobile mechanic in Melbourne's west and Geelong. Car servicing, brakes, batteries and diagnostics at your home or work, 7 days, 7am to 9pm.",
 
   alternates: {
     canonical: "https://www.mechanicnearyou.com.au/book-service",

@@ -318,7 +318,7 @@ export default async function ServiceDetailsPage({
                   text-xs
                   uppercase
                   tracking-wider
-                  text-zinc-500
+                  text-zinc-400
                 "
               >
                 Starting From
@@ -352,7 +352,7 @@ export default async function ServiceDetailsPage({
                   text-xs
                   uppercase
                   tracking-wider
-                  text-zinc-500
+                  text-zinc-400
                 "
               >
                 Estimated Time

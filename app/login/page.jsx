@@ -114,7 +114,7 @@ return ( <section className="relative flex min-h-screen items-center justify-cen
       <div className="relative">
         <Mail
           size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
         />
 
         <input
@@ -145,7 +145,7 @@ return ( <section className="relative flex min-h-screen items-center justify-cen
       <div className="relative">
         <Lock
           size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
         />
 
         <input
@@ -216,7 +216,7 @@ return ( <section className="relative flex min-h-screen items-center justify-cen
 
     {/* Footer */}
     <div className="mt-8 border-t border-white/10 pt-5 text-center">
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-zinc-400">
         Protected Admin Portal
       </p>
     </div>

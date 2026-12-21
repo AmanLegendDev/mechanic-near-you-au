@@ -222,7 +222,7 @@ export default function LocationStep({
                 value={formData.address}
                 onChange={handleAddressChange}
                 aria-invalid={Boolean(errors?.address)}
-                className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
+                className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-400 outline-none transition-all duration-300 ${
                   errors?.address
                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
                     : "border-white/10 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
@@ -255,7 +255,7 @@ export default function LocationStep({
                   value={formData.suburb}
                   onChange={handleSuburbChange}
                   aria-invalid={Boolean(errors?.suburb)}
-                  className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
+                  className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-400 outline-none transition-all duration-300 ${
                     errors?.suburb
                       ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
                       : "border-white/10 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
@@ -286,7 +286,7 @@ export default function LocationStep({
                   value={formData.postcode}
                   onChange={handlePostcodeChange}
                   aria-invalid={Boolean(errors?.postcode)}
-                  className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 ${
+                  className={`w-full rounded-2xl border bg-[#111827] px-5 py-4 text-white placeholder:text-slate-400 outline-none transition-all duration-300 ${
                     errors?.postcode
                       ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
                       : "border-white/10 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"

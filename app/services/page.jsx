@@ -373,7 +373,7 @@ export default async function ServicesPage() {
 
                         <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5">
                           <div>
-                            <p className="text-xs uppercase tracking-wider text-zinc-500">
+                            <p className="text-xs uppercase tracking-wider text-zinc-400">
                               Starting from
                             </p>
                             <p className="mt-1 text-2xl font-bold text-blue-400">
@@ -383,7 +383,7 @@ export default async function ServicesPage() {
 
                           {service.estimatedTime && (
                             <div className="text-right">
-                              <p className="text-xs uppercase tracking-wider text-zinc-500">
+                              <p className="text-xs uppercase tracking-wider text-zinc-400">
                                 Usual time
                               </p>
                               <p className="mt-1 text-sm font-semibold text-white">
@@ -432,7 +432,7 @@ export default async function ServicesPage() {
               </div>
             )}
 
-            <p className="mt-8 text-sm leading-6 text-zinc-500">
+            <p className="mt-8 text-sm leading-6 text-zinc-400">
               Prices shown are starting prices, not a final quote. The exact
               cost and work required depend on your vehicle and circumstances.
               Confirm the price before authorising any work.
@@ -523,7 +523,7 @@ export default async function ServicesPage() {
               ))}
             </div>
 
-            <p className="mt-8 text-sm leading-7 text-zinc-500">
+            <p className="mt-8 text-sm leading-7 text-zinc-400">
               All prices are starting prices and should be confirmed before
               work begins. Ask whether parts, additional labour and any
               applicable call-out costs are included in your quote.

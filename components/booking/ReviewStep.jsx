@@ -128,7 +128,7 @@ export default function ReviewStep({
             className="
               mt-1
               text-sm
-              text-slate-500
+              text-slate-400
             "
           >
             Information Added
@@ -171,7 +171,7 @@ export default function ReviewStep({
             className="
               mt-1
               text-sm
-              text-slate-500
+              text-slate-400
             "
           >
             Details Verified
@@ -214,7 +214,7 @@ export default function ReviewStep({
             className="
               mt-1
               text-sm
-              text-slate-500
+              text-slate-400
             "
           >
             Service Selected
@@ -259,7 +259,7 @@ export default function ReviewStep({
             className="
               mt-1
               text-sm
-              text-slate-500
+              text-slate-400
             "
           >
             Ready To Confirm
@@ -316,7 +316,7 @@ export default function ReviewStep({
           Vehicle Information
         </h3>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           Vehicle details provided
         </p>
 
@@ -383,7 +383,7 @@ export default function ReviewStep({
           Contact Details
         </h3>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           Customer information
         </p>
 
@@ -450,7 +450,7 @@ export default function ReviewStep({
           Service Details
         </h3>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           Selected service information
         </p>
 
@@ -520,7 +520,7 @@ Vehicle Photos & Video
 
 </h3>
 
-<p className="text-sm text-slate-500">
+<p className="text-sm text-slate-400">
 
 Uploaded by customer
 
@@ -633,7 +633,7 @@ Video
           Appointment Preference
         </h3>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           Preferred booking schedule
         </p>
 
@@ -709,7 +709,7 @@ Video
       <p
         className="
           text-sm
-          text-slate-500
+          text-slate-400
         "
       >
         Location details for mechanic visit
@@ -1192,7 +1192,7 @@ function Info({
           text-[11px]
           uppercase
           tracking-[0.2em]
-          text-slate-500
+          text-slate-400
         "
       >
         {label}

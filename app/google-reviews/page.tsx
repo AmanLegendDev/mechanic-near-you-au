@@ -214,6 +214,7 @@ export default function GoogleReviewsPage() {
                       </h2>
                       <div
                         className="mt-1 text-amber-400"
+                        role="img"
                         aria-label={`${rating} out of 5 stars`}
                       >
                         {"★".repeat(rating)}
@@ -223,7 +224,7 @@ export default function GoogleReviewsPage() {
                       </div>
                     </div>
 
-                    <time className="shrink-0 text-xs text-slate-500">
+                    <time className="shrink-0 text-xs text-slate-400">
                       {formatDate(review.createTime)}
                     </time>
                   </div>

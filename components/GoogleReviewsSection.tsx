@@ -110,6 +110,7 @@ function ReviewCard({
         <div className="mb-4 flex items-center justify-between">
           <div
             className="flex gap-1 text-amber-400"
+            role="img"
             aria-label={`${rating} star rating`}
           >
             {Array.from({ length: rating }, (_, index) => (
@@ -302,7 +303,7 @@ export default function GoogleReviewsSection() {
                   {GOOGLE_RATING}
                 </span>
 
-                <span className="text-sm text-slate-500">/ 5</span>
+                <span className="text-sm text-slate-400">/ 5</span>
               </div>
 
               <p className="text-xs font-medium text-slate-400">
@@ -381,7 +382,7 @@ export default function GoogleReviewsSection() {
 
         {/* Bottom Trust Strip */}
         <div className="border-t border-slate-900 pt-8 text-center">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 sm:text-sm">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-400 sm:text-sm">
             Real Customer Feedback · Mechanic Near You
           </p>
         </div>

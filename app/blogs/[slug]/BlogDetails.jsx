@@ -23,6 +23,21 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
+
+/*
+ * Route Bunny CDN, Cloudinary and local images through the built-in
+ * Next.js image optimizer so blog images are resized and served as WebP/AVIF.
+ */
+function optimisedImageUrl(src, width) {
+  if (typeof src !== "string" || !src) return src;
+  const allowed =
+    src.startsWith("https://mechanic-near-you-media-au.b-cdn.net/") ||
+    src.startsWith("https://res.cloudinary.com/") ||
+    (src.startsWith("/") && !src.startsWith("//") && !src.startsWith("/_next/"));
+  if (!allowed) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+}
+
 export default function BlogDetailsPage({ blog }) {
 
 
@@ -432,7 +447,7 @@ md:p-12
     .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
     .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, "")
     .replace(/<img\b([^>]*?)src="([^"]+)"([^>]*)>/gi, (tag, before, src, after) =>
-      `<img${before}src="${src}"${after.includes("loading=") ? "" : ' loading="lazy" decoding="async"'}${after}>`
+      `<img${before}src="${optimisedImageUrl(src, 1200)}"${after.includes("loading=") ? "" : ' loading="lazy" decoding="async"'}${after}>`
     ),
 }}
 />
@@ -518,7 +533,7 @@ md:p-12
               </Link>
 
               <Link
-                href="/contact"
+                href="tel:0406396397"
                 className="
                   inline-flex
                   items-center
@@ -650,9 +665,12 @@ md:p-12
                     >
 
                       <img
-                        src={
-                          item.featuredImage
-                        }
+                        src={optimisedImageUrl(
+                          item.featuredImage,
+                          640
+                        )}
+                        loading="lazy"
+                        decoding="async"
                        alt={`${item.title} | Mechanic Near You`}
                         className="
                           h-64
