@@ -90,6 +90,7 @@ export function isPublicApiRequest(path, method) {
   // Customers create bookings and upload booking media from the public form
   if (
     (path === "/api/bookings/create" ||
+      path === "/api/leads" ||
       path === "/api/booking-media/image" ||
       path === "/api/booking-media/video-upload") &&
     m === "POST"

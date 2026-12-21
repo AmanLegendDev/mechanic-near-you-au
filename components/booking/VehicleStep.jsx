@@ -193,7 +193,7 @@ export default function VehicleStep({
                 type="text"
                 inputMode="numeric"
                 autoComplete="off"
-                placeholder="Vehicle Year"
+                placeholder="Vehicle Year (optional)"
                 value={formData.vehicleYear}
                 onChange={(e) =>
                   setFormData({
