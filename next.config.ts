@@ -36,9 +36,9 @@ const serviceSlugs = [
 const nextConfig = {
   images: {
     // Use Next.js' built-in optimizer for every image (Bunny CDN, Cloudinary
-    // legacy uploads and /public). It resizes and serves WebP/AVIF, so phones
+    // legacy uploads and /public). It resizes and serves WebP, so phones
     // no longer download multi-megabyte originals.
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     qualities: [70, 75, 85],
     remotePatterns: [
       {
