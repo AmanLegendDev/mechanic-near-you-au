@@ -288,7 +288,7 @@ export default function MediaUpload({ formData, setFormData }) {
               : "📷 Vehicle Photos"}
           </h4>
 
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             {images.length}/{MAX_IMAGES}
           </span>
         </div>

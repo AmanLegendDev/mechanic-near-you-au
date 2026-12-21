@@ -98,7 +98,7 @@ export default function ProgressBar({ step }) {
                     ${
                       active
                         ? "text-blue-300 drop-shadow-[0_0_12px_rgba(59,130,246,0.9)]"
-                        : "text-slate-500"
+                        : "text-slate-400"
                     }
                   `}
                 >

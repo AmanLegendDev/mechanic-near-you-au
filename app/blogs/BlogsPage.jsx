@@ -198,7 +198,7 @@ export default function BlogsPage({ initialBlogs }) {
     left-5
     top-1/2
     -translate-y-1/2
-    text-zinc-500
+    text-zinc-400
     transition-colors
     duration-300
     peer-focus:text-blue-400
@@ -226,7 +226,7 @@ export default function BlogsPage({ initialBlogs }) {
   pl-14
   pr-5
   text-white
-  placeholder:text-zinc-500
+  placeholder:text-zinc-400
   placeholder:font-medium
 
   outline-none

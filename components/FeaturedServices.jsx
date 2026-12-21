@@ -154,7 +154,7 @@ export default function FeaturedServices({ services }) {
         </div>
 
         {/* Pricing Note */}
-        <p className="mx-auto mt-7 max-w-2xl text-center text-sm leading-6 text-zinc-500">
+        <p className="mx-auto mt-7 max-w-2xl text-center text-sm leading-6 text-zinc-400">
           Prices may vary depending on your vehicle and the parts required.
           Your exact price should be confirmed before work begins.
         </p>

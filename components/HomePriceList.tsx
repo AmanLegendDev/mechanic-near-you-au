@@ -64,7 +64,7 @@ export default function HomePriceList({ services }: { services: PriceItem[] }) {
           ))}
         </ul>
 
-        <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-zinc-500">
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-zinc-400">
           Some prices include standard parts, and some are labour with parts
           extra. Each service page tells you which. The final price depends on
           your car, and we always confirm it before any work starts.

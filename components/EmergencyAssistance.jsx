@@ -105,7 +105,7 @@ export default function EmergencyAssistance() {
                 check appointment availability.
               </p>
 
-              <p className="mt-4 text-sm leading-6 text-zinc-500">
+              <p className="mt-4 text-sm leading-6 text-zinc-400">
                 We confirm the price and arrange a suitable time before
                 work begins.
               </p>
@@ -174,7 +174,7 @@ export default function EmergencyAssistance() {
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
 
-              <p className="text-center text-xs leading-5 text-zinc-500">
+              <p className="text-center text-xs leading-5 text-zinc-400">
                 Appointment availability depends on bookings and parts.
               </p>
             </div>

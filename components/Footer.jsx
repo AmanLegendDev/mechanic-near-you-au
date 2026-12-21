@@ -259,7 +259,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="mt-14 border-t border-white/10 pt-8">
           <div className="flex flex-col gap-4 text-center md:flex-row md:items-center md:justify-between">
-            <p className="text-zinc-500">
+            <p className="text-zinc-400">
               © {new Date().getFullYear()} All Rights Reserved. By Mechanic
               Near You
             </p>

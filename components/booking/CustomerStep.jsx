@@ -6,7 +6,7 @@ export default function CustomerStep({
   errors,
 }) {
   const inputStyles =
-    "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30";
+    "w-full rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-white placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-500/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30";
 
   const errorInputStyles =
     "border-red-500 focus:border-red-500 focus:ring-red-500/20";
@@ -129,7 +129,7 @@ export default function CustomerStep({
               className="mb-2 block text-sm font-medium text-slate-200"
             >
               Email Address
-              <span className="ml-2 text-slate-500">
+              <span className="ml-2 text-slate-400">
                 (Optional)
               </span>
             </label>
