@@ -4519,5 +4519,648 @@ export const serviceAreas: ServiceArea[] = [
   }
 },
 
+{
+  slug: "sanctuary-lakes",
+  value: "SANCTUARY_LAKES",
+
+  name: "Sanctuary Lakes",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Sanctuary Lakes | Car Service at Home",
+    metaDescription:
+      "Mobile mechanic in Sanctuary Lakes. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Sanctuary Lakes, at Your Driveway",
+    description:
+      "Mechanic Near You services and repairs cars in Sanctuary Lakes, right where they're parked. We come to your home or work 7 days a week, 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Sanctuary Lakes is a quiet lakeside part of Point Cook, but getting to a workshop still means traffic, drop-offs and waiting around.",
+    "We skip all that. Our mobile mechanic comes to your driveway, does the job, explains what we found and stamps your logbook."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Sanctuary Lakes Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Sanctuary Lakes: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Sanctuary Lakes",
+    intro: "Around Sanctuary Lakes (Point Cook area), we often see:",
+    items: ["Batteries going flat after the car sits for a few days", "Brake squeal from short local trips", "Logbook services due on newer cars and SUVs", "Warning lights that need a scan", "Tyre punctures and slow leaks"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Sanctuary Lakes",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Sanctuary Lakes",
+    intro: "We cover all of Sanctuary Lakes. We also cover:",
+    areas: ["Point Cook", "Seabrook", "Altona Meadows", "Laverton", "Williams Landing", "Werribee"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Point Cook", href: "/locations/point-cook", type: "location" },
+    { label: "Mobile mechanic in Altona Meadows", href: "/locations/altona-meadows", type: "location" },
+    { label: "Mobile logbook service", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Brake inspection", href: "/services/brake-inspection-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Sanctuary Lakes?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Sanctuary Lakes, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Sanctuary Lakes?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Can you service my car without me being home?",
+      answer: "Yes, in many cases. If the car is parked somewhere safe and you can leave the keys, we can do the service and send you an update when it's done."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Sanctuary Lakes Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+{
+  slug: "seabrook",
+  value: "SEABROOK",
+
+  name: "Seabrook",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Seabrook | Car Service & Repairs at Home",
+    metaDescription:
+      "Mobile mechanic in Seabrook. Car service from $149, logbook from $179, jump starts from $70, at your home or work 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Seabrook Who Comes to You",
+    description:
+      "Car trouble in Seabrook? Mechanic Near You brings the mechanic to your home or workplace, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted before we start."
+  },
+
+  introduction: [
+    "Seabrook sits between Point Cook, Altona Meadows and Laverton. Lots of locals commute every day, so a car off the road is a real headache.",
+    "We service and fix cars at your place, so you don't lose half a day sitting in a workshop waiting room."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Seabrook Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Seabrook: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Seabrook",
+    intro: "Around Seabrook (Point Cook and Altona Meadows area), we often see:",
+    items: ["Cars that won't start in the morning", "Overdue services and old engine oil", "Brake pads worn from stop-start commuting", "Dashboard warning lights", "Aircon not cold enough in summer"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Seabrook",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Seabrook",
+    intro: "We cover all of Seabrook. We also cover:",
+    areas: ["Point Cook", "Altona Meadows", "Laverton", "Sanctuary Lakes", "Williams Landing", "Altona"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Point Cook", href: "/locations/point-cook", type: "location" },
+    { label: "Mobile mechanic in Laverton", href: "/locations/laverton", type: "location" },
+    { label: "Jump start and battery help", href: "/services/jump-start-car-battery-service-melbourne", type: "service" },
+    { label: "General car service", href: "/services/general-service-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Seabrook?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Seabrook, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Seabrook?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Do you charge extra to come to Seabrook?",
+      answer: "Seabrook is inside our normal area. We tell you the full price on the phone before we come, so there are no surprises."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Seabrook Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+{
+  slug: "derrimut",
+  value: "DERRIMUT",
+
+  name: "Derrimut",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Derrimut | Car & Ute Service at Home or Work",
+    metaDescription:
+      "Mobile mechanic in Derrimut for homes and workplaces. Car service from $149, logbook from $179, utes and vans too, 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Derrimut, at Home or at Work",
+    description:
+      "Mechanic Near You services cars, utes and vans across Derrimut, at your home or in the work car park. We work 7 days, 7am to 9pm. Car services start from $149, logbook services from $179, and we confirm the price before we start."
+  },
+
+  introduction: [
+    "Derrimut is a mix of homes and busy workplaces. Many people here drive for work, and some drive utes and vans that need to stay on the road.",
+    "We can service your car while you're at work, so you don't need to take a day off or find a lift."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Derrimut Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Derrimut: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Derrimut",
+    intro: "Around Derrimut (Brimbank, near Deer Park and Truganina), we often see:",
+    items: ["Utes and vans overdue for a service", "Brakes worn from heavy loads", "Batteries dying on cold mornings", "Warning lights on diesels", "Coolant leaks and overheating"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Derrimut",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Derrimut",
+    intro: "We cover all of Derrimut. We also cover:",
+    areas: ["Deer Park", "Truganina", "Caroline Springs", "Ravenhall", "Laverton", "Tarneit"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Deer Park", href: "/locations/deer-park", type: "location" },
+    { label: "Mobile mechanic in Truganina", href: "/locations/truganina", type: "location" },
+    { label: "General car service", href: "/services/general-service-melbourne", type: "service" },
+    { label: "Fleet and tradie servicing", href: "/blogs/fleet-servicing-tradies-small-businesses-melbourne-west", type: "blog" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Derrimut?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Derrimut, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Derrimut?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Can you service work utes and vans?",
+      answer: "Yes. We service utes and vans at your workplace or depot, as long as there's a safe, flat spot to work."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Derrimut Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+{
+  slug: "melton-south",
+  value: "MELTON_SOUTH",
+
+  name: "Melton South",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Melton South | Car Service at Your Home",
+    metaDescription:
+      "Mobile mechanic in Melton South. Car service from $149, logbook from $179, batteries from $110, at your home 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Melton South, at Your Home",
+    description:
+      "Mechanic Near You services and repairs cars at homes across Melton South, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Melton South is growing fast, with lots of new homes and families. Getting to a workshop and back can take a big chunk of your day.",
+    "We bring the workshop to you. Most services and common repairs are done in your driveway in one visit."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Melton South Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Melton South: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Melton South",
+    intro: "Around Melton South (south of Melton), we often see:",
+    items: ["First logbook services on new cars", "Batteries failing in hot summers", "Brake noise and worn pads", "Warning lights that need a scan", "Punctures from new-estate building sites"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Melton South",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Melton South",
+    intro: "We cover all of Melton South. We also cover:",
+    areas: ["Melton", "Eynesbury", "Rockbank", "Mount Cottrell", "Exford", "Caroline Springs"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Melton", href: "/locations/melton", type: "location" },
+    { label: "Mobile mechanic in Eynesbury", href: "/locations/eynesbury", type: "location" },
+    { label: "Mobile logbook service", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Tyre puncture repair", href: "/services/tyre-puncture-repair-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Melton South?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Melton South, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Melton South?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Will a mobile logbook service keep my new car warranty?",
+      answer: "Generally yes, as long as the service follows your logbook and uses parts that meet the specs. We stamp your logbook and give you an invoice."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Melton South Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+{
+  slug: "aintree",
+  value: "AINTREE",
+
+  name: "Aintree",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Aintree | Car Service & Repairs at Home",
+    metaDescription:
+      "Mobile mechanic in Aintree. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Aintree Who Comes to You",
+    description:
+      "Car trouble in Aintree? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+
+  introduction: [
+    "Aintree is one of the newer estates in Melbourne's west. Plenty of families here have two cars and not much spare time.",
+    "We come to your driveway, so you don't have to juggle lifts, drop-offs and pick-ups."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Aintree Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Aintree: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Aintree",
+    intro: "Around Aintree (Melbourne's west, near Rockbank and Caroline Springs), we often see:",
+    items: ["First and second logbook services", "Flat batteries", "Brake squeal and worn pads", "Tyre punctures", "Warning lights"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Aintree",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Aintree",
+    intro: "We cover all of Aintree. We also cover:",
+    areas: ["Rockbank", "Caroline Springs", "Deer Park", "Melton", "Truganina", "Derrimut"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Rockbank", href: "/locations/rockbank", type: "location" },
+    { label: "Mobile mechanic in Caroline Springs", href: "/locations/caroline-springs", type: "location" },
+    { label: "Mobile logbook service", href: "/services/mobile-logbook-service-melbourne", type: "service" },
+    { label: "Engine battery replacement", href: "/services/engine-battery-replacement-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Aintree?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Aintree, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Aintree?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "How fast can you get to Aintree?",
+      answer: "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Aintree Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+{
+  slug: "fraser-rise",
+  value: "FRASER_RISE",
+
+  name: "Fraser Rise",
+  state: "Victoria",
+  country: "Australia",
+
+  seo: {
+    metaTitle: "Mobile Mechanic Fraser Rise | Car Service at Your Home",
+    metaDescription:
+      "Mobile mechanic in Fraser Rise. Car service from $149, logbook from $179, jump starts from $70, at your home or work 7 days. Call 0406 396 397."
+  },
+
+  hero: {
+    title: "Mobile Mechanic in Fraser Rise, at Your Driveway",
+    description:
+      "Mechanic Near You services and repairs cars in Fraser Rise at your home or workplace, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and you get the price before we start."
+  },
+
+  introduction: [
+    "Fraser Rise is a newer area with lots of young families and long commutes. When the car needs a service, finding time is the hard part.",
+    "We make it easy. Book a time, and we service the car in your driveway while you get on with your day."
+  ],
+
+  whyChooseWorkshop: {
+    heading: "Why Fraser Rise Drivers Book a Mobile Mechanic",
+    paragraphs: [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+
+  pricingTable: {
+    heading: "Car Service Fraser Rise: Our Starting Prices",
+    intro: "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    items: [
+      { service: "Car service (general)", priceFrom: "$149", usualTime: "About 1 hour", href: "/services/general-service-melbourne" },
+      { service: "Logbook service", priceFrom: "$179", usualTime: "About 2 hours", href: "/services/mobile-logbook-service-melbourne" },
+      { service: "Car battery replacement", priceFrom: "$110", usualTime: "About 30 minutes" },
+      { service: "Jump start", priceFrom: "$70", usualTime: "About 30 minutes" },
+      { service: "Brake inspection", priceFrom: "$69", usualTime: "30 to 45 minutes", href: "/services/brake-inspection-melbourne" },
+      { service: "Tyre puncture repair", priceFrom: "$50", usualTime: "30 to 60 minutes", href: "/services/tyre-puncture-repair-melbourne" }
+    ],
+    footer: "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+
+  commonProblems: {
+    heading: "Common Car Problems We See in Fraser Rise",
+    intro: "Around Fraser Rise (Melbourne's north-west, near Plumpton and Taylors Hill), we often see:",
+    items: ["Logbook services on newer cars", "Cars that won't start", "Brake noise", "Warning lights", "Aircon not cooling properly"],
+    footer: "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+
+  services: {
+    heading: "Mobile Car Service and Repairs Across Fraser Rise",
+    intro: "Most jobs are done in one visit, at your home or work:",
+    items: [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    footer: "Every job is quoted before we start."
+  },
+
+  nearbyAreas: {
+    heading: "Areas We Cover Around Fraser Rise",
+    intro: "We cover all of Fraser Rise. We also cover:",
+    areas: ["Caroline Springs", "Rockbank", "Deer Park", "Melton", "Aintree", "Truganina"],
+    footer: "Not sure if we reach your street? Call us and ask."
+  },
+
+  internalLinks: [
+    { label: "Mobile mechanic in Caroline Springs", href: "/locations/caroline-springs", type: "location" },
+    { label: "Mobile mechanic in Rockbank", href: "/locations/rockbank", type: "location" },
+    { label: "General car service", href: "/services/general-service-melbourne", type: "service" },
+    { label: "Jump start and battery help", href: "/services/jump-start-car-battery-service-melbourne", type: "service" },
+    { label: "Book a mechanic online", href: "/book-service", type: "booking" }
+  ],
+
+  faq: [
+    {
+      question: "Do you come to Fraser Rise?",
+      answer: "Yes. We service and repair cars at homes and workplaces in Fraser Rise, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      question: "How much does a car service cost in Fraser Rise?",
+      answer: "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      question: "Do you cover Fraser Rise on weekends?",
+      answer: "Yes. We work 7 days a week, 7am to 9pm, including weekends. Call first so we can lock in a time."
+    }
+  ],
+
+  cta: {
+    heading: "Book a Fraser Rise Mobile Mechanic",
+    description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    buttonText: "Book My Mechanic",
+    phone: "0406 396 397"
+  }
+},
+
 ];
 
