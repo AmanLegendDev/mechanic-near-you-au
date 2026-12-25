@@ -902,7 +902,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Mobile Mechanic Near Me: Areas Around Point Cook",
     intro: "From Point Cook we also cover the suburbs next door, including the train-station side of Williams Landing:",
-    areas: ["Williams Landing", "Laverton", "Altona Meadows", "Seabrook", "Hoppers Crossing", "Werribee South"],
+    areas: ["Williams Landing", "Laverton", "Altona Meadows", "Seabrook", "Hoppers Crossing", "Werribee South", "Sanctuary Lakes"],
     footer: "Live on the edge of Point Cook and not sure if we come to you? Call and ask."
   },
 
@@ -1250,7 +1250,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Melton Suburbs We Cover",
     intro: "As well as the Melton town centre, we come out to:",
-    areas: ["Melton West", "Melton South", "Kurunjang", "Brookfield", "Harkness", "Eynesbury", "Rockbank"],
+    areas: ["Melton West", "Melton South", "Kurunjang", "Brookfield", "Harkness", "Eynesbury", "Rockbank", "Aintree"],
     footer: "Further out than these? Call us and we'll tell you honestly whether we can help or not."
   },
 
@@ -2162,7 +2162,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Hobsons Bay Suburbs We Cover",
     intro: "Near Altona, we also come out to:",
-    areas: ["Altona Meadows", "Seaholme", "Altona North", "Laverton", "Williamstown", "Point Cook"],
+    areas: ["Altona Meadows", "Seaholme", "Altona North", "Laverton", "Williamstown", "Point Cook", "Seabrook"],
     footer: "Not sure if we reach your street? Call and ask."
   },
 
@@ -3456,7 +3456,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Suburbs Near Caroline Springs",
     intro: "Around Caroline Springs, we also cover:",
-    areas: ["Deer Park", "Ravenhall", "Burnside", "Burnside Heights", "Taylors Hill", "Rockbank"],
+    areas: ["Deer Park", "Ravenhall", "Burnside", "Burnside Heights", "Taylors Hill", "Rockbank", "Fraser Rise", "Aintree"],
     footer: "Call to check if you're further out."
   },
 
@@ -3784,7 +3784,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Truganina",
     intro: "We work across all of Truganina, from the newer estates near Leakes Road to the streets near Williams Landing. We also cover:",
-    areas: ["Tarneit", "Williams Landing", "Laverton", "Hoppers Crossing", "Deer Park", "Point Cook"],
+    areas: ["Tarneit", "Williams Landing", "Laverton", "Hoppers Crossing", "Deer Park", "Point Cook", "Derrimut"],
     footer: "If your estate is brand new and your street isn't on the map yet, send us the address and we'll confirm it."
   },
 
@@ -3904,7 +3904,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Laverton",
     intro: "We work across Laverton and the streets around Laverton Station. We also cover:",
-    areas: ["Williams Landing", "Point Cook", "Altona", "Altona North", "Truganina", "Hoppers Crossing"],
+    areas: ["Williams Landing", "Point Cook", "Altona", "Altona North", "Truganina", "Hoppers Crossing", "Derrimut"],
     footer: "Not sure if we cover your street? Call us and ask."
   },
 
@@ -4024,7 +4024,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Rockbank",
     intro: "We cover Rockbank and the new suburbs around it, including Aintree, Fraser Rise, Bonnie Brook, Thornhill Park and Deanside. We also cover:",
-    areas: ["Melton", "Caroline Springs", "Deer Park", "Eynesbury", "Truganina", "Tarneit"],
+    areas: ["Melton", "Caroline Springs", "Deer Park", "Eynesbury", "Truganina", "Tarneit", "Aintree", "Fraser Rise"],
     footer: "If your street is so new it isn't on the map yet, send us the address and we'll confirm it."
   },
 
@@ -4370,7 +4370,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Altona Meadows",
     intro: "We cover all of Altona Meadows. We also cover:",
-    areas: ["Point Cook", "Laverton", "Altona", "Williams Landing", "Altona North", "Truganina"],
+    areas: ["Point Cook", "Laverton", "Altona", "Williams Landing", "Altona North", "Truganina", "Seabrook", "Sanctuary Lakes"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
