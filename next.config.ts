@@ -109,6 +109,13 @@ const nextConfig = {
         permanent: true,
       },
 
+      // 26 Dec 2026: blog was competing with the service page for "pre purchase car inspection melbourne"; consolidate into the service page
+      {
+        source: "/blogs/pre-purchase-car-inspection-melbourne",
+        destination: "/services/pre-purchase-car-inspection-melbourne",
+        permanent: true,
+      },
+
       // Old Contact URL
       {
         source: "/contact",
