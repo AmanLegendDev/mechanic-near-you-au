@@ -12,21 +12,96 @@ import {
   Star,
   Clock3,
   MapPin,
+  ChevronDown,
 } from "lucide-react";
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
+import { serviceMenu, areaMenu, brandMenu } from "@/components/navMenus";
 
 const navLinks = [
-  { name: "SERVICES", href: "/services" },
-  { name: "LOCATIONS", href: "/locations" },
-  { name: "CAR BRANDS", href: "/cars" },
+  { name: "SERVICES", href: "/services", menu: "services" },
+  { name: "AREAS", href: "/locations", menu: "areas" },
+  { name: "CAR BRANDS", href: "/cars", menu: "brands" },
   { name: "BLOGS", href: "/blogs" },
   { name: "WHY US", href: "/#why-us" },
   { name: "CONTACT", href: "/#contact" },
 ];
 
+function DesktopPanel({ menu }) {
+  if (menu === "services") {
+    return (
+      <div className="w-[560px] p-6">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-300">Popular services · price from</p>
+        <ul className="grid grid-cols-2 gap-1">
+          {serviceMenu.map((s) => (
+            <li key={s.href}>
+              <Link href={s.href} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-zinc-200 transition hover:bg-white/5 hover:text-white">
+                <span>{s.label}</span>
+                <span className="font-semibold text-blue-300">{s.price}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/services" className="mt-4 block rounded-xl bg-blue-600/15 px-4 py-3 text-center text-sm font-semibold text-blue-200 hover:bg-blue-600/25">
+          See all services &amp; prices →
+        </Link>
+      </div>
+    );
+  }
+  if (menu === "areas") {
+    return (
+      <div className="w-[720px] p-6">
+        <div className="grid grid-cols-4 gap-6">
+          {areaMenu.map((g) => (
+            <div key={g.group}>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-300">{g.group}</p>
+              <ul className="space-y-1">
+                {g.areas.map(([name, slug]) => (
+                  <li key={slug}>
+                    <Link href={`/locations/${slug}`} className="block rounded-lg px-2 py-1.5 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link href="/locations" className="mt-5 block rounded-xl bg-blue-600/15 px-4 py-3 text-center text-sm font-semibold text-blue-200 hover:bg-blue-600/25">
+          See all areas we cover →
+        </Link>
+      </div>
+    );
+  }
+  return (
+    <div className="w-[560px] p-6">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-300">Brands we service</p>
+      <ul className="grid grid-cols-3 gap-1">
+        {brandMenu.map(([name, slug]) => (
+          <li key={slug}>
+            <Link href={`/cars/${slug}`} className="block rounded-lg px-3 py-2 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white">
+              {name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link href="/cars" className="mt-4 block rounded-xl bg-blue-600/15 px-4 py-3 text-center text-sm font-semibold text-blue-200 hover:bg-blue-600/25">
+        All car brands →
+      </Link>
+    </div>
+  );
+}
+
+function mobileItems(menu) {
+  if (menu === "services") return serviceMenu.map((s) => [`${s.label} · $${s.price.replace("$", "")}`, s.href]);
+  if (menu === "areas") return areaMenu.flatMap((g) => g.areas.map(([n, slug]) => [n, `/locations/${slug}`]));
+  if (menu === "brands") return brandMenu.map(([n, slug]) => [n, `/cars/${slug}`]);
+  return [];
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openSection, setOpenSection] = useState(null);
   const pathname = usePathname() || "/";
 
   // Solid header once the page scrolls, so text never shows through it
@@ -137,26 +212,42 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden items-center gap-8 xl:gap-10 lg:flex">
+            <div className="hidden items-center gap-7 xl:gap-9 lg:flex">
               {navLinks.map((item) => {
                 const active = isActive(item.href);
                 return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative py-2 text-[13px] font-semibold tracking-wider transition-colors duration-300 hover:text-white ${
-                      active ? "text-white" : "text-white/75"
-                    }`}
-                  >
-                    {item.name}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 transition-all duration-300 ${
-                        active ? "w-full" : "w-0 group-hover:w-full"
+                  <div key={item.name} className="group relative">
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      aria-haspopup={item.menu ? "true" : undefined}
+                      className={`relative flex items-center gap-1 py-6 text-[13px] font-semibold tracking-wider transition-colors duration-300 hover:text-white ${
+                        active ? "text-white" : "text-white/75"
                       }`}
-                    />
-                  </Link>
+                    >
+                      {item.name}
+                      {item.menu && (
+                        <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute bottom-4 left-0 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 transition-all duration-300 ${
+                          active ? "w-full" : "w-0 group-hover:w-full"
+                        }`}
+                      />
+                    </Link>
+                    {item.menu && (
+                      <div
+                        className={`invisible absolute top-full z-50 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
+                          item.menu === "areas" ? "left-1/2 -translate-x-1/2" : "left-0"
+                        }`}
+                      >
+                        <div className="rounded-3xl border border-white/10 bg-[#0B1220]/[0.98] shadow-[0_25px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+                          <DesktopPanel menu={item.menu} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -301,26 +392,46 @@ export default function Navbar() {
 
             {/* Links */}
             <div className="flex flex-col px-6 py-8">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="
-                    border-b
-                    border-white/10
-                    py-5
-                    text-lg
-                    font-semibold
-                    text-white
-                    transition-colors
-                    duration-200
-                    hover:text-blue-400
-                  "
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navLinks.map((item) =>
+                item.menu ? (
+                  <div key={item.name} className="border-b border-white/10">
+                    <button
+                      type="button"
+                      aria-expanded={openSection === item.menu}
+                      onClick={() => setOpenSection(openSection === item.menu ? null : item.menu)}
+                      className="flex w-full items-center justify-between py-5 text-lg font-semibold text-white"
+                    >
+                      {item.name}
+                      <ChevronDown size={20} className={`transition-transform ${openSection === item.menu ? "rotate-180 text-blue-400" : ""}`} aria-hidden="true" />
+                    </button>
+                    {openSection === item.menu && (
+                      <div className="pb-4">
+                        <ul className="grid grid-cols-2 gap-1">
+                          {mobileItems(item.menu).map(([label, href]) => (
+                            <li key={href}>
+                              <Link href={href} onClick={closeMenu} className="block rounded-lg px-2 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white">
+                                {label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link href={item.href} onClick={closeMenu} className="mt-2 block px-2 py-2 text-sm font-semibold text-blue-300">
+                          See all →
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="border-b border-white/10 py-5 text-lg font-semibold text-white transition-colors duration-200 hover:text-blue-400"
+                  >
+                    {item.name}
+                  </Link>
+                )
+              )}
 
               {/* CTA Buttons */}
               <div className="mt-8 flex flex-col gap-4">
