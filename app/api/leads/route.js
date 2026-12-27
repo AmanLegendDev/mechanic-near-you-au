@@ -91,3 +91,15 @@ export async function POST(req) {
     );
   }
 }
+
+// Admin only (middleware blocks non-admins): list call-back requests.
+export async function GET() {
+  try {
+    await connectDB();
+    const leads = await Lead.find({}).sort({ createdAt: -1 }).limit(500).lean();
+    return NextResponse.json({ success: true, leads });
+  } catch (error) {
+    console.error("Lead list error:", error);
+    return NextResponse.json({ success: false, leads: [] }, { status: 500 });
+  }
+}

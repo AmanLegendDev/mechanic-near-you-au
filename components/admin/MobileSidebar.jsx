@@ -12,7 +12,8 @@ import {
   LogOut
   ,CalendarX2,
   FileText,
- Newspaper
+ Newspaper,
+ PhoneCall
 } from "lucide-react";
 
 export default function MobileSidebar({
@@ -45,6 +46,11 @@ export default function MobileSidebar({
     name: "Bookings",
     href: "/admin/bookings",
     icon: ClipboardList,
+  },
+  {
+    name: "Call-back Leads",
+    href: "/admin/leads",
+    icon: PhoneCall,
   },
   {
   name: "Add Blog",
