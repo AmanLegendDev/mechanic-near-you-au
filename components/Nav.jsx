@@ -76,7 +76,7 @@ export default function Navbar() {
       <header
         className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#050505]/[0.97] shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            ? "border-b border-white/10 bg-[#050505] shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             : "bg-gradient-to-b from-black/70 to-transparent"
         }`}
       >
