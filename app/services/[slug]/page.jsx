@@ -6,6 +6,8 @@ import Nav from "@/components/Nav";
 
 import Footer from "@/components/Footer";
 import QuickCallbackForm from "@/components/QuickCallbackForm";
+import RelatedLinks from "@/components/RelatedLinks";
+import { blogsForService } from "@/app/lib/relatedContent";
 
 
 
@@ -119,6 +121,8 @@ export default async function ServiceDetailsPage({
   if (!service) {
     notFound();
   }
+
+  const guides = await blogsForService(service.slug);
 
   const serviceFaqs = [
     {
@@ -443,6 +447,11 @@ Book {service.title}            </Link>
         </div>
 
       </section>
+
+      <RelatedLinks
+        heading={`Guides about ${service.title.replace(/ Melbourne$/i, "").toLowerCase()}`}
+        blogs={guides}
+      />
 
       <QuickCallbackForm
         heading={`Need ${service.title.replace(/ Melbourne$/i, "").toLowerCase()}? Get a call back`}

@@ -1608,7 +1608,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas Near Lara We Also Cover",
     intro: "On our way to and from Lara, we also cover:",
-    areas: ["Corio", "Norlane", "Little River", "Avalon", "Lovely Banks", "North Geelong"],
+    areas: ["Corio", "Norlane", "Little River", "Point Wilson", "Avalon", "Lovely Banks", "North Geelong"],
     footer: "Living on a rural property near the You Yangs? Call us to check access and timing."
   },
 
@@ -2901,7 +2901,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas Near Little River",
     intro: "Around Little River, we also cover:",
-    areas: ["Lara", "Werribee", "Wyndham Vale", "Mambourin", "Avalon", "Point Wilson Road area"],
+    areas: ["Lara", "Werribee", "Wyndham Vale", "Point Wilson", "Avalon", "Werribee South"],
     footer: "Further into the country? Call and we'll tell you honestly whether we can come."
   },
 

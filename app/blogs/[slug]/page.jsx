@@ -12,6 +12,8 @@ import Blog from "@/models/Blog";
 import BlogDetails from "./BlogDetails";
 import QuickCallbackForm from "@/components/QuickCallbackForm";
 import Footer from "@/components/Footer";
+import RelatedLinks from "@/components/RelatedLinks";
+import { relatedForBlog } from "@/app/lib/relatedContent";
 
 export const dynamic = "force-dynamic";
 
@@ -200,6 +202,8 @@ const faqs =
       : extractFaqsFromContent(blog.content);
 
 
+  const related = await relatedForBlog(blog.slug);
+
   return (
     <>
       <WebPageSchema
@@ -239,6 +243,8 @@ const faqs =
       <BlogDetails
         blog={JSON.parse(JSON.stringify(blog))}
       />
+
+      <RelatedLinks heading="Related guides" blogs={related.blogs} service={related.service} />
 
       <QuickCallbackForm heading="Got this problem with your car? Get a call back from the mechanic" />
 
