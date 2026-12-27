@@ -9,8 +9,16 @@ import { carMakes } from "@/data/carMakes";
 const SITE_URL = "https://www.mechanicnearyou.com.au";
 const URL = `${SITE_URL}/cars`;
 const TITLE = "Car Brands We Service | Mobile Mechanic Melbourne West";
+
+const GROUPS: [string, string[]][] = [
+  ["Japanese", ["toyota", "mazda", "mitsubishi", "nissan", "isuzu", "subaru", "honda", "suzuki", "lexus"]],
+  ["Korean", ["hyundai", "kia"]],
+  ["Australian & American", ["ford", "holden", "jeep"]],
+  ["European", ["volkswagen", "audi", "skoda", "bmw", "mercedes-benz"]],
+  ["Chinese", ["mg", "gwm-haval", "byd", "ldv", "chery"]],
+];
 const DESCRIPTION =
-  "Mobile servicing and repairs for Toyota, Ford, Mazda, Hyundai, Kia, Mitsubishi, Nissan, Isuzu and more at your home or work across Melbourne's west and Geelong.";
+  "Mobile mechanic for Toyota, Ford, Mazda, Hyundai, Kia, VW, Audi, BMW, Mercedes, BYD and 14 more brands. Service and repairs at your home or work in Melbourne's west.";
 
 export const metadata = {
   title: { absolute: TITLE },
@@ -40,21 +48,31 @@ export default function CarsPage() {
             Melbourne&apos;s west and Geelong. Pick your brand to see the
             models we work on, what we check, prices and our model guides.
           </p>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {carMakes.map((m) => (
-              <li key={m.slug}>
-                <Link
-                  href={`/cars/${m.slug}`}
-                  className="block rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-400"
-                >
-                  <span className="text-lg font-semibold">{m.name} service &amp; repairs</span>
-                  <span className="mt-2 block text-sm text-zinc-400">
-                    {m.models.slice(0, 4).join(", ")}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {GROUPS.map(([group, slugs]) => (
+            <section key={group} className="mt-12">
+              <h2 className="text-xl font-bold text-blue-300">{group} brands</h2>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {carMakes
+                  .filter((m) => slugs.includes(m.slug))
+                  .map((m) => (
+                    <li key={m.slug}>
+                      <Link
+                        href={`/cars/${m.slug}`}
+                        className="block rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-white/[0.05]"
+                      >
+                        <span className="text-lg font-semibold">{m.name} mechanic</span>
+                        <span className="mt-2 block text-sm text-zinc-400">
+                          {m.models.slice(0, 4).join(", ")}
+                        </span>
+                        <span className="mt-3 block text-sm font-semibold text-blue-300">
+                          Service from $149 →
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </main>
       <Footer />
