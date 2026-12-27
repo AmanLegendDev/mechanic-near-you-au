@@ -10,6 +10,8 @@ import { connectDB } from "@/app/lib/db";
 import Blog from "@/models/Blog";
 
 import BlogDetails from "./BlogDetails";
+import QuickCallbackForm from "@/components/QuickCallbackForm";
+import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
@@ -237,6 +239,10 @@ const faqs =
       <BlogDetails
         blog={JSON.parse(JSON.stringify(blog))}
       />
+
+      <QuickCallbackForm heading="Got this problem with your car? Get a call back from the mechanic" />
+
+      <Footer />
     </>
   );
 }

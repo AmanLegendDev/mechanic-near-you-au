@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Phone } from "lucide-react";
+import Link from "next/link";
+import { Phone, CalendarCheck } from "lucide-react";
 
 const HIDDEN_ROUTES = [
   "/admin",
@@ -20,14 +21,42 @@ export default function FloatingCallButton() {
     return null;
   }
 
+  const onBookingPage = pathname.startsWith("/book-service");
+
   return (
+    <>
+    {/* Mobile: sticky bottom bar with the two actions that matter */}
+    <div className="h-16 sm:hidden" aria-hidden="true" />
+    <div className="fixed inset-x-0 bottom-0 z-[9999] flex gap-2 border-t border-white/10 bg-[#0B1220]/95 p-2 backdrop-blur sm:hidden">
+      <a
+        href="tel:+61406396397"
+        aria-label="Call Mechanic Near You on 0406 396 397"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white"
+      >
+        <Phone size={18} aria-hidden="true" />
+        Call 0406 396 397
+      </a>
+      {!onBookingPage && (
+        <Link
+          href="/book-service"
+          data-cta="mobile_bar_book"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-3 text-sm font-semibold text-white"
+        >
+          <CalendarCheck size={18} aria-hidden="true" />
+          Book online
+        </Link>
+      )}
+    </div>
+
+    {/* Tablet and desktop: floating call button */}
     <div
       className="
         fixed
         bottom-6
         right-6
         z-[9999]
-        flex
+        hidden
+        sm:flex
         flex-col
         items-end
       "
@@ -83,5 +112,6 @@ export default function FloatingCallButton() {
         />
       </a>
     </div>
+    </>
   );
 }
