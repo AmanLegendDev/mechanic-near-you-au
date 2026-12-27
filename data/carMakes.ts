@@ -407,7 +407,7 @@ export const carMakes: CarMake[] = [
     slug: "volkswagen",
     name: "Volkswagen",
     intro:
-      "We service VW Golf, Polo, Tiguan and Amarok at your home or work, using oil that carries the correct VW approval for your engine.",
+      "We service and repair VW Golf, Polo, Tiguan, T-Roc and Amarok at your home or work across Melbourne's west, using oil with the correct VW approval and a quote before any work starts. Water pump leaks, DSG faults and misfires are fixed in your driveway.",
     models: ["Golf", "Polo", "Tiguan", "Amarok", "Passat", "T-Roc", "Transporter"],
     notes: [
       {
@@ -417,6 +417,14 @@ export const carMakes: CarMake[] = [
       {
         title: "DSG gearboxes",
         text: "DSG automatics need fluid changes on schedule. Jerky take-off or clunks between gears should be checked early.",
+      },
+      {
+        title: "Water pump and thermostat housing leaks",
+        text: "Many VW TSI engines use a plastic water pump and thermostat housing that can crack and leak with age. Look for a low coolant warning, a sweet smell or pink crust near the pump. We replace it at your place and bleed the system properly.",
+      },
+      {
+        title: "Ignition coils and misfires",
+        text: "A shaking engine with a flashing check engine light is often a failed coil or spark plug. We scan, find the cylinder and fix it on the spot.",
       },
     ],
     guides: [],
@@ -428,6 +436,10 @@ export const carMakes: CarMake[] = [
       {
         question: "My DSG jerks when pulling away. Can you check it?",
         answer: "Yes. We scan for faults and road test it, then explain the options before any work.",
+      },
+      {
+        question: "How much is a VW water pump replacement in Melbourne?",
+        answer: "Our labour starts from $149 plus parts. The pump and housing price depends on your engine, so we confirm the full cost for your Golf, Tiguan, Polo or Amarok before we start.",
       },
       {
         question: "How much is a VW service?",
@@ -527,7 +539,413 @@ export const carMakes: CarMake[] = [
       },
     ],
   },
+  {
+    slug: "audi",
+    name: "Audi",
+    intro:
+      "We service and repair Audi A3, A4, Q3, Q5 and Q7 at your home or work across Melbourne's west, with oil that carries the correct VW Group approval and a quote before any work starts. No dealer waiting room and no courtesy-car hassle.",
+    models: ["A3", "A4", "A1", "Q2", "Q3", "Q5", "Q7", "A5"],
+    notes: [
+      {
+        title: "Water pump and thermostat housing leaks",
+        text: "Many TFSI petrol engines use a plastic water pump and thermostat housing that can crack and leak coolant with age. A sweet smell, a pink crust near the pump or a low coolant warning are the usual signs. We replace the pump at your place and bleed the cooling system properly.",
+      },
+      {
+        title: "Correct oil approval",
+        text: "Audi engines need oil with the right VW approval (such as 504/507 on long-life engines or 508/509 on some newer ones). We match the oil to your engine code so the engine and DPF stay protected.",
+      },
+      {
+        title: "S tronic gearbox servicing",
+        text: "Dual-clutch S tronic gearboxes need fluid changes on schedule. Jerky take-off or a clunk between gears should be checked early, before it becomes a big repair.",
+      },
+      {
+        title: "Ignition coils",
+        text: "A misfire with a flashing check engine light on an Audi is often a failed ignition coil or spark plug. We scan the car, find the cylinder and replace the faulty part on the spot.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Do you service Audis, or only Japanese cars?",
+        answer: "We service and repair Audis too. We use oil with the correct VW Group approval and parts that meet Audi's specification, and we tell you upfront if a job needs dealer-only software.",
+      },
+      {
+        question: "How much is an Audi water pump replacement in Melbourne?",
+        answer: "Our labour for water pump replacement starts from $149 plus parts. Audi pump and housing parts vary by engine, so we confirm the full price for your model before we start.",
+      },
+      {
+        question: "Will an independent service void my Audi warranty?",
+        answer: "No. Under Australian Consumer Law a qualified independent mechanic can service your car as long as the logbook is followed and the parts and oil meet the specification.",
+      },
+    ],
+  },
+  {
+    slug: "bmw",
+    name: "BMW",
+    intro:
+      "We service and repair BMW 1 Series, 3 Series, X1, X3 and X5 at your home or work in Melbourne's west. You get BMW-approved oil, quality parts and an itemised quote before any work starts.",
+    models: ["3 Series", "1 Series", "X1", "X3", "X5", "5 Series", "2 Series", "X2"],
+    notes: [
+      {
+        title: "Oil leaks",
+        text: "Rocker cover gaskets and oil filter housing gaskets are common BMW leak points. Left alone, oil can drip onto hot exhaust parts or soak belts. We find the leak and quote the fix.",
+      },
+      {
+        title: "Cooling system",
+        text: "Many BMWs use an electric water pump and a map-controlled thermostat. Overheating warnings or the fan running hard after switch-off are signs to check. We diagnose before replacing parts.",
+      },
+      {
+        title: "BMW Longlife oil",
+        text: "BMW engines need oil with the right Longlife approval (such as LL-01 or LL-04 for diesels with a DPF). We use oil that matches your engine.",
+      },
+      {
+        title: "Batteries",
+        text: "Most BMWs use an AGM battery, and many need the new battery registered to the car so it charges correctly. We tell you upfront whether yours does before fitting.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can a mobile mechanic service a BMW?",
+        answer: "Yes. Routine servicing, brakes, batteries, cooling system and many common repairs are done at your location. If a job needs dealer software or a hoist, we tell you honestly.",
+      },
+      {
+        question: "Why is my BMW check engine light on but it drives fine?",
+        answer: "It can be anything from a loose fuel cap to a sensor or early misfire. A diagnostic scan reads the stored fault code so you know what it is and how urgent it is.",
+      },
+      {
+        question: "How much is a BMW service?",
+        answer: "A general service starts from $149 and a logbook service from $179 plus parts. BMW oil capacity and approved oil are included in the quote before we start.",
+      },
+    ],
+  },
+  {
+    slug: "mercedes-benz",
+    name: "Mercedes-Benz",
+    intro:
+      "We service and repair Mercedes-Benz C-Class, A-Class, GLC and Vito and Sprinter vans at your home, work or business yard across Melbourne's west, including Altona, Laverton and Truganina.",
+    models: ["C-Class", "A-Class", "GLC", "E-Class", "GLA", "CLA", "Vito", "Sprinter"],
+    notes: [
+      {
+        title: "Service A and Service B",
+        text: "Mercedes uses alternating Service A (smaller) and Service B (larger) intervals, shown on the dash. We read the service indicator and do exactly what it calls for, then reset it.",
+      },
+      {
+        title: "Correct oil specification",
+        text: "Mercedes engines need oil meeting MB approvals such as 229.5 or 229.51/229.52 on diesels with a DPF. Using the wrong oil can damage the DPF and engine.",
+      },
+      {
+        title: "Vans for business",
+        text: "Vito and Sprinter vans earn money every day they're on the road. We service them at your depot or job site so the van is back at work the same day.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Are there Mercedes mechanics near Altona?",
+        answer: "Yes. We are a mobile mechanic covering Altona, Altona North, Laverton and the rest of Melbourne's west. We come to you, so you don't need to find a Mercedes workshop nearby.",
+      },
+      {
+        question: "What is a Mercedes Service A?",
+        answer: "Service A is the smaller service with oil, filter and safety checks. Service B adds cabin filter, brake fluid and more inspections. The dash tells you which one is due.",
+      },
+      {
+        question: "How much is a Mercedes service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service, with MB-approved oil quoted before we start.",
+      },
+    ],
+  },
+  {
+    slug: "skoda",
+    name: "Skoda",
+    intro:
+      "Skoda Octavia, Kodiaq and Karoq owners in Melbourne's west use us for logbook servicing and repairs at home or work, with oil that carries the correct VW Group approval.",
+    models: ["Octavia", "Kodiaq", "Karoq", "Fabia", "Superb", "Kamiq", "Scala"],
+    notes: [
+      {
+        title: "VW Group engines",
+        text: "Skodas share engines and gearboxes with VW and Audi, so the same care applies: the right oil approval, on-time DSG fluid changes and checks for water pump and thermostat housing leaks.",
+      },
+      {
+        title: "DSG gearboxes",
+        text: "Jerky take-off, hesitation or a clunk between gears should be checked early. We scan and road test it before recommending anything.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can you do a Skoda logbook service at home?",
+        answer: "Yes, to the Skoda logbook with oil that carries the correct VW approval, and we stamp your logbook.",
+      },
+      {
+        question: "Do you fix Skoda water pump leaks?",
+        answer: "Yes. Water pump replacement starts from $149 plus parts, done at your location.",
+      },
+      {
+        question: "How much is a Skoda service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service.",
+      },
+    ],
+  },
+  {
+    slug: "suzuki",
+    name: "Suzuki",
+    intro:
+      "Suzuki Swift, Vitara and Jimny are cheap to run, and we keep them that way. We service and repair Suzukis at your home or work across Melbourne's west and Geelong.",
+    models: ["Swift", "Vitara", "Jimny", "S-Cross", "Baleno", "Ignis"],
+    notes: [
+      {
+        title: "Small engines, simple servicing",
+        text: "Most Suzukis are simple and affordable to service. We stick to the logbook and don't sell you work the car doesn't need.",
+      },
+      {
+        title: "Jimny off-road checks",
+        text: "If your Jimny goes off-road, we check suspension, steering joints, diff oil and underbody damage as part of the service.",
+      },
+      {
+        title: "Swift Sport and turbo models",
+        text: "Turbo petrol engines need the right oil grade and regular changes. We check oil level and condition at every visit.",
+      },
+    ],
+    guides: [
+      { title: "Suzuki Swift service cost & common problems", slug: "suzuki-swift-service-cost-2027-capped-prices-intervals-and-common-problems" },
+    ],
+    faqs: [
+      {
+        question: "Can you service a Suzuki Swift at home?",
+        answer: "Yes. General and logbook servicing is done in your driveway.",
+      },
+      {
+        question: "Is a Suzuki expensive to service?",
+        answer: "No. Suzukis are among the cheaper cars to service. A general service starts from $149.",
+      },
+      {
+        question: "How much is a Suzuki logbook service?",
+        answer: "From $179 plus parts, confirmed before we start.",
+      },
+    ],
+  },
+  {
+    slug: "byd",
+    name: "BYD",
+    intro:
+      "BYD Atto 3, Seal, Dolphin, Sealion and the Shark 6 PHEV ute are now common in Melbourne's new estates. We do the routine checks and servicing these cars need at your home, and we're upfront about what needs a high-voltage specialist.",
+    models: ["Atto 3", "Seal", "Dolphin", "Sealion 6", "Sealion 7", "Shark 6"],
+    notes: [
+      {
+        title: "Electric models (Atto 3, Seal, Dolphin)",
+        text: "EVs have no oil to change, but they still need brake fluid, coolant checks, cabin filters, tyre rotation and brake inspections. Brakes can seize from light use because regenerative braking does most of the work.",
+      },
+      {
+        title: "Plug-in hybrids (Sealion 6, Shark 6)",
+        text: "PHEVs have a petrol engine that needs oil, filters and spark plugs on schedule, even if you mostly drive on electric power.",
+      },
+      {
+        title: "12-volt battery",
+        text: "A flat 12-volt battery can stop an EV from starting just like a petrol car. We test and replace it on the spot.",
+      },
+    ],
+    guides: [
+      { title: "BYD Shark 6 service cost & warranty", slug: "byd-shark-6-service-cost-2027-intervals-prices-and-warranty-for-the-phev-ute" },
+      { title: "BYD servicing & warranty with an independent mechanic", slug: "byd-service-warranty-independent-mechanic-australia" },
+      { title: "Do electric cars need servicing?", slug: "do-electric-cars-need-servicing-byd-tesla-maintenance-costs-australia" },
+    ],
+    faqs: [
+      {
+        question: "Can an independent mechanic service a BYD?",
+        answer: "Yes, routine servicing to the BYD schedule with parts that meet the specification keeps your statutory warranty. Read our BYD warranty guide for the details.",
+      },
+      {
+        question: "Do you repair BYD high-voltage batteries?",
+        answer: "No. High-voltage battery and drive-unit work goes to a qualified EV specialist. We handle brakes, tyres, filters, fluids, 12-volt battery and PHEV engine servicing.",
+      },
+      {
+        question: "How much is a BYD service?",
+        answer: "EV checks and PHEV servicing start from $149. We confirm the price for your model before we start.",
+      },
+    ],
+  },
+  {
+    slug: "ldv",
+    name: "LDV",
+    intro:
+      "LDV T60 utes, D90 SUVs and Deliver 9 vans work hard for tradies and businesses in Melbourne's west. We service and repair them at your home, depot or job site.",
+    models: ["T60", "T60 Max", "D90", "Deliver 9", "G10", "Terron 9"],
+    notes: [
+      {
+        title: "Diesel care",
+        text: "LDV diesels need low-ash oil for the DPF and regular fuel filter changes. Water in fuel and DPF warnings are common calls, especially on work vehicles doing short trips.",
+      },
+      {
+        title: "Glow plugs and starting",
+        text: "Hard starting on cold mornings often points to glow plugs or a weak battery. We test both before replacing anything.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can you service my LDV T60 at a job site?",
+        answer: "Yes. We come to your site and service the ute there so it's back at work the same day.",
+      },
+      {
+        question: "Do you replace LDV glow plugs?",
+        answer: "Yes. Glow plug replacement starts from $259 plus parts.",
+      },
+      {
+        question: "How much is an LDV service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service.",
+      },
+    ],
+  },
+  {
+    slug: "lexus",
+    name: "Lexus",
+    intro:
+      "We service Lexus RX, NX, UX and IS at your home or work, with the same care a Lexus owner expects: the correct oil, quality parts and a clear quote before we start.",
+    models: ["RX", "NX", "UX", "IS", "ES", "LX"],
+    notes: [
+      {
+        title: "Lexus hybrids",
+        text: "Most Lexus models are hybrids. They still need oil, filters, brake fluid and coolant on schedule, plus a check of the hybrid battery cooling intake.",
+      },
+      {
+        title: "Brakes on heavier SUVs",
+        text: "RX and LX are heavy, so pads and rotors wear faster. We measure and only replace what needs it.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can you service a Lexus hybrid at home?",
+        answer: "Yes. Routine hybrid servicing is done in your driveway.",
+      },
+      {
+        question: "Will it affect my Lexus warranty?",
+        answer: "Not if the service follows the logbook with parts and oil that meet the specification. We stamp your logbook.",
+      },
+      {
+        question: "How much is a Lexus service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service.",
+      },
+    ],
+  },
+  {
+    slug: "jeep",
+    name: "Jeep",
+    intro:
+      "We service and repair Jeep Grand Cherokee, Wrangler, Compass and Cherokee at your home or work in Melbourne's west, with an honest view on what's worth fixing.",
+    models: ["Grand Cherokee", "Wrangler", "Compass", "Cherokee", "Gladiator"],
+    notes: [
+      {
+        title: "Cooling system leaks",
+        text: "Coolant leaks from thermostat housings and water pumps are common on several Jeep engines. A low coolant warning or sweet smell should be checked before the engine overheats.",
+      },
+      {
+        title: "Off-road use",
+        text: "For Wranglers and Gladiators that go off-road, we check steering joints, suspension, diff oils and underbody damage at service time.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can you fix a Jeep coolant leak at home?",
+        answer: "Yes. Thermostat replacement starts from $299 and water pump replacement from $149 plus parts.",
+      },
+      {
+        question: "Do you service Jeep Wranglers?",
+        answer: "Yes, general and logbook servicing plus common repairs at your location.",
+      },
+      {
+        question: "How much is a Jeep service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service.",
+      },
+    ],
+  },
+  {
+    slug: "chery",
+    name: "Chery",
+    intro:
+      "Chery Omoda 5 and Tiggo SUVs are some of the newest cars on Melbourne's west estates. We service them at your door and explain what the warranty conditions mean for you.",
+    models: ["Omoda 5", "Omoda E5", "Tiggo 4 Pro", "Tiggo 7 Pro", "Tiggo 8 Pro"],
+    notes: [
+      {
+        title: "Warranty conditions",
+        text: "Chery's long warranty has servicing conditions. Statutory warranty stays valid with logbook servicing by a qualified mechanic, but check any extended warranty terms before choosing.",
+      },
+      {
+        title: "Turbo petrol engines",
+        text: "Most Tiggo and Omoda models use small turbo engines. The right oil grade and on-time changes matter, and we check oil level at every visit.",
+      },
+    ],
+    guides: [],
+    faqs: [
+      {
+        question: "Can you service a Chery Omoda at home?",
+        answer: "Yes, petrol Omoda and Tiggo servicing is done at your location.",
+      },
+      {
+        question: "Do you service the electric Omoda E5?",
+        answer: "We do EV checks such as brakes, tyres, cabin filter and 12-volt battery. High-voltage work goes to a specialist.",
+      },
+      {
+        question: "How much is a Chery service?",
+        answer: "From $149 for a general service and $179 plus parts for a logbook service.",
+      },
+    ],
+  },
 ];
+
+// Popular repairs per brand (service slug from the price list)
+export const servicePrices: Record<string, { label: string; price: string }> = {
+  "water-pump-replacement-melbourne": { label: "Water pump replacement", price: "From $149 + parts" },
+  "thermostat-replacement-melbourne": { label: "Thermostat replacement", price: "From $299" },
+  "ignition-coil-replacement-melbourne": { label: "Ignition coil replacement", price: "From $99" },
+  "spark-plug-replacement-melbourne": { label: "Spark plug replacement", price: "From $189" },
+  "glow-plug-replacement-melbourne": { label: "Glow plug replacement", price: "From $259" },
+  "transmission-service-melbourne": { label: "Transmission service", price: "From $149" },
+  "brake-rotor-replacement-melbourne": { label: "Brake pads & rotors", price: "From $149 per axle" },
+  "engine-battery-replacement-melbourne": { label: "Battery replacement", price: "From $110 + battery" },
+  "starter-motor-replacement-melbourne": { label: "Starter motor replacement", price: "From $299" },
+  "alternator-replacement-melbourne": { label: "Alternator replacement", price: "From $299" },
+  "engine-mount-replacement-melbourne": { label: "Engine mount replacement", price: "From $249" },
+  "control-arm-replacement-melbourne": { label: "Control arm replacement", price: "From $349 per arm" },
+  "rocker-cover-gasket-replacement-melbourne": { label: "Rocker cover gasket", price: "From $199" },
+  "shock-absorber-replacement-melbourne": { label: "Shock absorbers", price: "From $399 per pair" },
+  "fuel-pump-replacement-melbourne": { label: "Fuel pump replacement", price: "From $149" },
+  "air-cabin-filter-replacement-melbourne": { label: "Cabin & air filters", price: "From $30" },
+};
+
+const R = (...slugs: string[]) => slugs.map((s) => `${s}-melbourne`);
+const JAP_PETROL = R("spark-plug-replacement", "ignition-coil-replacement", "brake-rotor-replacement", "engine-battery-replacement", "engine-mount-replacement", "starter-motor-replacement");
+const DIESEL_UTE = R("glow-plug-replacement", "brake-rotor-replacement", "engine-battery-replacement", "starter-motor-replacement", "alternator-replacement", "transmission-service");
+const EURO = R("water-pump-replacement", "ignition-coil-replacement", "transmission-service", "thermostat-replacement", "brake-rotor-replacement", "engine-battery-replacement");
+
+export const brandRepairs: Record<string, string[]> = {
+  toyota: R("brake-rotor-replacement", "engine-battery-replacement", "glow-plug-replacement", "water-pump-replacement", "starter-motor-replacement", "alternator-replacement"),
+  ford: R("brake-rotor-replacement", "water-pump-replacement", "transmission-service", "glow-plug-replacement", "alternator-replacement", "control-arm-replacement"),
+  mazda: R("spark-plug-replacement", "engine-battery-replacement", "brake-rotor-replacement", "ignition-coil-replacement", "engine-mount-replacement", "water-pump-replacement"),
+  hyundai: JAP_PETROL,
+  kia: JAP_PETROL,
+  mitsubishi: DIESEL_UTE,
+  nissan: DIESEL_UTE,
+  isuzu: DIESEL_UTE,
+  ldv: DIESEL_UTE,
+  subaru: R("rocker-cover-gasket-replacement", "spark-plug-replacement", "brake-rotor-replacement", "water-pump-replacement", "engine-mount-replacement", "engine-battery-replacement"),
+  honda: JAP_PETROL,
+  volkswagen: EURO,
+  audi: EURO,
+  skoda: EURO,
+  bmw: R("water-pump-replacement", "thermostat-replacement", "rocker-cover-gasket-replacement", "ignition-coil-replacement", "brake-rotor-replacement", "control-arm-replacement"),
+  "mercedes-benz": R("brake-rotor-replacement", "engine-battery-replacement", "water-pump-replacement", "thermostat-replacement", "engine-mount-replacement", "control-arm-replacement"),
+  holden: R("water-pump-replacement", "ignition-coil-replacement", "starter-motor-replacement", "brake-rotor-replacement", "control-arm-replacement", "engine-battery-replacement"),
+  mg: R("engine-battery-replacement", "brake-rotor-replacement", "spark-plug-replacement", "ignition-coil-replacement", "air-cabin-filter-replacement"),
+  "gwm-haval": R("engine-battery-replacement", "brake-rotor-replacement", "spark-plug-replacement", "glow-plug-replacement", "air-cabin-filter-replacement"),
+  chery: R("engine-battery-replacement", "brake-rotor-replacement", "spark-plug-replacement", "ignition-coil-replacement", "air-cabin-filter-replacement"),
+  suzuki: R("engine-battery-replacement", "brake-rotor-replacement", "spark-plug-replacement", "ignition-coil-replacement", "engine-mount-replacement"),
+  lexus: R("brake-rotor-replacement", "engine-battery-replacement", "water-pump-replacement", "spark-plug-replacement", "control-arm-replacement"),
+  jeep: R("thermostat-replacement", "water-pump-replacement", "brake-rotor-replacement", "control-arm-replacement", "engine-battery-replacement", "shock-absorber-replacement"),
+  byd: R("engine-battery-replacement", "brake-rotor-replacement", "air-cabin-filter-replacement"),
+};
 
 export const carMakeBySlug = (slug: string) =>
   carMakes.find((m) => m.slug === slug);
