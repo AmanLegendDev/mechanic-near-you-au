@@ -2,6 +2,7 @@ export default function VehicleStep({
   formData,
   setFormData,
   nextStep,
+  prevStep,
   errors,
 }) {
   const inputStyles =
@@ -227,7 +228,16 @@ export default function VehicleStep({
         </section>
 
         {/* Continue */}
-        <div className="flex justify-end pt-2">
+        <div className="flex items-center justify-between pt-2">
+          {prevStep ? (
+            <button
+              type="button"
+              onClick={prevStep}
+              className="rounded-2xl border border-white/10 px-6 py-3 font-medium text-slate-300 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.03]"
+            >
+              ← Back
+            </button>
+          ) : <span />}
           <button
             type="button"
             onClick={nextStep}

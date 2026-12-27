@@ -16,7 +16,21 @@ export default function CallTracking() {
         ) => void;
       }).gtag;
 
-      if (!a || typeof gtag !== 'function') return;
+      if (typeof gtag !== 'function') return;
+
+      if (!a) {
+        const book = (e.target as HTMLElement)?.closest?.(
+          'a[href^="/book-service"]'
+        ) as HTMLAnchorElement | null;
+        if (book) {
+          gtag('event', 'book_click', {
+            link_text: (book.innerText || '').trim().slice(0, 100),
+            page_path: window.location.pathname,
+            transport_type: 'beacon',
+          });
+        }
+        return;
+      }
 
       gtag('event', 'phone_call_click', {
         link_url: a.getAttribute('href'),

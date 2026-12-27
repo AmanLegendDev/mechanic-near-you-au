@@ -3,8 +3,8 @@ import { cinzel } from "@/app/fonts";
 
 export default function ProgressBar({ step }) {
   const steps = [
-    "Vehicle",
     "Contact",
+    "Vehicle",
     "Service",
     "Location",
   ];
