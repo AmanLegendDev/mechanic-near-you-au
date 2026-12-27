@@ -116,6 +116,13 @@ const nextConfig = {
         permanent: true,
       },
 
+      // 27 Dec 2026: two CX-5 blogs competed for the same queries; keep the stronger one
+      {
+        source: "/blogs/mazda-cx-5-service-cost-schedule-common-problems",
+        destination: "/blogs/mazda-cx5-common-problems-maintenance-costs-kilometres",
+        permanent: true,
+      },
+
       // Old Contact URL
       {
         source: "/contact",
