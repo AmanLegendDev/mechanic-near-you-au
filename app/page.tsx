@@ -32,7 +32,7 @@ const HOME_TITLE =
   "Mobile Mechanic Melbourne West | We Come to You, 7 Days";
 
 const HOME_DESCRIPTION =
-  "Car trouble in Melbourne's west? A qualified mobile mechanic comes to your home or work, often same day. Upfront prices, rated 4.8 on Google. 0406 396 397.";
+  "Car trouble in Melbourne's west? A qualified mobile mechanic comes to your home or work, often same day. Upfront prices, rated 4.9 on Google. 0406 396 397.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
