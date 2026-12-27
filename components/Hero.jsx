@@ -11,7 +11,7 @@ import {
 
 import Nav from "./Nav";
 import { cinzel } from "@/app/fonts";
-import { GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 
 const trustPoints = [
   "Price agreed before work starts",
@@ -367,7 +367,7 @@ export default function Hero() {
               <span>
                 <span className="flex items-center gap-2">
                   <span className="text-lg font-bold text-white">
-                    4.8/5
+                    {GOOGLE_RATING}/5
                   </span>
                   <span
                     className="

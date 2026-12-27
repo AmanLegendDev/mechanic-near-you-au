@@ -12,10 +12,12 @@ export type GoogleReview = {
   text: string;
 };
 
-export const GOOGLE_RATING = 4.8;
-export const GOOGLE_REVIEW_COUNT = 105;
+export const GOOGLE_RATING = 4.9;
+export const GOOGLE_REVIEW_COUNT = 109;
 
 export const googleReviews: GoogleReview[] = [
+  { id: "g-new-2", author: "Kovid Reddy", rating: 5, text: "I am from Point Cook and the service is good" },
+  { id: "g-new-1", author: "Justin Chacko", rating: 5, text: "Excellent service, Really pleased with the service" },
   { id: "g-1", author: "Rajat Sharma", rating: 5, text: "Had a great experience with Mechanic Near You Auto Service. My car had a starting issue and the starter motor was diagnosed quickly. The mechanic explained the problem clearly and replaced the starter motor professionally. Very convenient mobile service as they came directly to my location. Great communication, friendly service and fair pricing. The car was tested afterwards and is now starting perfectly. Highly recommend their service!" },
   { id: "g-2", author: "Muka Opal", rating: 5, text: "Amazing experience! very knowledgeable and helpful mobile mechanic that comes to you! highly recommend for those who can’t drive to a mechanic!" },
   { id: "g-3", author: "Paulo Rangel", rating: 5, text: "Great service! Several jobs required and done in a timely manner with professional and dedication as I expected for my car! Communication was great as wel informing what each service part required and time needed! Thank you for your service! Highly recommend!" },

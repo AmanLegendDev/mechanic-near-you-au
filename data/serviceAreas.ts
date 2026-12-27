@@ -240,9 +240,9 @@ export const serviceAreas: ServiceArea[] = [
 
   localReviews: {
     heading: "What Local Drivers Say",
-    rating: "4.8 out of 5",
-    reviewCount: 81,
-    intro: "Mechanic Near You is rated 4.8 out of 5 from 81 Google reviews. Customers mention quick fixes, fair prices and clear explanations. Replace these general quotes with reviews that specifically mention Wyndham Vale when the owner has them.",
+    rating: "4.9 out of 5",
+    reviewCount: 109,
+    intro: "Mechanic Near You is rated 4.9 out of 5 from 109 Google reviews. Customers mention quick fixes, fair prices and clear explanations.",
     quotes: [
       { quote: "Excellent, honest service for my hybrid vehicle. Fast turnaround, reasonable rates, and high-quality workmanship.", author: "Anshaj Dhingra", source: "Google review" },
       { quote: "Ankit was very helpful with fixing our side mirror very quickly. Highly recommend.", author: "Rahul Radhakrishnan", source: "Google review" }
