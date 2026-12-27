@@ -440,27 +440,8 @@ export default function BookingForm() {
     }
   };
 
-  const leadSentRef = useRef(false);
-
   const handleCustomerNext = () => {
     if (validateCustomerStep()) {
-      // Save the contact as a lead straight away, so the owner can call
-      // back if the visitor leaves before finishing the booking.
-      if (!leadSentRef.current) {
-        leadSentRef.current = true;
-        fetch("/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.customerName,
-            phone: formData.phone,
-            suburb: formData.suburb || "",
-            issue: "Started an online booking (contact step done). If no booking arrives, call them back.",
-            page: "/book-service (booking started)",
-          }),
-          keepalive: true,
-        }).catch(() => {});
-      }
       handleNextStep();
     }
   };
@@ -488,26 +469,26 @@ export default function BookingForm() {
         <ProgressBar step={step} />
       </div>
 
-      {/* Step 1: contact first, so we can call back if the form is not finished */}
+      {/* Step 1 */}
 
       {step === 1 && (
-        <CustomerStep
+        <VehicleStep
           formData={formData}
           setFormData={setFormData}
           errors={errors}
-          nextStep={handleCustomerNext}
+          nextStep={handleVehicleNext}
         />
       )}
 
       {/* Step 2 */}
 
       {step === 2 && (
-        <VehicleStep
+        <CustomerStep
           formData={formData}
           setFormData={setFormData}
           errors={errors}
           prevStep={() => setStep(1)}
-          nextStep={handleVehicleNext}
+          nextStep={handleCustomerNext}
         />
       )}
 

@@ -24,7 +24,7 @@ export default function CustomerStep({
         </h2>
 
         <p className="mt-3 max-w-xl text-slate-400">
-          Takes 1 minute. If anything is unclear, the mechanic calls you to confirm the price before coming out.
+          So we can confirm your booking and contact you if needed.
         </p>
       </header>
 
@@ -174,19 +174,13 @@ export default function CustomerStep({
 
       {/* Actions */}
       <div className="flex items-center justify-between pt-2">
-        {prevStep ? (
-          <button
-            type="button"
-            onClick={prevStep}
-            className="rounded-2xl border border-white/10 px-6 py-3 font-medium text-slate-300 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.03] focus:outline-none focus:ring-2 focus:ring-white/20"
-          >
-            ← Back
-          </button>
-        ) : (
-          <a href="tel:+61406396397" className="text-sm text-slate-400 hover:text-blue-300">
-            Rather talk? Call 0406 396 397
-          </a>
-        )}
+        <button
+          type="button"
+          onClick={prevStep}
+          className="rounded-2xl border border-white/10 px-6 py-3 font-medium text-slate-300 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.03] focus:outline-none focus:ring-2 focus:ring-white/20"
+        >
+          ← Back
+        </button>
 
         <button
           type="button"
