@@ -4,6 +4,7 @@ import { Mail, Phone } from "lucide-react";
 import Nav from "@/components/Nav";
 import BookingForm from "@/components/booking/BookingForm";
 import Footer from "@/components/Footer";
+import QuickCallbackForm from "@/components/QuickCallbackForm";
 
 import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
@@ -353,6 +354,8 @@ export default function BookServicePage() {
   </div>
 </section>
         </section>
+
+        <QuickCallbackForm heading="Short on time? Leave your number and the mechanic will call you" />
 
         <Footer />
       </main>
