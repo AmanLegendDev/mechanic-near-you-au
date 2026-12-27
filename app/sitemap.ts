@@ -1,6 +1,7 @@
 
 import type { MetadataRoute } from "next";
 import { serviceAreas } from "@/data/serviceAreas";
+import { carMakes } from "@/data/carMakes";
 import { connectDB } from "@/app/lib/db";
 import Service from "@/models/Service";
 import Blog from "@/models/Blog";
@@ -159,5 +160,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...servicePages,
     ...blogPages,
     ...locationPages,
+    {
+      url: `${siteUrl}/cars`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    ...carMakes.map((m) => ({
+      url: `${siteUrl}/cars/${m.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

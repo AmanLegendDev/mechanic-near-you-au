@@ -8,6 +8,7 @@ const footerLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Locations", href: "/locations" },
+  { label: "Car Brands", href: "/cars" },
   { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "Book Service", href: "/book-service" },
