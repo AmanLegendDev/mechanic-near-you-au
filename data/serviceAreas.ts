@@ -1250,7 +1250,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Melton Suburbs We Cover",
     intro: "As well as the Melton town centre, we come out to:",
-    areas: ["Melton West", "Melton South", "Kurunjang", "Brookfield", "Harkness", "Eynesbury", "Rockbank", "Aintree"],
+    areas: ["Melton West", "Melton South", "Kurunjang", "Brookfield", "Cobblebank", "Weir Views", "Harkness", "Rockbank", "Aintree"],
     footer: "Further out than these? Call us and we'll tell you honestly whether we can help or not."
   },
 
@@ -4024,7 +4024,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Rockbank",
     intro: "We cover Rockbank and the new suburbs around it, including Aintree, Fraser Rise, Bonnie Brook, Thornhill Park and Deanside. We also cover:",
-    areas: ["Melton", "Caroline Springs", "Deer Park", "Eynesbury", "Truganina", "Tarneit", "Aintree", "Fraser Rise"],
+    areas: ["Melton", "Thornhill Park", "Cobblebank", "Caroline Springs", "Deer Park", "Truganina", "Aintree", "Fraser Rise"],
     footer: "If your street is so new it isn't on the map yet, send us the address and we'll confirm it."
   },
 
@@ -4913,7 +4913,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Melton South",
     intro: "We cover all of Melton South. We also cover:",
-    areas: ["Melton", "Eynesbury", "Rockbank", "Mount Cottrell", "Exford", "Caroline Springs", "Kurunjang"],
+    areas: ["Melton", "Strathtulloh", "Weir Views", "Cobblebank", "Eynesbury", "Rockbank", "Exford", "Kurunjang"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -5020,7 +5020,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Aintree",
     intro: "We cover all of Aintree. We also cover:",
-    areas: ["Rockbank", "Caroline Springs", "Deer Park", "Melton", "Truganina", "Derrimut", "Kurunjang"],
+    areas: ["Rockbank", "Thornhill Park", "Caroline Springs", "Deer Park", "Melton", "Truganina", "Derrimut", "Kurunjang"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -5772,6 +5772,776 @@ export const serviceAreas: ServiceArea[] = [
   ],
   "cta": {
     "heading": "Book a Sunshine West Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "cobblebank",
+  "value": "COBBLEBANK",
+  "name": "Cobblebank",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Cobblebank | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Cobblebank. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Cobblebank Who Comes to You",
+    "description": "Car trouble in Cobblebank? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Cobblebank is one of the fastest-growing parts of the Melton corridor, with new estates around Cobblebank station and a lot of young families running two cars.",
+    "Instead of losing a morning at a workshop, book a time and we service or fix the car in your Cobblebank driveway."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Cobblebank Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Cobblebank: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Cobblebank",
+    "intro": "Around Cobblebank (east of Melton, near Cobblebank station), we often see:",
+    "items": [
+      "Logbook services on new cars still under warranty",
+      "Flat batteries on cars that sit while one partner commutes by train",
+      "Brake pads and rotors",
+      "Warning lights",
+      "Tyre punctures from estate building sites"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Cobblebank",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Cobblebank",
+    "intro": "We cover all of Cobblebank. We also cover:",
+    "areas": [
+      "Melton",
+      "Melton South",
+      "Strathtulloh",
+      "Kurunjang",
+      "Rockbank",
+      "Harkness"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Cobblebank?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Cobblebank, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Cobblebank?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Cobblebank?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Cobblebank Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "strathtulloh",
+  "value": "STRATHTULLOH",
+  "name": "Strathtulloh",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Strathtulloh | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Strathtulloh. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Strathtulloh Who Comes to You",
+    "description": "Car trouble in Strathtulloh? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Strathtulloh, home to the Atherstone estate, is full of new homes and newer cars, many still on their first logbook services.",
+    "We come to your home in Strathtulloh and do the service to the logbook, so your new-car warranty stays intact."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Strathtulloh Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Strathtulloh: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Strathtulloh",
+    "intro": "Around Strathtulloh (south-east of Melton, near Melton South), we often see:",
+    "items": [
+      "Logbook services on near-new cars",
+      "Nails and screws in tyres from building sites",
+      "Flat batteries",
+      "Brake wear",
+      "Dashboard warning lights"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Strathtulloh",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Strathtulloh",
+    "intro": "We cover all of Strathtulloh. We also cover:",
+    "areas": [
+      "Melton South",
+      "Cobblebank",
+      "Weir Views",
+      "Melton",
+      "Rockbank",
+      "Eynesbury"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Strathtulloh?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Strathtulloh, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Strathtulloh?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Strathtulloh?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Strathtulloh Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "weir-views",
+  "value": "WEIR_VIEWS",
+  "name": "Weir Views",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Weir Views | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Weir Views. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Weir Views Who Comes to You",
+    "description": "Car trouble in Weir Views? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Weir Views sits south of Melton near the Melton Reservoir. Many residents commute to Wyndham or the city, so their cars clock up kilometres quickly.",
+    "We save you the trip to a workshop. We service and repair your car at home in Weir Views, 7 days a week."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Weir Views Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Weir Views: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Weir Views",
+    "intro": "Around Weir Views (south of Melton, near the Melton Reservoir), we often see:",
+    "items": [
+      "Overdue services on commuter cars",
+      "Worn brake pads",
+      "Batteries that won't hold charge",
+      "Check engine lights",
+      "Tyre punctures"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Weir Views",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Weir Views",
+    "intro": "We cover all of Weir Views. We also cover:",
+    "areas": [
+      "Melton South",
+      "Strathtulloh",
+      "Eynesbury",
+      "Exford",
+      "Melton",
+      "Brookfield"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Weir Views?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Weir Views, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Weir Views?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Weir Views?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Weir Views Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "thornhill-park",
+  "value": "THORNHILL_PARK",
+  "name": "Thornhill Park",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Thornhill Park | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Thornhill Park. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Thornhill Park Who Comes to You",
+    "description": "Car trouble in Thornhill Park? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Thornhill Park is a new estate suburb near Rockbank, between Melton and Caroline Springs. Workshops are a drive away, and a car that won't start can't get there anyway.",
+    "We come to you in Thornhill Park with the tools and common parts, and fix most problems on the spot."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Thornhill Park Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Thornhill Park: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Thornhill Park",
+    "intro": "Around Thornhill Park (near Rockbank, between Melton and Caroline Springs), we often see:",
+    "items": [
+      "Cars that won't start",
+      "Logbook services on newer cars",
+      "Brake pads and rotors",
+      "Warning lights",
+      "Tyre punctures from new-estate roads"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Thornhill Park",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Thornhill Park",
+    "intro": "We cover all of Thornhill Park. We also cover:",
+    "areas": [
+      "Rockbank",
+      "Aintree",
+      "Fraser Rise",
+      "Cobblebank",
+      "Caroline Springs",
+      "Melton"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Thornhill Park?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Thornhill Park, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Thornhill Park?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Thornhill Park?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Thornhill Park Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "brookfield",
+  "value": "BROOKFIELD",
+  "name": "Brookfield",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Brookfield | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Brookfield. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Brookfield Who Comes to You",
+    "description": "Car trouble in Brookfield? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Brookfield is an established Melton suburb with a mix of older family cars and work utes, so we see everything from routine services to worn suspension and starter motors.",
+    "We service and repair your car at home in Brookfield and give you an honest view on whether a bigger repair is worth it."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Brookfield Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Brookfield: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Brookfield",
+    "intro": "Around Brookfield (west of Melton town centre), we often see:",
+    "items": [
+      "Services on older, higher-km cars",
+      "Worn brakes and suspension",
+      "Starter motor and alternator faults",
+      "Batteries",
+      "Check engine lights"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Brookfield",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Brookfield",
+    "intro": "We cover all of Brookfield. We also cover:",
+    "areas": [
+      "Melton",
+      "Melton West",
+      "Kurunjang",
+      "Harkness",
+      "Weir Views",
+      "Melton South"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Brookfield?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Brookfield, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Brookfield?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Brookfield?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Brookfield Mobile Mechanic",
     "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
     "buttonText": "Book My Mechanic",
     "phone": "0406 396 397"
