@@ -122,6 +122,14 @@ export default function BookingForm() {
   }, []);
 
   /*
+   * Funnel tracking: which step people reach before leaving.
+   */
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+    window.gtag("event", "booking_step", { step_number: step });
+  }, [step]);
+
+  /*
    * Save booking and move to review page.
    */
   const reviewBooking = () => {
@@ -134,6 +142,10 @@ export default function BookingForm() {
       sessionStorage.setItem("bookingStep", "4");
     } catch (error) {
       console.error("Failed to save booking:", error);
+    }
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "booking_step", { step_number: 5 });
     }
 
     router.push("/review-booking");
