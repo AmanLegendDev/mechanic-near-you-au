@@ -23,6 +23,8 @@ export default function LocalBusinessSchema() {
 
     telephone: "+61406396397",
 
+    taxID: "54 702 592 836",
+
     email: "hello@mechanicnearyou.com.au",
 
     priceRange: "$$",

@@ -10,6 +10,7 @@ import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
 import CallTracking from "@/components/CallTracking";
+import GaAdminGuard from "@/components/GaAdminGuard";
 
 const siteUrl = "https://www.mechanicnearyou.com.au";
 
@@ -147,6 +148,13 @@ export default function RootLayout({
 
         <FloatingCallButton />
 
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(/^\\/(admin|login|dashboard)(\\/|$)/.test(location.pathname)){window['ga-disable-G-S9RW7M6Z3K']=true}",
+          }}
+        />
+        <GaAdminGuard />
         <GoogleAnalytics gaId="G-S9RW7M6Z3K" />
       </body>
     </html>
