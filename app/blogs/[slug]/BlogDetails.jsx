@@ -38,6 +38,25 @@ function optimisedImageUrl(src, width) {
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 }
 
+
+// Inline call-to-action placed before the second section of every blog post,
+// so readers who already have the answer can call or book without scrolling to the end.
+const INLINE_CTA_HTML =
+  '<div class="not-prose" style="margin:2rem 0;padding:1.25rem 1.5rem;border:1px solid rgba(59,130,246,0.35);border-radius:1rem;background:rgba(59,130,246,0.08)">' +
+  '<p style="margin:0 0 0.5rem;font-weight:700;color:#fff;font-size:1.1rem">Need this sorted? We come to you.</p>' +
+  '<p style="margin:0 0 1rem;color:#d4d4d8;line-height:1.6">Mobile mechanic across Melbourne\'s west and Geelong, 7 days, 7am to 9pm. Upfront prices, rated 4.9 on Google.</p>' +
+  '<a href="tel:0406396397" style="display:inline-block;margin:0 0.75rem 0.5rem 0;padding:0.6rem 1.1rem;border-radius:0.6rem;background:#2563eb;color:#fff;font-weight:700;text-decoration:none">Call 0406 396 397</a>' +
+  '<a href="/book-service" style="display:inline-block;margin:0 0 0.5rem 0;padding:0.6rem 1.1rem;border-radius:0.6rem;border:1px solid rgba(255,255,255,0.25);color:#fff;font-weight:600;text-decoration:none">Book online</a>' +
+  "</div>";
+
+function withInlineCta(html) {
+  const first = html.indexOf("<h2");
+  if (first === -1) return html;
+  const second = html.indexOf("<h2", first + 3);
+  if (second === -1) return html;
+  return html.slice(0, second) + INLINE_CTA_HTML + html.slice(second);
+}
+
 export default function BlogDetailsPage({ blog }) {
 
 
@@ -442,7 +461,7 @@ md:p-12
     [&_blockquote]:text-zinc-300
   "
   dangerouslySetInnerHTML={{
-  __html: (blog.content || "")
+  __html: withInlineCta(blog.content || "")
     .replace(/&nbsp;/g, " ")
     .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
     .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, "")
