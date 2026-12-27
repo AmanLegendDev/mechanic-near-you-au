@@ -2346,7 +2346,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas Around Deer Park We Cover",
     intro: "From Deer Park, we also cover:",
-    areas: ["Caroline Springs", "Ravenhall", "Cairnlea", "Burnside", "Derrimut", "Truganina"],
+    areas: ["Caroline Springs", "Ravenhall", "Cairnlea", "Burnside", "Derrimut", "Truganina", "Sunshine West", "Hillside"],
     footer: "Deer Park is a planned trip from our Wyndham Vale base, so booking a day ahead gets you the best times."
   },
 
@@ -2716,7 +2716,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas Near Altona North",
     intro: "We also cover:",
-    areas: ["Altona", "Brooklyn", "Laverton North", "Newport", "Williamstown North", "Spotswood"],
+    areas: ["Altona", "Brooklyn", "Laverton North", "Newport", "Williamstown North", "Spotswood", "Sunshine West"],
     footer: "Altona North is a planned trip from Wyndham Vale, so book a day ahead where you can."
   },
 
@@ -3456,7 +3456,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Suburbs Near Caroline Springs",
     intro: "Around Caroline Springs, we also cover:",
-    areas: ["Deer Park", "Ravenhall", "Burnside", "Burnside Heights", "Taylors Hill", "Rockbank", "Fraser Rise", "Aintree"],
+    areas: ["Deer Park", "Ravenhall", "Burnside", "Burnside Heights", "Taylors Hill", "Rockbank", "Fraser Rise", "Aintree", "Hillside"],
     footer: "Call to check if you're further out."
   },
 
@@ -4806,7 +4806,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Derrimut",
     intro: "We cover all of Derrimut. We also cover:",
-    areas: ["Deer Park", "Truganina", "Caroline Springs", "Ravenhall", "Laverton", "Tarneit"],
+    areas: ["Deer Park", "Truganina", "Caroline Springs", "Ravenhall", "Laverton", "Tarneit", "Sunshine West"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -4913,7 +4913,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Melton South",
     intro: "We cover all of Melton South. We also cover:",
-    areas: ["Melton", "Eynesbury", "Rockbank", "Mount Cottrell", "Exford", "Caroline Springs"],
+    areas: ["Melton", "Eynesbury", "Rockbank", "Mount Cottrell", "Exford", "Caroline Springs", "Kurunjang"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -5020,7 +5020,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Aintree",
     intro: "We cover all of Aintree. We also cover:",
-    areas: ["Rockbank", "Caroline Springs", "Deer Park", "Melton", "Truganina", "Derrimut"],
+    areas: ["Rockbank", "Caroline Springs", "Deer Park", "Melton", "Truganina", "Derrimut", "Kurunjang"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -5048,7 +5048,7 @@ export const serviceAreas: ServiceArea[] = [
   ],
 
   cta: {
-    heading: "Book a Aintree Mobile Mechanic",
+    heading: "Book an Aintree Mobile Mechanic",
     description: "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
     buttonText: "Book My Mechanic",
     phone: "0406 396 397"
@@ -5127,7 +5127,7 @@ export const serviceAreas: ServiceArea[] = [
   nearbyAreas: {
     heading: "Areas We Cover Around Fraser Rise",
     intro: "We cover all of Fraser Rise. We also cover:",
-    areas: ["Caroline Springs", "Rockbank", "Deer Park", "Melton", "Aintree", "Truganina"],
+    areas: ["Caroline Springs", "Rockbank", "Deer Park", "Melton", "Aintree", "Truganina", "Taylors Hill"],
     footer: "Not sure if we reach your street? Call us and ask."
   },
 
@@ -5161,6 +5161,621 @@ export const serviceAreas: ServiceArea[] = [
     phone: "0406 396 397"
   }
 },
+{
+  "slug": "taylors-hill",
+  "value": "TAYLORS_HILL",
+  "name": "Taylors Hill",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Taylors Hill | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Taylors Hill. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Taylors Hill Who Comes to You",
+    "description": "Car trouble in Taylors Hill? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Taylors Hill is a busy family suburb, and most households run two cars. Fitting in a workshop drop-off between school runs and work is hard.",
+    "We come to your driveway in Taylors Hill, service or fix the car, and you never have to leave home."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Taylors Hill Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Taylors Hill: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Taylors Hill",
+    "intro": "Around Taylors Hill (Melbourne's north-west, between Caroline Springs and Hillside), we often see:",
+    "items": [
+      "Logbook services on family SUVs",
+      "Flat batteries after short trips",
+      "Brake pads and rotors",
+      "Warning lights",
+      "Tyre punctures"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Taylors Hill",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Taylors Hill",
+    "intro": "We cover all of Taylors Hill. We also cover:",
+    "areas": [
+      "Caroline Springs",
+      "Hillside",
+      "Fraser Rise",
+      "Deer Park",
+      "Rockbank",
+      "Melton"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Caroline Springs",
+      "href": "/locations/caroline-springs",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Hillside",
+      "href": "/locations/hillside",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Taylors Hill?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Taylors Hill, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Taylors Hill?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Taylors Hill?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Taylors Hill Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "hillside",
+  "value": "HILLSIDE",
+  "name": "Hillside",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Hillside | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Hillside. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Hillside Who Comes to You",
+    "description": "Car trouble in Hillside? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Hillside drivers often commute long distances on the Western Freeway and Western Ring Road, so brakes, tyres and services come around quickly.",
+    "We save you the trip. Book a time and we service the car at your home or work in Hillside."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Hillside Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Hillside: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Hillside",
+    "intro": "Around Hillside (Melbourne's north-west, near Taylors Hill and Caroline Springs), we often see:",
+    "items": [
+      "Overdue services on commuter cars",
+      "Worn brakes",
+      "Batteries that won't hold charge",
+      "Check engine lights",
+      "Suspension clunks"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Hillside",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Hillside",
+    "intro": "We cover all of Hillside. We also cover:",
+    "areas": [
+      "Taylors Hill",
+      "Caroline Springs",
+      "Fraser Rise",
+      "Deer Park",
+      "Derrimut",
+      "Rockbank"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Taylors Hill",
+      "href": "/locations/taylors-hill",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Deer Park",
+      "href": "/locations/deer-park",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Hillside?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Hillside, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Hillside?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Hillside?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Hillside Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "kurunjang",
+  "value": "KURUNJANG",
+  "name": "Kurunjang",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Kurunjang | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Kurunjang. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Kurunjang Who Comes to You",
+    "description": "Car trouble in Kurunjang? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Kurunjang sits on the north side of Melton, and the nearest workshops can mean a drive into town and a long wait.",
+    "We come to you in Kurunjang, so your car gets serviced in the driveway while you get on with your day."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Kurunjang Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Kurunjang: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Kurunjang",
+    "intro": "Around Kurunjang (the northern side of Melton), we often see:",
+    "items": [
+      "Car services and logbook services",
+      "Flat batteries in hot weather",
+      "Brake squeal",
+      "Aircon not cooling",
+      "Cars that won't start"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Kurunjang",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Kurunjang",
+    "intro": "We cover all of Kurunjang. We also cover:",
+    "areas": [
+      "Melton",
+      "Melton South",
+      "Aintree",
+      "Rockbank",
+      "Caroline Springs",
+      "Eynesbury"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton South",
+      "href": "/locations/melton-south",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Kurunjang?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Kurunjang, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Kurunjang?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Kurunjang?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Kurunjang Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "sunshine-west",
+  "value": "SUNSHINE_WEST",
+  "name": "Sunshine West",
+  "state": "Victoria",
+  "country": "Australia",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Sunshine West | Car Service & Repairs at Home",
+    "metaDescription": "Mobile mechanic in Sunshine West. Car service from $149, logbook from $179, batteries and brakes at your home or work, 7 days. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Sunshine West Who Comes to You",
+    "description": "Car trouble in Sunshine West? Mechanic Near You services and repairs cars at your home or work, 7 days a week from 7am to 9pm. Car services start from $149, logbook services from $179, and every job is quoted first."
+  },
+  "introduction": [
+    "Sunshine West has plenty of tradies, workers and families who rely on their car every day. Losing it to a workshop for a day costs money.",
+    "We service and repair cars at your home or work in Sunshine West, including on work sites and in car parks."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why Sunshine West Drivers Book a Mobile Mechanic",
+    "paragraphs": [
+      "No drop-off and no waiting room. We come to your home or work.",
+      "Upfront prices. You know the cost before we start.",
+      "We explain what's urgent and what can wait, in plain English.",
+      "If a job needs a workshop hoist, we tell you straight away."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car Service Sunshine West: Our Starting Prices",
+    "intro": "Common jobs we do at your place. The final price depends on your car, and we confirm it first.",
+    "items": [
+      {
+        "service": "Car service (general)",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "30 to 45 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "Parts are quoted before we start. Nothing extra is done without your OK."
+  },
+  "commonProblems": {
+    "heading": "Common Car Problems We See in Sunshine West",
+    "intro": "Around Sunshine West (Melbourne's west, near Derrimut, Deer Park and Altona North), we often see:",
+    "items": [
+      "Utes and work vans due for a service",
+      "Brake pads and rotors",
+      "Batteries and starters",
+      "Warning lights and diagnostics",
+      "Tyre punctures"
+    ],
+    "footer": "Engine running hot or a red warning light? Pull over safely and call us before driving further."
+  },
+  "services": {
+    "heading": "Mobile Car Service and Repairs Across Sunshine West",
+    "intro": "Most jobs are done in one visit, at your home or work:",
+    "items": [
+      "General car service and logbook service",
+      "Battery testing, replacement and jump starts",
+      "Brake inspection, pads and rotors",
+      "Diagnostic scans for warning lights",
+      "Starter motor and alternator replacement",
+      "Tyre puncture repair"
+    ],
+    "footer": "Every job is quoted before we start."
+  },
+  "nearbyAreas": {
+    "heading": "Areas We Cover Around Sunshine West",
+    "intro": "We cover all of Sunshine West. We also cover:",
+    "areas": [
+      "Derrimut",
+      "Deer Park",
+      "Altona North",
+      "Laverton",
+      "Truganina",
+      "Altona"
+    ],
+    "footer": "Not sure if we reach your street? Call us and ask."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile mechanic in Derrimut",
+      "href": "/locations/derrimut",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Altona North",
+      "href": "/locations/altona-north",
+      "type": "location"
+    },
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Book a mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Sunshine West?",
+      "answer": "Yes. We service and repair cars at homes and workplaces in Sunshine West, 7 days a week from 7am to 9pm. Call first so we can confirm a time."
+    },
+    {
+      "question": "How much does a car service cost in Sunshine West?",
+      "answer": "A general car service starts from $149 and a logbook service from $179. We confirm the final price before we start."
+    },
+    {
+      "question": "How fast can you get to Sunshine West?",
+      "answer": "It depends on the day's bookings. Call us and we'll give you the earliest time we can come."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Sunshine West Mobile Mechanic",
+    "description": "Tell us your car and where it's parked. You'll get a price on the phone and a mechanic at your door. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+}
 
 ];
-
