@@ -19,6 +19,9 @@ import {
 const GOOGLE_MAPS_URL_PRIMARY =
   "https://maps.app.goo.gl/J9QGpnptqpSEjL3Y6?g_st=iw";
 
+// Opens the Google "write a review" box for the business profile
+const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CSt3KobLYlTWEAE/review";
+
 // Reviews longer than this get a "Read more" button
 const LONG_REVIEW_CHARS = 220;
 
@@ -377,6 +380,14 @@ export default function GoogleReviewsSection() {
             "
           >
             View All Google Reviews
+          </a>
+          <a
+            href={GOOGLE_WRITE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 text-sm font-semibold text-blue-400 underline underline-offset-4 hover:text-blue-300"
+          >
+            Had a job done? Leave us a Google review
           </a>
         </div>
 
