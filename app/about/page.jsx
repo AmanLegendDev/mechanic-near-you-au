@@ -230,7 +230,7 @@ export default function AboutPage() {
                   key={item.href}
                   className="flex items-center justify-between gap-4 px-6 py-4"
                 >
-                  <Link href={item.href} className="text-zinc-100 hover:text-blue-400">
+                  <Link href={item.href} className="inline-block py-2 text-zinc-100 hover:text-blue-400">
                     {item.label}
                   </Link>
                   <span className="whitespace-nowrap text-zinc-400">

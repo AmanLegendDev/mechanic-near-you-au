@@ -136,7 +136,7 @@ function ReviewCard({
           <button
             type="button"
             onClick={() => setExpanded((value) => !value)}
-            className="mt-2 text-xs font-semibold text-blue-400 hover:text-blue-300"
+            className="mt-1 inline-flex min-h-[36px] items-center text-sm font-semibold text-blue-400 hover:text-blue-300"
             aria-expanded={expanded}
           >
             {expanded ? "Show less" : "Read more"}

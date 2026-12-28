@@ -1208,6 +1208,9 @@ We confirm the service details before the work begins.
                 <Link
                   href="/services"
                   className="
+                    inline-flex
+                    min-h-[44px]
+                    items-center
                     text-sm
                     font-medium
                     text-zinc-400

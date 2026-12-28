@@ -49,6 +49,13 @@ const INLINE_CTA_HTML =
   '<a href="/book-service" style="display:inline-block;margin:0 0 0.5rem 0;padding:0.6rem 1.1rem;border-radius:0.6rem;border:1px solid rgba(255,255,255,0.25);color:#fff;font-weight:600;text-decoration:none">Book online</a>' +
   "</div>";
 
+// Wide tables scroll sideways on phones instead of being cut off.
+function withScrollableTables(html) {
+  return String(html || "")
+    .replace(/<table/g, '<div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2rem 0;border-radius:1rem"><table')
+    .replace(/<\/table>/g, "</table></div>");
+}
+
 function withInlineCta(html) {
   const first = html.indexOf("<h2");
   if (first === -1) return html;
@@ -427,7 +434,8 @@ md:p-12
     [&_a]:underline-offset-4
 
     [&_table]:w-full
-    [&_table]:my-8
+    [&_table]:my-0
+    [&_table]:min-w-[480px]
     [&_table]:border-collapse
     [&_table]:overflow-hidden
     [&_table]:rounded-2xl
@@ -446,7 +454,8 @@ md:p-12
 
     [&_td]:border-b
     [&_td]:border-white/10
-    [&_td]:px-4
+    [&_td]:px-3
+    sm:[&_td]:px-4
     [&_td]:py-4
     [&_td]:text-zinc-300
 
@@ -461,7 +470,7 @@ md:p-12
     [&_blockquote]:text-zinc-300
   "
   dangerouslySetInnerHTML={{
-  __html: withInlineCta(blog.content || "")
+  __html: withScrollableTables(withInlineCta(blog.content || ""))
     .replace(/&nbsp;/g, " ")
     .replace(/color:\s*rgb\(17,\s*17,\s*17\);?/gi, "")
     .replace(/background-color:\s*rgb\(242,\s*242,\s*242\);?/gi, "")
