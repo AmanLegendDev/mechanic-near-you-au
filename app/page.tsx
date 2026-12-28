@@ -21,6 +21,7 @@ import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import QuickCallbackForm from "@/components/QuickCallbackForm";
+import MeetYourMechanic from "@/components/MeetYourMechanic";
 
 export const dynamic = "force-dynamic";
 
@@ -219,6 +220,8 @@ export default async function Home() {
       {/* WHY CHOOSE US */}
 
       <WhyChooseUs />
+
+      <MeetYourMechanic />
 
       {/* HOW IT WORKS */}
 
