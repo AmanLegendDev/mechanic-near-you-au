@@ -18,6 +18,8 @@ const content = `# Mechanic Near You
 - Hours: 7:00 AM to 9:00 PM, 7 days a week. The business does not advertise 24-hour service.
 - Online booking: https://www.mechanicnearyou.com.au/book-service
 - Google rating: 4.9 out of 5 from 109 Google reviews (December 2026)
+- Mechanic: Ankit Bedi, 5 years working on cars, public liability insured
+- ABN: 54 702 592 836
 - Vehicles serviced: most petrol, diesel and hybrid vehicles, including SUVs, 4WDs, utes, vans and light commercial vehicles. For fully electric cars, call first.
 - Currency: all prices are in Australian dollars (AUD).
 

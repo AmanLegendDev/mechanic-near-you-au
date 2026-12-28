@@ -21,6 +21,10 @@ export default function OrganizationSchema() {
 
     telephone: "+61406396397",
 
+    taxID: "54 702 592 836",
+
+    employee: { "@id": "https://www.mechanicnearyou.com.au/#ankit-bedi" },
+
     email: "hello@mechanicnearyou.com.au",
 
     address: {

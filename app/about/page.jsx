@@ -4,6 +4,7 @@ import WebPageSchema from "@/components/seo/WebPageSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import MeetYourMechanic from "@/components/MeetYourMechanic";
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/googleReviews";
 
 const SITE_URL = "https://www.mechanicnearyou.com.au";
@@ -39,6 +40,8 @@ export const metadata = {
 
 const facts = [
   { label: "Business name", value: "Mechanic Near You" },
+  { label: "Your mechanic", value: "Ankit Bedi (5 years working on cars, public liability insured)" },
+  { label: "ABN", value: "54 702 592 836" },
   { label: "What we are", value: "A mobile mechanic. We come to you." },
   { label: "Based in", value: "Wyndham Vale, VIC 3024" },
   { label: "Areas we cover", value: "Melbourne's west and Geelong" },
@@ -136,6 +139,8 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
+
+        <MeetYourMechanic />
 
         <section className="px-6 pb-16 lg:px-8">
           <div className="mx-auto max-w-4xl">
