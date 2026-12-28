@@ -508,7 +508,7 @@ export default async function ServicesPage() {
                                 <a
                                   href={PHONE_LINK}
                                   aria-label={`Enquire about ${item.name}`}
-                                  className="whitespace-nowrap text-sm font-semibold text-white underline decoration-blue-500 underline-offset-4 transition hover:text-blue-300"
+                                  className="inline-flex min-h-[40px] items-center whitespace-nowrap px-1 text-sm font-semibold text-white underline decoration-blue-500 underline-offset-4 transition hover:text-blue-300"
                                 >
                                   Enquire
                                 </a>

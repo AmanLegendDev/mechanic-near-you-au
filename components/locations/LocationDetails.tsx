@@ -146,7 +146,7 @@ export default function LocationDetails({
                       <tr key={item.service} className="border-b border-white/5 last:border-0">
                         <td className={tdClass}>
                           {href ? (
-                            <Link href={href} className="text-blue-300 hover:text-blue-200 hover:underline">
+                            <Link href={href} className="inline-block py-2 text-blue-300 hover:text-blue-200 hover:underline">
                               {item.service}
                             </Link>
                           ) : (
