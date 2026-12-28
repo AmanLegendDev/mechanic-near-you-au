@@ -187,9 +187,9 @@ export default async function CarMakePage({ params }: Props) {
 
           <div className="relative mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-zinc-500">
-              <Link href="/" className="hover:text-blue-400">Home</Link>
+              <Link href="/" className="inline-block py-2 hover:text-blue-400">Home</Link>
               <span className="mx-2">/</span>
-              <Link href="/cars" className="hover:text-blue-400">Car brands</Link>
+              <Link href="/cars" className="inline-block py-2 hover:text-blue-400">Car brands</Link>
               <span className="mx-2">/</span>
               <span className="text-zinc-300">{make.name}</span>
             </nav>
@@ -250,7 +250,7 @@ export default async function CarMakePage({ params }: Props) {
                   {heroPrices.map((p) => (
                     <div key={p.label} className="flex items-center justify-between gap-4 border-b border-white/5 pb-3 last:border-0">
                       <dt>
-                        <Link href={p.href} className="text-zinc-200 hover:text-blue-300">
+                        <Link href={p.href} className="inline-block py-2 text-zinc-200 hover:text-blue-300">
                           {p.label}
                         </Link>
                       </dt>
@@ -354,7 +354,7 @@ export default async function CarMakePage({ params }: Props) {
                   {tablePrices.map((p) => (
                     <tr key={p.label} className="transition hover:bg-white/[0.03]">
                       <td className="px-6 py-4">
-                        <Link href={p.href} className="text-zinc-100 hover:text-blue-300">
+                        <Link href={p.href} className="inline-block py-2 text-zinc-100 hover:text-blue-300">
                           {make.name} {p.label.toLowerCase()}
                         </Link>
                       </td>

@@ -94,7 +94,7 @@ export default function QuickCallbackForm({
               In a hurry?{" "}
               <a
                 href="tel:0406396397"
-                className="font-semibold text-blue-400 underline underline-offset-2"
+                className="inline-block py-2 font-semibold text-blue-400 underline underline-offset-2"
               >
                 Call 0406 396 397
               </a>
