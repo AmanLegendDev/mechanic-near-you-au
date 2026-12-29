@@ -6546,6 +6546,979 @@ export const serviceAreas: ServiceArea[] = [
     "buttonText": "Book My Mechanic",
     "phone": "0406 396 397"
   }
+},
+{
+  "slug": "harkness",
+  "value": "HARKNESS",
+  "name": "Harkness",
+  "state": "Victoria",
+  "country": "Australia",
+  "title": "Mobile Mechanic Harkness | Car Servicing at Home",
+  "description": "Driveway car servicing, brake checks and battery assistance in Harkness, VIC 3337, booked around family and work commitments.",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Harkness | Car Service & Repairs",
+    "metaDescription": "Mobile mechanic in Harkness VIC 3337. Car servicing from $149, logbook service from $179, brakes and batteries at home or work. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Harkness — We Come to Your Driveway",
+    "description": "Need a car service in Harkness, VIC 3337, without taking time out of your day to visit a workshop? Mechanic Near You brings routine servicing, brake checks, battery replacements and suitable repairs to your home or workplace. Book seven days a week, from 7am to 9pm, with pricing confirmed before we start."
+  },
+  "introduction": [
+    "From school and work trips into Melton to weekend activities around Arnolds Creek Recreation Reserve on Claret Ash Boulevard, a reliable car matters to Harkness households. When your car is due for a service, arranging a lift to and from a workshop can be more inconvenient than the service itself.",
+    "Our mobile mechanic travels to Harkness from our Wyndham Vale base. Tell us the make, model, year and kilometres, together with any noises or warning lights. We can plan the visit around a suitable driveway or agreed workplace parking spot, and explain if the job needs workshop equipment instead."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Car servicing that fits life in Harkness",
+    "paragraphs": [
+      "Keep your day moving. Arrange a service at home while you take care of other commitments, rather than organising two trips into town.",
+      "Know what you are paying for. We explain the requested work, vehicle-specific parts and any applicable travel charges before you agree.",
+      "Make repairs in the right order. If inspection reveals several issues, we explain which items need urgent attention and which can be planned for a later booking."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Mobile mechanic prices in Harkness",
+    "intro": "Starting prices for common maintenance and repairs. All prices are in Australian dollars.",
+    "items": [
+      {
+        "service": "General car service",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes",
+        "href": "/services/engine-battery-replacement-melbourne"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "About 30 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Brake pads and rotors",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/brake-rotor-replacement-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      }
+    ],
+    "footer": "The final quote depends on the vehicle, parts required and access. Brake pads and rotors may require additional parts; confirm the total and any travel fee when you book.",
+    "fullPriceListHref": "/services"
+  },
+  "commonProblems": {
+    "heading": "When should you book a mechanic in Harkness?",
+    "intro": "A service is worth arranging before a minor issue interrupts the household's routine. Look out for:",
+    "items": [
+      "A dashboard service reminder or overdue scheduled maintenance",
+      "Slow cranking or a battery that struggles after the car has been parked",
+      "Squealing brakes, vibration or unusual noises when braking",
+      "An oil leak or fluid patch on your driveway",
+      "A tyre losing pressure or an unexplained warning light"
+    ],
+    "footer": "If braking is impaired, the engine overheats or a red warning light appears, stop in a safe place and seek assistance rather than continuing to drive."
+  },
+  "services": {
+    "heading": "Car servicing and repairs at your Harkness address",
+    "intro": "Choose the work your vehicle needs; our team confirms suitability before the visit.",
+    "items": [
+      "Routine maintenance and engine oil and filter servicing",
+      "Manufacturer-scheduled logbook servicing",
+      "Battery testing, replacement and jump starts",
+      "Brake inspections, pads and rotor replacement",
+      "Warning-light diagnosis and suitable mechanical repairs",
+      "Tyre puncture assessment and repair where appropriate"
+    ],
+    "footer": "If parts or access make an on-site repair unsuitable, we will discuss the next step rather than attempting it in an unsafe location."
+  },
+  "logbookService": {
+    "heading": "Keep your logbook service up to date",
+    "paragraphs": [
+      "A newer vehicle may need servicing on a time or kilometre interval even when it has not travelled far. Share the service history and the next scheduled interval when you book so we can establish what the manufacturer calls for.",
+      "We discuss the required maintenance before work begins. Keep the invoice and service record for future servicing or resale."
+    ],
+    "includes": [
+      "Maintenance matched to the manufacturer's service schedule",
+      "Specified oil, filters and checks as required by your vehicle",
+      "A clear explanation of any additional work identified"
+    ]
+  },
+  "nearbyAreas": {
+    "heading": "Other mobile mechanic service areas near Harkness",
+    "intro": "If the vehicle is parked outside Harkness, we also take bookings in the surrounding Melton area:",
+    "areas": [
+      "Kurunjang",
+      "Melton",
+      "Brookfield",
+      "Melton South",
+      "Cobblebank"
+    ],
+    "footer": "Use the suburb where the vehicle is actually parked when booking; we will confirm availability for that address."
+  },
+  "internalLinks": [
+    {
+      "label": "General car service",
+      "href": "/services/general-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Scheduled logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Car battery replacement and testing",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Brake inspections",
+      "href": "/services/brake-inspection-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile mechanic in Kurunjang",
+      "href": "/locations/kurunjang",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Melton",
+      "href": "/locations/melton",
+      "type": "location"
+    },
+    {
+      "label": "Book a mobile mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can you service my car at home in Harkness?",
+      "answer": "Yes. We travel to Harkness VIC 3337 and can work on a vehicle parked in an accessible, safe area at your home or workplace. Call to discuss the address and the job."
+    },
+    {
+      "question": "How much is a car service in Harkness?",
+      "answer": "General car servicing starts from $149 and logbook servicing from $179. The final quote depends on your car's service requirements, parts and any applicable travel charges."
+    },
+    {
+      "question": "Can I book a weekend service?",
+      "answer": "We operate seven days a week from 7am to 9pm. Contact us for an available weekend appointment."
+    },
+    {
+      "question": "Can you fix a car that will not start at my house?",
+      "answer": "We offer battery testing and replacement, jump starts and suitable starter or charging-system repairs. We first assess the symptoms to identify the right work."
+    },
+    {
+      "question": "Do I need to supply oil or parts?",
+      "answer": "Tell us your vehicle details in advance so we can discuss the appropriate parts and fluids for the service and include them in the quote."
+    }
+  ],
+  "cta": {
+    "heading": "Book a mobile mechanic in Harkness",
+    "description": "Share your vehicle details and Harkness address. We will confirm the work, price and available visit time. Call 0406 396 397 or make a booking online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "burnside",
+  "value": "BURNSIDE",
+  "name": "Burnside",
+  "state": "Victoria",
+  "country": "Australia",
+  "title": "Mobile Mechanic Burnside | Car Service at Home or Work",
+  "description": "Convenient on-site servicing, pre-purchase inspections, batteries and brake repairs in Burnside, VIC 3023.",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Burnside VIC | Car Service & Repairs",
+    "metaDescription": "Book a mobile mechanic in Burnside VIC 3023. Car service from $149, brakes, batteries and logbook servicing at home or work. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Burnside — Car Care Where You Park",
+    "description": "Mechanic Near You provides mobile car servicing and repairs in Burnside, VIC 3023. Whether your vehicle is parked at home, at work or needs help getting started, we can arrange an on-site visit where the work is safe and suitable. General servicing starts from $149; call to confirm a time and quote."
+  },
+  "introduction": [
+    "A busy day in Burnside might include drop-offs, a trip past the Burnside Children's and Community Centre on Lexington Drive, shopping or commuting towards the city. Leaving a car at a workshop can mean rearranging all of those plans for a routine service.",
+    "Instead, arrange a visit at the address where your vehicle is parked. We cater for routine maintenance as well as specific faults; the best starting point is to explain what has changed in the way the car drives, starts or stops, and when its last service was completed."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why book an on-site mechanic in Burnside?",
+    "paragraphs": [
+      "Stay close to your car. You can arrange maintenance at home or, with permission, in a suitable workplace parking area.",
+      "Discuss the work directly. Know which service is recommended and what the quote includes before giving approval.",
+      "Buying another car? A pre-purchase inspection can help identify visible condition issues before you commit to a used vehicle, subject to access and the seller's permission."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Burnside car service and inspection prices",
+    "intro": "Use these published starting prices to plan your booking; a vehicle-specific quote is confirmed first.",
+    "items": [
+      {
+        "service": "General car service",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes",
+        "href": "/services/engine-battery-replacement-melbourne"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "About 30 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Oil change",
+        "priceFrom": "$119",
+        "usualTime": "About 1 hour",
+        "href": "/services/oil-change-service-melbourne"
+      },
+      {
+        "service": "Pre-purchase inspection",
+        "priceFrom": "$199",
+        "usualTime": "Confirm when booking",
+        "href": "/services/pre-purchase-car-inspection-melbourne"
+      }
+    ],
+    "footer": "Inspection, servicing and parts requirements vary by vehicle. Ask about the scope, parts and any travel charges when requesting your quote.",
+    "fullPriceListHref": "/services"
+  },
+  "commonProblems": {
+    "heading": "Car trouble that is worth checking early",
+    "intro": "Short trips, irregular use and day-to-day driving can make it easy to overlook changes in your car. Book an assessment for:",
+    "items": [
+      "Hard starting or an unreliable battery after parking",
+      "An overdue oil change or service indicator",
+      "A steering vibration, brake noise or uneven braking feel",
+      "Unexpected fluid loss or unusual engine noises",
+      "A check-engine light that needs investigation"
+    ],
+    "footer": "If you notice a serious warning or the car is unsafe to drive, park safely and arrange assistance."
+  },
+  "services": {
+    "heading": "Mobile car services available in Burnside",
+    "intro": "Start with maintenance or tell us the exact symptom so we can prepare for the visit.",
+    "items": [
+      "General car servicing and oil changes",
+      "Logbook servicing matched to the vehicle's schedule",
+      "Battery testing, replacement and jump starts",
+      "Brake inspections and suitable brake repairs",
+      "Diagnostic checks for warning lights and starting issues",
+      "Pre-purchase inspections of used cars"
+    ],
+    "footer": "Some jobs require a workshop or specialist equipment. We will advise when mobile servicing is not appropriate."
+  },
+  "bookingSteps": {
+    "heading": "How to arrange a mechanic at your Burnside address",
+    "intro": "A few details beforehand make it easier to quote and prepare the right equipment.",
+    "steps": [
+      {
+        "title": "Tell us about the vehicle",
+        "description": "Send the make, model, year and kilometres, plus its service history or the issue you have noticed."
+      },
+      {
+        "title": "Confirm the parking location",
+        "description": "Provide your Burnside address and whether the vehicle is at home, work or a seller's premises."
+      },
+      {
+        "title": "Agree on the visit",
+        "description": "Confirm the estimated work, price and available appointment time before the mechanic comes out."
+      }
+    ],
+    "comparison": "Our mobile option is designed for suitable on-site work. Larger repairs that need fixed workshop equipment should be arranged at a workshop instead."
+  },
+  "nearbyAreas": {
+    "heading": "Areas we service around Burnside",
+    "intro": "Mechanic Near You also covers nearby western suburbs, including:",
+    "areas": [
+      "Burnside Heights",
+      "Caroline Springs",
+      "Deer Park",
+      "Ravenhall",
+      "Derrimut"
+    ],
+    "footer": "If you live in Burnside Heights but work in Burnside, book using the actual vehicle location."
+  },
+  "internalLinks": [
+    {
+      "label": "General car service",
+      "href": "/services/general-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile pre-purchase car inspection",
+      "href": "/services/pre-purchase-car-inspection-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Engine oil change service",
+      "href": "/services/oil-change-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile mechanic in Burnside Heights",
+      "href": "/locations/burnside-heights",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Deer Park",
+      "href": "/locations/deer-park",
+      "type": "location"
+    },
+    {
+      "label": "Book a mobile mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you cover Burnside VIC 3023?",
+      "answer": "Yes. We arrange mobile mechanic visits in Burnside and other nearby suburbs. We confirm the address, safe access and availability before a booking."
+    },
+    {
+      "question": "Can I book car servicing without leaving home?",
+      "answer": "Yes, if the vehicle is accessible and there is enough safe, level space to work. Let us know if you have a narrow driveway or shared parking."
+    },
+    {
+      "question": "Do you inspect cars before purchase in Burnside?",
+      "answer": "Yes. Pre-purchase inspections start from $199. Get the seller's permission and confirm the vehicle address, availability and inspection scope when booking."
+    },
+    {
+      "question": "Is a general service the same as a logbook service?",
+      "answer": "A general service covers routine maintenance; a logbook service follows the manufacturer's scheduled service requirements for your vehicle. Tell us the vehicle details and service interval so we can quote the appropriate option."
+    },
+    {
+      "question": "Can I get a mechanic today?",
+      "answer": "Same-day visits depend on existing bookings, parts and travel time. Call 0406 396 397 to check the earliest available appointment."
+    }
+  ],
+  "cta": {
+    "heading": "Arrange your Burnside car service",
+    "description": "No unnecessary workshop trip for suitable mobile work. Tell us where the vehicle is parked and what it needs. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "burnside-heights",
+  "value": "BURNSIDE_HEIGHTS",
+  "name": "Burnside Heights",
+  "state": "Victoria",
+  "country": "Australia",
+  "title": "Mobile Mechanic Burnside Heights | Car Servicing",
+  "description": "Book scheduled maintenance, logbook servicing, brake checks or battery assistance at your home in Burnside Heights, VIC 3023.",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Burnside Heights | Car Service & Repairs",
+    "metaDescription": "Mobile mechanic in Burnside Heights VIC 3023. Logbook servicing, general car service from $149, brakes and battery help. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic Burnside Heights — Servicing Around Your Schedule",
+    "description": "Keep your car maintained without planning your entire day around a workshop visit. Mechanic Near You brings scheduled servicing, battery assistance and suitable mechanical repairs to homes and workplaces in Burnside Heights, VIC 3023. We operate 7am to 9pm, seven days a week."
+  },
+  "introduction": [
+    "Between commuting, school schedules and sport around Burnside Heights Recreation Reserve on Freelands Drive, it can be difficult to find a convenient time for car maintenance. A service reminder is easy to put off when the car is needed nearly every day.",
+    "Our mobile service is an option for residents who have a safe place to park the vehicle during a booking. We bring the equipment for the agreed work, explain the service requirements and let you know if a fault needs further investigation or a repair at a workshop."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why choose mobile servicing for your family car?",
+    "paragraphs": [
+      "Plan around the manufacturer's service interval instead of waiting for a convenient day to leave the car at a workshop.",
+      "Choose a time when the car is already parked at home or at an approved workplace location, subject to available appointments.",
+      "Get clear advice if one vehicle has multiple maintenance needs. Discuss the required work and the price of any additional repairs before deciding."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Car service and logbook prices in Burnside Heights",
+    "intro": "These are starting prices for common jobs, including maintenance on everyday passenger cars.",
+    "items": [
+      {
+        "service": "General car service",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Oil change",
+        "priceFrom": "$119",
+        "usualTime": "About 1 hour",
+        "href": "/services/oil-change-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes",
+        "href": "/services/engine-battery-replacement-melbourne"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "About 30 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Brake pads and rotors",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/brake-rotor-replacement-melbourne"
+      }
+    ],
+    "footer": "Your make, model, scheduled service interval and parts affect the final quote. Confirm any applicable travel charges before your appointment.",
+    "fullPriceListHref": "/services"
+  },
+  "commonProblems": {
+    "heading": "Common reasons to arrange a car check",
+    "intro": "If the car is used frequently for shorter local trips or commuting, pay attention to changes such as:",
+    "items": [
+      "A service reminder, even if the vehicle has travelled few kilometres",
+      "A battery that is slow to turn the engine over",
+      "Unusual squeaks, grinding or vibration during braking",
+      "A dashboard warning light or rough running",
+      "Leaking fluids, or a new noise from the wheels or suspension"
+    ],
+    "footer": "Do not ignore a serious warning light or impaired brakes. Stop safely and call for assistance before driving further."
+  },
+  "services": {
+    "heading": "Mobile car maintenance across Burnside Heights",
+    "intro": "We discuss the vehicle's service history and symptoms to select the right work.",
+    "items": [
+      "General scheduled car servicing and oil changes",
+      "Logbook servicing and maintenance checks",
+      "Battery testing, new battery installation and jump starts",
+      "Brake inspection and replacement of suitable components",
+      "Warning-light diagnosis and suitable engine-related repairs",
+      "Tyre puncture repairs where the tyre condition permits"
+    ],
+    "footer": "We confirm which jobs can be completed on-site based on your vehicle, available space and equipment requirements."
+  },
+  "logbookService": {
+    "heading": "Logbook servicing in Burnside Heights",
+    "paragraphs": [
+      "The next scheduled service may depend on elapsed months as well as the odometer. Let us know your last service date and kilometres, and provide your servicing booklet or maintenance details if available.",
+      "A scheduled logbook visit is different from simply replacing the oil. We identify the relevant maintenance items, discuss the quotation and record the work performed."
+    ],
+    "includes": [
+      "Review of the maintenance interval and vehicle details",
+      "Appropriate oil, filters and checks for the scheduled service",
+      "Advice on items found during the visit and service documentation"
+    ]
+  },
+  "nearbyAreas": {
+    "heading": "Mobile service in Burnside Heights and nearby suburbs",
+    "intro": "We can also arrange visits in the surrounding area if your car is parked away from home:",
+    "areas": [
+      "Burnside",
+      "Taylors Hill",
+      "Caroline Springs",
+      "Hillside",
+      "Deer Park"
+    ],
+    "footer": "Provide the street address when booking so we can distinguish Burnside Heights from neighbouring Burnside."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile logbook service",
+      "href": "/services/mobile-logbook-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Oil change service",
+      "href": "/services/oil-change-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Brake pads and rotor replacement",
+      "href": "/services/brake-rotor-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "General servicing",
+      "href": "/services/general-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile mechanic in Burnside",
+      "href": "/locations/burnside",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Taylors Hill",
+      "href": "/locations/taylors-hill",
+      "type": "location"
+    },
+    {
+      "label": "Book a mobile mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can you do a logbook service at my Burnside Heights home?",
+      "answer": "Yes, when the scheduled maintenance can be completed safely on-site. Share the vehicle and its service interval before booking so we can confirm the scope."
+    },
+    {
+      "question": "What is the starting price for mobile servicing?",
+      "answer": "General car servicing starts from $149 and logbook servicing from $179. We confirm the quote based on the car, required parts and any applicable travel fee."
+    },
+    {
+      "question": "Can I have both a service and a brake inspection in one visit?",
+      "answer": "Let us know you require both when booking. We can plan a combined visit where suitable and confirm what is included and what will cost extra."
+    },
+    {
+      "question": "Do I need to stay with the car during the entire service?",
+      "answer": "Arrange access to the keys and agree how we can contact you to approve any additional work. Discuss access arrangements before the appointment."
+    },
+    {
+      "question": "Do you also cover Burnside?",
+      "answer": "Yes. Burnside and Burnside Heights are separate suburbs within our service area; select the correct suburb when requesting a booking."
+    }
+  ],
+  "cta": {
+    "heading": "Book your Burnside Heights mechanic",
+    "description": "Give us the vehicle details, service due date or symptoms, and a suitable parking address. Call 0406 396 397 or book online to arrange your visit.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "ravenhall",
+  "value": "RAVENHALL",
+  "name": "Ravenhall",
+  "state": "Victoria",
+  "country": "Australia",
+  "title": "Mobile Mechanic Ravenhall | Workplace Car & Van Servicing",
+  "description": "Mobile servicing and repairs for passenger cars and suitable light commercial vehicles at approved Ravenhall workplaces.",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Ravenhall | Car & Van Servicing",
+    "metaDescription": "Mobile mechanic in Ravenhall VIC 3023. Workplace car and light van servicing, battery help and brakes. General service from $149. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Ravenhall — Car Service at Your Workplace",
+    "description": "Don't lose extra time taking a vehicle away from your work site for routine maintenance. Mechanic Near You travels to Ravenhall, VIC 3023, for mobile servicing, battery assistance and suitable repairs on passenger cars and light commercial vehicles. Call to discuss your vehicle, site access and an available time."
+  },
+  "introduction": [
+    "Ravenhall's employment and industrial areas around Robinsons Road mean many people spend their working day away from home, with cars, utes and vans parked at business premises. A no-start problem at the end of a shift or an overdue service on a work vehicle can disrupt the next day's plans.",
+    "A mobile appointment can help when there is an approved, safe place to work on the vehicle. Contact us before booking if you have site induction requirements, restricted access, multiple vehicles or a particular deadline. We can confirm the scope of the job and availability; specialist and heavy-vehicle jobs may need a different service provider."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "A practical option for Ravenhall businesses and drivers",
+    "paragraphs": [
+      "Arrange maintenance where the vehicle is already parked, provided your employer or site manager has authorised the work and safe access.",
+      "Plan ahead for frequently used cars and suitable light vans. Send the details of each vehicle to confirm parts, time and pricing.",
+      "For an unexpected starting problem, tell us whether the engine cranks, whether warning lights are visible and whether the vehicle is parked safely. That helps us prepare for the visit."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Ravenhall mobile mechanic starting prices",
+    "intro": "Passenger car pricing for typical jobs; commercial vehicle requirements may differ and should be quoted separately.",
+    "items": [
+      {
+        "service": "General car service",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes",
+        "href": "/services/engine-battery-replacement-melbourne"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes",
+        "href": "/services/jump-start-car-battery-service-melbourne"
+      },
+      {
+        "service": "Starter motor replacement",
+        "priceFrom": "$299",
+        "usualTime": "About 2 hours",
+        "href": "/services/starter-motor-replacement-melbourne"
+      },
+      {
+        "service": "Alternator replacement",
+        "priceFrom": "$299",
+        "usualTime": "About 2 hours",
+        "href": "/services/alternator-replacement-melbourne"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "About 30 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      }
+    ],
+    "footer": "Confirm the final vehicle-specific price, including required parts and any travel charges. Times are indicative and depend on access and the diagnosis.",
+    "fullPriceListHref": "/services"
+  },
+  "commonProblems": {
+    "heading": "Car and light van issues during the working day",
+    "intro": "If the vehicle is parked at a Ravenhall workplace or business premises, call us about:",
+    "items": [
+      "A flat battery or a vehicle that will not start after a shift",
+      "A battery warning light or repeated starting problems",
+      "Maintenance due by time or kilometres on a regularly used vehicle",
+      "Noisy brakes or an unusual vibration when stopping",
+      "A tyre losing pressure or an engine warning light"
+    ],
+    "footer": "If the vehicle is in an active loading area or an unsafe traffic location, arrange a safe location and contact suitable assistance. We cannot work in unsafe conditions."
+  },
+  "services": {
+    "heading": "Mobile servicing and repairs in Ravenhall",
+    "intro": "Our on-site services suit many passenger cars and selected light commercial vehicles.",
+    "items": [
+      "General and scheduled logbook servicing",
+      "Battery testing, replacement and jump starts",
+      "Charging-system and starter motor assessment and suitable repairs",
+      "Brake inspections and suitable brake maintenance",
+      "Oil changes and routine maintenance checks",
+      "Tyre puncture assessment and warning-light diagnosis"
+    ],
+    "footer": "We do not assume every work vehicle or job can be serviced on-site. Tell us the model, vehicle type and access conditions when arranging your appointment."
+  },
+  "bookingSteps": {
+    "heading": "Booking a mobile mechanic at a Ravenhall workplace",
+    "intro": "Confirm access beforehand to make the most of your appointment.",
+    "steps": [
+      {
+        "title": "Share vehicle and job details",
+        "description": "Provide the make, model, year, kilometres, fault symptoms and whether it is a passenger car, ute or light van."
+      },
+      {
+        "title": "Arrange a safe work area",
+        "description": "Get site permission and identify an accessible, level parking area away from moving vehicles, loading operations and restricted zones."
+      },
+      {
+        "title": "Confirm the quote and timing",
+        "description": "Discuss the requested work, any site entry requirements and availability. If several vehicles need attention, provide their details so we can assess scheduling."
+      }
+    ],
+    "comparison": "Mobile servicing can reduce transport arrangements for suitable jobs. Repairs requiring heavy lifting equipment or specialised facilities are better handled in a workshop."
+  },
+  "nearbyAreas": {
+    "heading": "Nearby service locations around Ravenhall",
+    "intro": "Our mobile coverage also includes suburbs around the employment area:",
+    "areas": [
+      "Deer Park",
+      "Burnside",
+      "Caroline Springs",
+      "Derrimut",
+      "Rockbank"
+    ],
+    "footer": "Tell us the actual parking location, site entrance and contact details when booking."
+  },
+  "internalLinks": [
+    {
+      "label": "General mobile car service",
+      "href": "/services/general-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Jump start assistance",
+      "href": "/services/jump-start-car-battery-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Alternator replacement",
+      "href": "/services/alternator-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Starter motor replacement",
+      "href": "/services/starter-motor-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile mechanic in Derrimut",
+      "href": "/locations/derrimut",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Deer Park",
+      "href": "/locations/deer-park",
+      "type": "location"
+    },
+    {
+      "label": "Book a mobile mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can you service cars at a Ravenhall business premises?",
+      "answer": "Yes, if the site permits vehicle servicing and the mechanic has a safe, suitable work area. We confirm access and the requested job before attending."
+    },
+    {
+      "question": "Do you service utes and light commercial vans?",
+      "answer": "We can assess suitable utes and light vans. Contact us with the vehicle make, model, year and required work to confirm suitability and pricing. Heavy vehicles and specialist repairs may need a workshop."
+    },
+    {
+      "question": "Can I book several work vehicles for servicing?",
+      "answer": "Send the details and maintenance needs of each vehicle. We can discuss availability and separate quotes before agreeing on a schedule."
+    },
+    {
+      "question": "Can you assist with a flat battery at the end of a shift?",
+      "answer": "Yes, where it is safe to access the vehicle. Jump starts start from $70 and battery replacement from $110. Confirm the earliest available visit and exact price by phone."
+    },
+    {
+      "question": "What hours do you operate in Ravenhall?",
+      "answer": "Our mobile service operates 7am to 9pm, seven days a week. Appointment availability depends on the day's bookings and the work required."
+    }
+  ],
+  "cta": {
+    "heading": "Book a Ravenhall mobile mechanic",
+    "description": "Tell us about your car or light van, its symptoms and the workplace parking arrangements. Call 0406 396 397 or book your service online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
+},
+{
+  "slug": "plumpton",
+  "value": "PLUMPTON",
+  "name": "Plumpton",
+  "state": "Victoria",
+  "country": "Australia",
+  "title": "Mobile Mechanic Plumpton VIC | On-site Car Care",
+  "description": "Car servicing, battery assistance and brake or tyre checks at suitable homes and workplaces in Plumpton, VIC 3335.",
+  "seo": {
+    "metaTitle": "Mobile Mechanic Plumpton VIC | Car Service & Repairs",
+    "metaDescription": "Mobile mechanic in Plumpton VIC 3335. General car service from $149, logbook servicing, batteries, brakes and puncture repair. Call 0406 396 397."
+  },
+  "hero": {
+    "title": "Mobile Mechanic in Plumpton, VIC — Car Care at Your Address",
+    "description": "Living or working in Plumpton, VIC 3335? Mechanic Near You comes to you for routine servicing, starting problems and suitable repairs. Arrange a visit at your home or workplace rather than travelling to a workshop for work that can be completed safely on-site. Book seven days a week."
+  },
+  "introduction": [
+    "Plumpton is part of Melbourne's developing north-west, near the Melton Highway and the surrounding growth areas. Residents travelling for work, shopping and everyday errands may rely heavily on their vehicles, particularly as they settle into a new address.",
+    "Our mobile mechanic travels to Plumpton from Wyndham Vale. If you have recently moved, send the complete address and any useful access instructions when booking. An established, safe and level parking space helps us confirm whether the requested work is suitable for a mobile visit."
+  ],
+  "whyChooseWorkshop": {
+    "heading": "Why mobile car care makes sense in Plumpton",
+    "paragraphs": [
+      "Arrange routine maintenance at the place where your car is already parked, without coordinating a workshop drop-off and collection.",
+      "Check tyres and brakes before they interrupt your regular trips. A puncture repair is only an option when the location and condition of the damage allow it.",
+      "Get a clear quote based on the vehicle rather than a suburb-wide promise. Tell us if the vehicle has special access restrictions or requires particular parts."
+    ]
+  },
+  "pricingTable": {
+    "heading": "Mobile car service prices in Plumpton VIC",
+    "intro": "These are published starting prices for common maintenance and repair work.",
+    "items": [
+      {
+        "service": "General car service",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/general-service-melbourne"
+      },
+      {
+        "service": "Logbook service",
+        "priceFrom": "$179",
+        "usualTime": "About 2 hours",
+        "href": "/services/mobile-logbook-service-melbourne"
+      },
+      {
+        "service": "Car battery replacement",
+        "priceFrom": "$110",
+        "usualTime": "About 30 minutes",
+        "href": "/services/engine-battery-replacement-melbourne"
+      },
+      {
+        "service": "Tyre puncture repair",
+        "priceFrom": "$50",
+        "usualTime": "30 to 60 minutes",
+        "href": "/services/tyre-puncture-repair-melbourne"
+      },
+      {
+        "service": "Brake inspection",
+        "priceFrom": "$69",
+        "usualTime": "About 30 minutes",
+        "href": "/services/brake-inspection-melbourne"
+      },
+      {
+        "service": "Brake pads and rotors",
+        "priceFrom": "$149",
+        "usualTime": "About 1 hour",
+        "href": "/services/brake-rotor-replacement-melbourne"
+      },
+      {
+        "service": "Jump start",
+        "priceFrom": "$70",
+        "usualTime": "About 30 minutes",
+        "href": "/services/jump-start-car-battery-service-melbourne"
+      }
+    ],
+    "footer": "We confirm the vehicle's needs, parts, final pricing and any applicable travel fees before work starts. Tyre repairs are subject to inspection.",
+    "fullPriceListHref": "/services"
+  },
+  "commonProblems": {
+    "heading": "Vehicle issues to watch for around Plumpton",
+    "intro": "Drivers using the car for everyday trips or leaving a second vehicle parked for longer periods may need help with:",
+    "items": [
+      "A tyre gradually losing pressure or a suspected puncture",
+      "A flat battery when the vehicle has been standing",
+      "A service due by time or kilometres",
+      "Unusual brake noise or a change in braking feel",
+      "Unexpected warning lights or fluid leaks"
+    ],
+    "footer": "Do not drive a car with a dangerous tyre, serious warning light or impaired brakes. Stop safely and arrange appropriate assistance."
+  },
+  "services": {
+    "heading": "What our mobile mechanic can do in Plumpton",
+    "intro": "Request the service you need or describe the problem so we can assess the right appointment.",
+    "items": [
+      "General car servicing and oil and filter changes",
+      "Scheduled logbook maintenance",
+      "Battery testing, replacement and jump starts",
+      "Brake inspections, pads and rotor replacement",
+      "Suitable puncture repairs after tyre assessment",
+      "Diagnostic checks and suitable mechanical repairs"
+    ],
+    "footer": "Wheel alignment, tyre fitting and other jobs requiring specialist equipment may need a workshop. We will explain the options if mobile work is not suitable."
+  },
+  "bookingSteps": {
+    "heading": "Book a mobile mechanic at your Plumpton address",
+    "intro": "Help us prepare for your visit by confirming the details of the location and vehicle.",
+    "steps": [
+      {
+        "title": "Give us the exact address",
+        "description": "Select Plumpton VIC 3335 and include the street and any access instructions, especially if the address is new."
+      },
+      {
+        "title": "Describe your car",
+        "description": "Include its make, model, year, kilometres and maintenance needs or fault symptoms."
+      },
+      {
+        "title": "Confirm the visit",
+        "description": "Agree on pricing and a suitable time. Make sure the vehicle is accessible in a safe, level area, with any necessary property permission."
+      }
+    ],
+    "comparison": "For an on-site appointment the vehicle stays where it is parked. If the site is unsuitable or the work requires a workshop, we will recommend arranging the appropriate alternative."
+  },
+  "nearbyAreas": {
+    "heading": "Mobile mechanic service areas around Plumpton",
+    "intro": "If you are travelling between suburbs or have a vehicle at another address, we also cover:",
+    "areas": [
+      "Fraser Rise",
+      "Hillside",
+      "Taylors Hill",
+      "Aintree",
+      "Rockbank"
+    ],
+    "footer": "Use the actual suburb and postcode for the vehicle's location when booking."
+  },
+  "internalLinks": [
+    {
+      "label": "Mobile general car servicing",
+      "href": "/services/general-service-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Tyre puncture repair",
+      "href": "/services/tyre-puncture-repair-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Brake inspection",
+      "href": "/services/brake-inspection-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Car battery replacement",
+      "href": "/services/engine-battery-replacement-melbourne",
+      "type": "service"
+    },
+    {
+      "label": "Mobile mechanic in Fraser Rise",
+      "href": "/locations/fraser-rise",
+      "type": "location"
+    },
+    {
+      "label": "Mobile mechanic in Hillside",
+      "href": "/locations/hillside",
+      "type": "location"
+    },
+    {
+      "label": "Book a mobile mechanic online",
+      "href": "/book-service",
+      "type": "booking"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you come to Plumpton in Victoria?",
+      "answer": "Yes. We cover Plumpton VIC 3335 in Melbourne's north-west. Share the exact address and parking conditions so we can confirm the appointment."
+    },
+    {
+      "question": "How much does a car service cost in Plumpton?",
+      "answer": "General car servicing starts from $149 and logbook servicing from $179. The exact quote depends on the vehicle, scheduled work, parts and any applicable travel charge."
+    },
+    {
+      "question": "Can you repair a punctured tyre at my property?",
+      "answer": "Suitable tyre puncture repairs start from $50. We assess the tyre's condition and location of damage first; not all punctures can be safely repaired."
+    },
+    {
+      "question": "Can you attend a new residential address?",
+      "answer": "Yes, subject to availability and safe access. Provide the full address and clear arrival instructions when booking. We need a suitable level parking area to work."
+    },
+    {
+      "question": "Is same-day assistance available in Plumpton?",
+      "answer": "Same-day visits may be possible depending on the day's schedule, travel time and required parts. Contact us for the earliest available appointment."
+    }
+  ],
+  "cta": {
+    "heading": "Book your Plumpton mobile mechanic",
+    "description": "Tell us what your car needs and where it is parked in Plumpton. We will confirm suitable work, pricing and a time. Call 0406 396 397 or book online.",
+    "buttonText": "Book My Mechanic",
+    "phone": "0406 396 397"
+  }
 }
 
 ];

@@ -49,7 +49,7 @@ function DesktopPanel({ menu }) {
   }
   if (menu === "areas") {
     return (
-      <div className="w-[720px] p-6">
+      <div className="max-h-[calc(100dvh-10rem)] w-[720px] overflow-y-auto overscroll-contain p-6">
         <div className="grid grid-cols-4 gap-6">
           {areaMenu.map((g) => (
             <div key={g.group}>

@@ -18,7 +18,7 @@ const PHONE_LINK = "tel:+61406396397";
 export const metadata = {
   title: "Mobile Mechanic Service Areas | Melbourne West & Geelong",
   description:
-    "Mobile mechanic based in Wyndham Vale, covering Werribee, Tarneit, Point Cook, Hoppers Crossing, Melton, Geelong and 20 more areas. Call 0406 396 397.",
+    "Mobile mechanic based in Wyndham Vale, covering Werribee, Tarneit, Point Cook, Hoppers Crossing, Melton, Geelong and surrounding suburbs. Call 0406 396 397.",
   alternates: {
     canonical: `${SITE_URL}/locations`,
   },
@@ -121,9 +121,14 @@ const areaOrder = [
   "altona-north",
   "williamstown",
   "melton",
+  "harkness",
   "eynesbury",
   "caroline-springs",
+  "burnside",
+  "burnside-heights",
+  "plumpton",
   "deer-park",
+  "ravenhall",
   "rockbank",
   "lara",
   "corio",
