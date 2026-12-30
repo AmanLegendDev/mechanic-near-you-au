@@ -81,14 +81,6 @@ video: {
 },
 
     completedAt: Date,
-
-    // Service reminder email (sent once, about 11 months after completion).
-    reminderSentAt: Date,
-
-    reminderOptOut: {
-      type: Boolean,
-      default: false,
-    },
   },
   
   {
