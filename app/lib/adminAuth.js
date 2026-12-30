@@ -98,6 +98,17 @@ export function isPublicApiRequest(path, method) {
     return true;
   }
 
+  // Service reminder emails: the unsubscribe link (GET from the email, POST
+  // from one-click unsubscribe in mail apps) checks its own signed token, and
+  // the daily cron endpoint checks its own CRON_SECRET bearer token.
+  if (path === "/api/unsubscribe" && (m === "GET" || m === "POST")) {
+    return true;
+  }
+
+  if (path === "/api/cron/service-reminders" && m === "GET") {
+    return true;
+  }
+
   // Google OAuth callback must be reachable by Google
   if (path === "/api/google-business-profile/callback" && readOnly) {
     return true;

@@ -22,6 +22,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import QuickCallbackForm from "@/components/QuickCallbackForm";
 import MeetYourMechanic from "@/components/MeetYourMechanic";
+import WhatsAppPhotoCTA from "@/components/WhatsAppPhotoCTA";
 
 export const dynamic = "force-dynamic";
 
@@ -230,6 +231,10 @@ export default async function Home() {
       {/* PRICE LIST AND SUBURBS */}
 
       <HomePriceList services={priceList} />
+
+      <section className="px-6 pb-20 lg:px-8">
+        <WhatsAppPhotoCTA />
+      </section>
 
       {/* LATEST BLOGS */}
 

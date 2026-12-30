@@ -2,7 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Phone, CalendarCheck } from "lucide-react";
+import { Phone, CalendarCheck, MessageCircle } from "lucide-react";
+
+import {
+  WHATSAPP_ENABLED,
+  WHATSAPP_PHOTO_TEXT,
+  whatsappLink,
+} from "@/data/contact";
 
 const HIDDEN_ROUTES = [
   "/admin",
@@ -46,6 +52,18 @@ export default function FloatingCallButton() {
           Book online
         </Link>
       )}
+      {WHATSAPP_ENABLED && (
+        <a
+          href={whatsappLink(WHATSAPP_PHOTO_TEXT)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="mobile_bar_whatsapp"
+          aria-label="Send a photo of the problem on WhatsApp"
+          className="flex w-14 shrink-0 items-center justify-center rounded-xl bg-green-600 text-white"
+        >
+          <MessageCircle size={20} aria-hidden="true" />
+        </a>
+      )}
     </div>
 
     {/* Tablet and desktop: floating call button */}
@@ -83,6 +101,20 @@ export default function FloatingCallButton() {
           7:00 AM – 9:00 PM
         </p>
       </div>
+
+      {WHATSAPP_ENABLED && (
+        <a
+          href={whatsappLink(WHATSAPP_PHOTO_TEXT)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="floating_whatsapp"
+          aria-label="Send a photo of the problem on WhatsApp"
+          title="Send a photo on WhatsApp"
+          className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-white shadow-xl transition-transform duration-300 hover:scale-110 hover:bg-green-500"
+        >
+          <MessageCircle size={22} aria-hidden="true" />
+        </a>
+      )}
 
       <a
         href="tel:+61406396397"

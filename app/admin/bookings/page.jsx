@@ -18,6 +18,21 @@ import {
 import {
   formatMelbourneDateTime,
 } from "@/app/lib/timezone";
+import { GOOGLE_REVIEW_LINK } from "@/data/contact";
+
+// Review request: opens WhatsApp or SMS on the owner's phone with the message
+// already written. Nothing is sent automatically, and no offer is attached.
+function reviewMessage(name) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "there";
+  return `Hi ${first}, thanks for choosing Mechanic Near You. If you were happy with the job, would you mind leaving a quick Google review? It really helps a small local business: ${GOOGLE_REVIEW_LINK} Thanks, Ankit`;
+}
+
+function toWhatsAppNumber(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (digits.startsWith("61")) return digits;
+  if (digits.startsWith("0")) return `61${digits.slice(1)}`;
+  return digits;
+}
 
 export default function AllBookingsPage() {
 
@@ -863,6 +878,32 @@ export default function AllBookingsPage() {
     💬 Message
   </a>
 </div>
+                {(booking.status === "booked" ||
+                  booking.status === "completed") && (
+                  <div className="mt-2">
+                    <p className="mb-1 text-center text-xs text-zinc-400">
+                      ⭐ Ask for a Google review
+                    </p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href={`https://wa.me/${toWhatsAppNumber(booking.phone)}?text=${encodeURIComponent(reviewMessage(booking.customerName))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center justify-center rounded-2xl border border-yellow-500/40 py-2.5 text-sm font-medium text-yellow-300 transition-all hover:bg-yellow-500/10"
+                      >
+                        WhatsApp review link
+                      </a>
+                      <a
+                        href={`sms:${booking.phone}?&body=${encodeURIComponent(reviewMessage(booking.customerName))}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center justify-center rounded-2xl border border-yellow-500/40 py-2.5 text-sm font-medium text-yellow-300 transition-all hover:bg-yellow-500/10"
+                      >
+                        SMS review link
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             )
           )}
