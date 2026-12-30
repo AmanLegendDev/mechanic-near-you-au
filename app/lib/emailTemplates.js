@@ -568,3 +568,55 @@ Need assistance?
 </html>
 `;
 }
+const escapeReminderHtml = (value) =>
+  String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+export function serviceReminderTemplate(booking, { bookUrl, unsubscribeUrl }) {
+  const first =
+    escapeReminderHtml(String(booking.customerName || "").trim().split(/\s+/)[0]) ||
+    "there";
+  const car = escapeReminderHtml(
+    [booking.vehicleMake, booking.vehicleModel].filter(Boolean).join(" ")
+  );
+
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your car service is nearly due</title>
+</head>
+<body style="margin:0;padding:32px;background:#f4f7fb;font-family:Arial,sans-serif;">
+<div style="max-width:620px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;">
+<div style="background:#2563eb;padding:26px;text-align:center;">
+<h1 style="margin:0;color:#fff;font-size:22px;">Your car service is nearly due</h1>
+<p style="margin-top:8px;color:#dbeafe;font-size:14px;">Mechanic Near You</p>
+</div>
+<div style="padding:30px;">
+<p style="font-size:16px;color:#111827;">Hi ${first},</p>
+<p style="font-size:15px;color:#4b5563;line-height:1.8;">
+It's been about a year since we serviced your ${car || "car"}. Most cars need a service every 12 months, so it's nearly time again. Keeping to the schedule protects your warranty and stops small problems turning into big ones.
+</p>
+<p style="font-size:15px;color:#4b5563;line-height:1.8;">
+We'll come to your home or work again, 7 days, 7am to 9pm, and confirm the price before we start.
+</p>
+<p style="text-align:center;margin:28px 0;">
+<a href="${bookUrl}" style="background:#2563eb;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;display:inline-block;">Book my service</a>
+</p>
+<p style="font-size:15px;color:#4b5563;line-height:1.8;text-align:center;">
+Or call Ankit on <a href="tel:+61406396397" style="color:#2563eb;">0406 396 397</a>
+</p>
+<p style="font-size:15px;color:#4b5563;line-height:1.8;">Thanks,<br>Ankit Bedi<br>Mechanic Near You</p>
+</div>
+<div style="padding:18px 30px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.6;">
+You're getting this one-off reminder because we serviced your car. Mechanic Near You, 19 Wollahra Rise, Wyndham Vale VIC 3024. ABN 54 702 592 836.<br>
+<a href="${unsubscribeUrl}" style="color:#6b7280;">Unsubscribe from service reminders</a>
+</div>
+</div>
+</body>
+</html>`;
+}

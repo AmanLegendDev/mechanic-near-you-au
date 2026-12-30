@@ -22,7 +22,7 @@ const navLinks = [
   { name: "AREAS", href: "/locations", menu: "areas" },
   { name: "CAR BRANDS", href: "/cars", menu: "brands" },
   { name: "BLOGS", href: "/blogs" },
-  { name: "WHY US", href: "/#why-us" },
+  { name: "PRICES", href: "/price-checker" },
   { name: "CONTACT", href: "/#contact" },
 ];
 

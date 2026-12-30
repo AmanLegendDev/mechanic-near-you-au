@@ -19,6 +19,18 @@ export default function CallTracking() {
       if (typeof gtag !== 'function') return;
 
       if (!a) {
+        const wa = (e.target as HTMLElement)?.closest?.(
+          'a[href^="https://wa.me/"]'
+        ) as HTMLAnchorElement | null;
+        if (wa) {
+          gtag('event', 'whatsapp_click', {
+            button_location: wa.getAttribute('data-cta') || 'page',
+            page_path: window.location.pathname,
+            transport_type: 'beacon',
+          });
+          return;
+        }
+
         const book = (e.target as HTMLElement)?.closest?.(
           'a[href^="/book-service"]'
         ) as HTMLAnchorElement | null;
